@@ -92,7 +92,6 @@ async function inspectDb() {
     const tables = [
       "User",
       "Session",
-      "SessionUsage",
       "Organization",
       "OrganizationMember",
       "Streamer",

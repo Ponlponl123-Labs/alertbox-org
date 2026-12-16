@@ -1,4 +1,4 @@
-import { parseToken, mintToken, type TokenPayload } from "./token";
+import { parseToken, mintToken, isIpHashMatch, type TokenPayload } from "./token";
 import { redis } from "@/core/redis";
 import { db } from "@/db";
 
@@ -14,9 +14,18 @@ export interface AuthenticatedTokenResult {
  */
 export async function verifyTokenAndRevocation(
   tokenStr: string,
+  clientIp?: string,
 ): Promise<AuthenticatedTokenResult | null> {
   const payload = parseToken(tokenStr);
   if (!payload) return null;
+
+  if (payload.ipHash) {
+    if (!clientIp || !isIpHashMatch(payload.ipHash, clientIp)) {
+      return null;
+    }
+  } else if (process.env.STRICT_SESSION_IP === "true") {
+    return null;
+  }
 
   const userKey = payload.userId.toString();
   const redisKey = `user:v:${userKey}`;

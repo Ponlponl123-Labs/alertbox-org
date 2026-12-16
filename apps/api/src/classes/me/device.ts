@@ -1,6 +1,6 @@
 import { db } from "@/db";
 import { redis } from "@/core/redis";
-import { hashSessionToken } from "./session";
+import { hashSessionToken, toSessionCacheKey } from "./session";
 
 /**
  * List all active sessions/devices for a user.
@@ -40,10 +40,11 @@ export async function listUserDevices(uid: string | bigint, currentAuthToken: st
 
   if (sessions.length === 0) return [];
 
+  const currentHash = hashSessionToken(currentAuthToken);
   return sessions.map(({ token, lastUsedAt, ...rest }) => ({
     ...rest,
     lastUsed: lastUsedAt ? new Date(lastUsedAt) : null,
-    isThisDevice: token === currentAuthToken,
+    isThisDevice: token === currentHash || token === currentAuthToken,
   }));
 }
 
@@ -78,7 +79,7 @@ export async function destroyUserDevice(uid: string | bigint, deviceId: string |
 
   const updated = Number(result.numUpdatedRows ?? 0) > 0;
   if (updated && existing?.token && redis.redis.status === "ready") {
-    await redis.redis.del(`sess:${hashSessionToken(existing.token)}`).catch(() => {});
+    await redis.redis.del(toSessionCacheKey(existing.token)).catch(() => {});
   }
 
   return updated;

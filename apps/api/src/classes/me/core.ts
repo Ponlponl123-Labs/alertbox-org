@@ -12,7 +12,7 @@ import {
   UserMembership,
   UserSelect,
 } from "@/types/me.types";
-import { createSession, destroySession, hashSessionToken, trackSessionUsage } from "./session";
+import { createSession, destroySession, hashSessionToken, toSessionCacheKey, trackSessionUsage } from "./session";
 import { createAccount, isExist, deleteAccount, ensureUserWidgets } from "./account";
 import { getCachedUser, setCachedUser, filterUserSelection } from "./cache";
 import { listUserDevices, destroyUserDevice } from "./device";
@@ -366,7 +366,7 @@ export class Me<T extends Pick<FullUserData, "id"> = SelectedUserData<typeof bas
     this.isEncryptedToken = false;
     this.lastSelect = select;
 
-    const tokenAuth = await verifyTokenAndRevocation(session);
+    const tokenAuth = await verifyTokenAndRevocation(session, ip);
     if (tokenAuth) {
       this.isEncryptedToken = true;
       return this.load(tokenAuth.userId, select);
@@ -379,7 +379,8 @@ export class Me<T extends Pick<FullUserData, "id"> = SelectedUserData<typeof bas
       addr === "::ffff:127.0.0.1" ||
       addr === "localhost";
 
-    const sessCacheKey = `sess:${hashSessionToken(session)}`;
+    const sessionHash = hashSessionToken(session);
+    const sessCacheKey = `sess:${sessionHash}`;
     if (this.options.cache && redis.redis.status === "ready") {
       try {
         const cachedRaw = await redis.redis.get(sessCacheKey);
@@ -409,7 +410,7 @@ export class Me<T extends Pick<FullUserData, "id"> = SelectedUserData<typeof bas
     const session_info = await db
       .selectFrom("Session")
       .innerJoin("User", "User.id", "Session.userId")
-      .where("Session.token", "=", session)
+      .where("Session.token", "=", sessionHash)
       .where("User.disabledAt", "is", null)
       .where("User.deletedAt", "is", null)
       .select([
@@ -661,7 +662,7 @@ export class Me<T extends Pick<FullUserData, "id"> = SelectedUserData<typeof bas
         .execute();
     });
 
-    const sessionKeys = activeSessions.map((s) => `sess:${hashSessionToken(s.token)}`);
+    const sessionKeys = activeSessions.map((s) => toSessionCacheKey(s.token));
     await Promise.all([
       ...(sessionKeys.length > 0 ? [redis.redis.del(...sessionKeys).catch(() => {})] : []),
       revokeUserCredentials(String(userId)),

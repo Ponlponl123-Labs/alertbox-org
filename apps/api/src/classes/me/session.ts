@@ -8,8 +8,14 @@ import { get_IPGeolocation } from "@/utils/ip";
 import betterConsole, { tsflag } from "ts-better-console";
 import { SessionMetadata } from "@/types/me.types";
 
+const SHA256_HEX_RE = /^[0-9a-f]{64}$/;
+
 export function hashSessionToken(token: string): string {
   return crypto.createHash("sha256").update(token).digest("hex");
+}
+
+export function toSessionCacheKey(tokenOrHash: string): string {
+  return `sess:${SHA256_HEX_RE.test(tokenOrHash) ? tokenOrHash : hashSessionToken(tokenOrHash)}`;
 }
 
 /**
@@ -33,29 +39,30 @@ export async function trackSessionUsage(
     } catch {}
   }
 
-  return Promise.all([
-    db
-      .insertInto("SessionUsage")
-      .values({
-        userId: Number(uid),
-        sessionId: Number(sessionId),
-        ipAddress: ip,
-      })
-      .executeTakeFirst(),
-    db
-      .updateTable("Session")
-      .set({ lastUsedAt: sql`NOW()` as any })
-      .where("id", "=", Number(sessionId))
-      .executeTakeFirst(),
-  ]).catch((error) => {
-    betterConsole.error(
-      tsflag(
-        "error",
-        true,
-        `[SessionUsage > create] Background insert failed: ${error}`,
-      ),
-    );
-  });
+  process.stdout.write(
+    `${JSON.stringify({
+      event: "session_usage",
+      userId: String(uid),
+      sessionId: String(sessionId),
+      ip,
+      ts: new Date().toISOString(),
+    })}\n`,
+  );
+
+  return db
+    .updateTable("Session")
+    .set({ lastUsedAt: sql`NOW()` as any })
+    .where("id", "=", Number(sessionId))
+    .executeTakeFirst()
+    .catch((error) => {
+      betterConsole.error(
+        tsflag(
+          "error",
+          true,
+          `[Session > lastUsedAt] Background update failed: ${error}`,
+        ),
+      );
+    });
 }
 
 /**
@@ -131,12 +138,13 @@ export async function createSession(
   while (attempts < maxAttempts) {
     const timestamp = Date.now();
     const combinedToken = `${nanoid(64)}.${timestamp}.${nanoid(64)}`;
+    const tokenHash = hashSessionToken(combinedToken);
     try {
       await db
         .insertInto("Session")
         .values({
           ...payload,
-          token: combinedToken,
+          token: tokenHash,
           expiresAt: sql`DATE_ADD(NOW(), INTERVAL 7 DAY)` as any,
         })
         .execute();
@@ -168,6 +176,7 @@ export async function createSession(
  * Invalidate a session by setting its disabled timestamp.
  */
 export async function destroySession(token: string): Promise<boolean> {
+  const tokenHash = SHA256_HEX_RE.test(token) ? token : hashSessionToken(token);
   let updated = false;
   try {
     const result = await db
@@ -175,14 +184,14 @@ export async function destroySession(token: string): Promise<boolean> {
       .set({
         disabledAt: sql`NOW()` as any,
       })
-      .where("token", "=", token)
+      .where("token", "=", tokenHash)
       .executeTakeFirst();
     updated = Number(result.numUpdatedRows ?? 0) > 0;
   } catch {
     updated = false;
   }
   if (redis.redis.status === "ready") {
-    await redis.redis.del(`sess:${hashSessionToken(token)}`).catch(() => {});
+    await redis.redis.del(`sess:${tokenHash}`).catch(() => {});
   }
   return updated;
 }

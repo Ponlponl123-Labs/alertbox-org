@@ -91,4 +91,22 @@ describe("High-Performance Revocable Token Engine", () => {
     });
     expect(await verifyTokenAndRevocation(expiredToken)).toBeNull();
   });
+
+  it("should bind and verify client IP hash in encrypted tokens", async () => {
+    const token = mintToken({
+      userId: 42n,
+      version: 1,
+      expiresAt: Math.floor(Date.now() / 1000) + 3600,
+      ip: "203.0.113.10",
+    });
+
+    const parsed = parseToken(token);
+    expect(parsed).not.toBeNull();
+    expect(parsed?.userId).toBe(42n);
+    expect(parsed?.ipHash).toMatch(/^[0-9a-f]{16}$/);
+
+    // Different IP or missing IP must be rejected immediately before DB/Redis
+    expect(await verifyTokenAndRevocation(token, "198.51.100.99")).toBeNull();
+    expect(await verifyTokenAndRevocation(token)).toBeNull();
+  });
 });

@@ -5,6 +5,27 @@ export interface TokenPayload {
   userId: bigint | string;
   version: number;
   expiresAt: number; // Unix timestamp in seconds
+  ip?: string;
+  ipHash?: string;
+}
+
+const FLAG_IP_BOUND = 0x80;
+const TYPE_MASK = 0x7f;
+
+export function normalizeClientIp(ip: string): string {
+  const clean = ip.trim().toLowerCase().replace(/^::ffff:/, "");
+  return clean === "127.0.0.1" || clean === "::1" || clean === "localhost" ? "loopback" : clean;
+}
+
+export function hashClientIp(ip: string): Buffer {
+  return crypto.createHash("sha256").update(normalizeClientIp(ip)).digest().subarray(0, 8);
+}
+
+export function isIpHashMatch(expectedHex: string, clientIp: string): boolean {
+  if (!expectedHex || !clientIp) return false;
+  const expected = Buffer.from(expectedHex, "hex");
+  if (expected.length !== 8) return false;
+  return crypto.timingSafeEqual(expected, hashClientIp(clientIp));
 }
 
 const TOKEN_MASTER_SECRET = process.env.TOKEN_MASTER_SECRET;
@@ -33,12 +54,21 @@ function packPayload(payload: TokenPayload): Buffer {
     })()
     : Buffer.from(payload.userId as string, "utf8");
 
+  const ipBuf = payload.ip
+    ? hashClientIp(payload.ip)
+    : payload.ipHash
+      ? Buffer.from(payload.ipHash, "hex").subarray(0, 8)
+      : null;
+
+  const baseType = isBigInt ? 0x01 : 0x02;
   const header = Buffer.allocUnsafe(9);
-  header.writeUInt8(isBigInt ? 0x01 : 0x02, 0);
+  header.writeUInt8(ipBuf && ipBuf.length === 8 ? (baseType | FLAG_IP_BOUND) : baseType, 0);
   header.writeUInt32BE(payload.expiresAt, 1);
   header.writeUInt32BE(payload.version >>> 0, 5);
 
-  return Buffer.concat([header, userBuf]);
+  return ipBuf && ipBuf.length === 8
+    ? Buffer.concat([header, ipBuf, userBuf])
+    : Buffer.concat([header, userBuf]);
 }
 
 /**
@@ -46,22 +76,32 @@ function packPayload(payload: TokenPayload): Buffer {
  */
 function unpackPayload(buf: Buffer): TokenPayload | null {
   if (buf.length < 9) return null;
-  const typeFlag = buf.readUInt8(0);
+  const rawFlag = buf.readUInt8(0);
+  const hasIp = (rawFlag & FLAG_IP_BOUND) !== 0;
+  const typeFlag = rawFlag & TYPE_MASK;
   const expiresAt = buf.readUInt32BE(1);
   const version = buf.readUInt32BE(5);
 
+  let offset = 9;
+  let ipHash: string | undefined;
+  if (hasIp) {
+    if (buf.length < 17) return null;
+    ipHash = buf.subarray(9, 17).toString("hex");
+    offset = 17;
+  }
+
   let userId: bigint | string;
   if (typeFlag === 0x01) {
-    if (buf.length !== 17) return null;
-    userId = buf.readBigUInt64BE(9);
+    if (buf.length !== offset + 8) return null;
+    userId = buf.readBigUInt64BE(offset);
   } else if (typeFlag === 0x02) {
-    userId = buf.subarray(9).toString("utf8");
+    userId = buf.subarray(offset).toString("utf8");
     if (!userId) return null;
   } else {
     return null;
   }
 
-  return { userId, version, expiresAt };
+  return ipHash ? { userId, version, expiresAt, ipHash } : { userId, version, expiresAt };
 }
 
 /**

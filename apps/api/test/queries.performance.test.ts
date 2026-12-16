@@ -520,11 +520,11 @@ describe("MariaDB Galera Performance & Index Verification (All Prisma Queries)",
 
     {
       const res = await inspectQuery(
-        "SessionUsage.create",
-        "INSERT INTO `SessionUsage` (userId, sessionId, ipAddress) VALUES (1, 1, '127.0.0.1')"
+        "Session.touchLastUsed",
+        "UPDATE `Session` SET lastUsedAt = NOW() WHERE id = 1"
       );
       expect(res.scanCount).toBe(0);
-      expect(res.logicalReads).toBeLessThanOrEqual(10);
+      expect(res.logicalReads).toBeLessThanOrEqual(5);
       expect(res.physicalReads).toBeLessThanOrEqual(2);
     }
 

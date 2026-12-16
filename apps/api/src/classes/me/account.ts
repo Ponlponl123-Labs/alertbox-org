@@ -6,7 +6,7 @@ import { MinimalUser } from "@/types/account.types";
 import { nanoid } from "nanoid";
 import betterConsole, { tsflag } from "ts-better-console";
 import { DEFAULT_ALERTBOX_EVENTS } from "@/consts/widget";
-import { hashSessionToken } from "./session";
+import { toSessionCacheKey } from "./session";
 import { revokeUserCredentials } from "@/utils/token-auth";
 
 /**
@@ -309,7 +309,7 @@ export async function deleteAccount(uid: string | bigint, email: string) {
   });
 
   // Cleanup Caches
-  const sessionKeys = deletedSessions.map((s) => `sess:${hashSessionToken(s.token)}`);
+  const sessionKeys = deletedSessions.map((s) => toSessionCacheKey(s.token));
   const cacheCleanup: Promise<any>[] = [
     redis.redis.setex(`user:${uid}:info`, day, "deleted").catch(() => {}),
     redis.redis.del(

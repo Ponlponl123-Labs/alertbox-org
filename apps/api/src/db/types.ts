@@ -257,15 +257,6 @@ export interface Session {
   createdAt: Generated<Date | string>;
 }
 
-export interface SessionUsage {
-  id: Generated<bigint | number>;
-  sessionId: bigint | number;
-  userId: bigint | number;
-  ipAddress: string;
-  deletedAt: Date | string | null;
-  createdAt: Generated<Date | string>;
-}
-
 export interface ReservedUri {
   id: Generated<bigint | number>;
   streamerId: bigint | number;
@@ -394,7 +385,6 @@ export interface DB {
   AlertboxEvent: AlertboxEvent;
   Integration: Integration;
   Session: Session;
-  SessionUsage: SessionUsage;
   ReservedUri: ReservedUri;
   WebhookLog: WebhookLog;
   TransactionLog: TransactionLog;

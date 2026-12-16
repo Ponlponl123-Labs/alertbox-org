@@ -224,15 +224,6 @@ export interface Session {
   userSecret: string;
 }
 
-export interface SessionUsage {
-  createdAt: Generated<Date>;
-  deletedAt: Generated<Date | null>;
-  id: Generated<number>;
-  ipAddress: string;
-  sessionId: number;
-  userId: number;
-}
-
 export interface SocialLink {
   createdAt: Generated<Date>;
   deletedAt: Generated<Date | null>;
@@ -406,7 +397,6 @@ export interface DB {
   OrganizationRolePreset: OrganizationRolePreset;
   ReservedUri: ReservedUri;
   Session: Session;
-  SessionUsage: SessionUsage;
   SocialLink: SocialLink;
   Streamer: Streamer;
   StreamerReport: StreamerReport;
