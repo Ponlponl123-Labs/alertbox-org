@@ -1,0 +1,15 @@
+# Whitelist-only context for @alertbox/api (O(api) instead of O(monorepo))
+*
+!/package.json
+!/bun.lock
+!/apps/api/**
+!/apps/web/package.json
+
+**/node_modules
+**/dist
+**/dist-types
+**/.cache
+**/.env*.local
+**/*.test.ts
+apps/api/test
+apps/api/src/generated

@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1.7
 # Stage 1: Install workspace deps & compile standalone binary
 FROM oven/bun:1.3.14-slim AS build
 WORKDIR /app
@@ -5,7 +6,8 @@ WORKDIR /app
 COPY package.json bun.lock ./
 COPY apps/api/package.json ./apps/api/package.json
 COPY apps/web/package.json ./apps/web/package.json
-RUN bun install --frozen-lockfile
+RUN --mount=type=cache,id=bun-cache,target=/root/.bun/install/cache \
+    bun install --frozen-lockfile --filter @alertbox/api
 
 COPY apps/api ./apps/api
 WORKDIR /app/apps/api
@@ -26,7 +28,7 @@ RUN mkdir -p /home/bun/.cache /app/.cache /app/public/uploads && chown -R bun:bu
 COPY --from=build --chown=bun:bun /app/apps/api/dist/server ./server
 COPY --from=build --chown=bun:bun /app/apps/api/favicon.ico ./favicon.ico
 COPY --from=build --chown=bun:bun /app/apps/api/public ./public
-COPY --from=gomicro/goose:v3.24.1 /bin/goose /usr/local/bin/goose
+COPY --from=kukymbr/goose-docker:3.28.0 /bin/goose /usr/local/bin/goose
 COPY --from=build --chown=bun:bun /app/apps/api/migrations ./migrations
 COPY --from=build --chown=bun:bun /app/apps/api/package.json ./package.json
 

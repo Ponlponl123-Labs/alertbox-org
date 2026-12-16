@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1.7
 # Stage 1: Merged workspace install + API types + Next.js build
 FROM oven/bun:1.3.14-slim AS builder
 WORKDIR /app
@@ -5,16 +6,19 @@ WORKDIR /app
 COPY package.json bun.lock ./
 COPY apps/api/package.json ./apps/api/package.json
 COPY apps/web/package.json ./apps/web/package.json
-RUN bun install --frozen-lockfile
+RUN --mount=type=cache,id=bun-cache,target=/root/.bun/install/cache \
+    bun install --frozen-lockfile
 
 COPY apps/api/tsconfig.json apps/api/tsconfig.types.json ./apps/api/
 COPY apps/api/src ./apps/api/src
-RUN bun run build:types
+RUN --mount=type=cache,id=next-cache,target=/app/apps/web/.next/cache \
+    bun run build:types
 
 COPY apps/web ./apps/web
 WORKDIR /app/apps/web
 ENV NEXT_TELEMETRY_DISABLED=1
-RUN bun run build
+RUN --mount=type=cache,id=next-cache,target=/app/apps/web/.next/cache \
+    bun run build
 
 # Stage 2: Production runner
 FROM node:22.14-alpine3.21 AS runner

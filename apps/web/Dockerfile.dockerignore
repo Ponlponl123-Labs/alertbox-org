@@ -1,0 +1,18 @@
+# Whitelist-only context for @alertbox/web (O(web + api types) instead of O(monorepo))
+*
+!/package.json
+!/bun.lock
+!/apps/web/**
+!/apps/api/package.json
+!/apps/api/tsconfig.json
+!/apps/api/tsconfig.types.json
+!/apps/api/src/**
+
+**/node_modules
+**/.next
+**/dist
+**/dist-types
+**/.cache
+**/.env*.local
+**/*.test.ts
+apps/api/src/generated
