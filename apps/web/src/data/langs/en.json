@@ -1,0 +1,2498 @@
+{
+  "key": "en-US",
+  "label": "English",
+  "country": "us",
+  "flag": "🇺🇸",
+  "currency": "USD",
+  "currency_symbols": "$",
+  "common": {
+    "connect": "Connect",
+    "customize": "Customize",
+    "go_live": "Go Live",
+    "overlay_url": "Get Overlay URL",
+    "coming_soon": "Coming soon",
+    "backend_offline": "API backend is currently offline. Trying to reconnect...",
+    "backend_degraded": "System performance is currently degraded.",
+    "backend_maintenance": "System is currently undergoing scheduled maintenance.",
+    "status_page": "Status Page",
+    "read_more": "Read more",
+    "save": "Save",
+    "save_changes": "Save Changes",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "deleted": "Deleted",
+    "remove": "Remove",
+    "close": "Close",
+    "back": "Back",
+    "previous": "Previous",
+    "next": "Next",
+    "continue": "Continue",
+    "done": "Done",
+    "retry": "Retry",
+    "reload": "Reload",
+    "refresh": "Refresh",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copied_bang": "Copied!",
+    "copy_failed": "Failed to copy",
+    "edit": "Edit",
+    "clear": "Clear",
+    "reset": "Reset",
+    "reset_filters": "Reset filters",
+    "show_less": "Show less",
+    "configure": "Configure",
+    "select_all": "Select All",
+    "hold_to_delete": "Hold to delete",
+    "hold_to_leave": "Hold to leave",
+    "hold_to_transfer": "Hold to transfer",
+    "left": "Left",
+    "transferred": "Transferred",
+    "loading": "Loading",
+    "loading_ellipsis": "Loading...",
+    "active": "Active",
+    "inactive": "Inactive",
+    "away": "Away",
+    "paused": "Paused",
+    "read_only": "Read-only",
+    "read_only_no_permission": "Read-only (No Permission)",
+    "disabled_read_only": "Disabled (Read-only)",
+    "not_connected_read_only": "Not Connected (Read-only)",
+    "locked": "Locked",
+    "verified": "Verified",
+    "you": "You",
+    "all": "All",
+    "not_set": "Not set",
+    "unknown": "Unknown",
+    "public": "Public",
+    "of": "of",
+    "page": "Page",
+    "previous_page": "Previous page",
+    "next_page": "Next page",
+    "more_pages": "More pages",
+    "records": "records",
+    "events": "events",
+    "actions": "Actions",
+    "status": "Status",
+    "date": "Date",
+    "amount": "Amount",
+    "currency": "Currency",
+    "email": "Email",
+    "user": "User",
+    "member": "Member",
+    "user_id_fallback": "User #{id}",
+    "member_id_fallback": "Member #{id}",
+    "channel": "Channel",
+    "channels": "Channels",
+    "channel_count_one": "{count} Channel",
+    "channel_count_other": "{count} Channels",
+    "organization": "Organization",
+    "workspace": "Workspace",
+    "banner": "Banner",
+    "avatar": "Avatar",
+    "logo": "Logo",
+    "or": "or",
+    "network_error": "Network error occurred",
+    "action_irreversible": "This action cannot be undone.",
+    "remove_media_title": "Remove {type}?",
+    "remove_media_desc": "Are you sure you want to remove this {type}? You can upload a new one anytime.",
+    "image_type_error": "Only PNG, JPEG, and WebP images are supported",
+    "image_size_error": "Image must be 5 MB or smaller",
+    "inappropriate_content": "Image contains inappropriate content",
+    "aria": {
+      "close": "Close",
+      "close_toast": "Close toast",
+      "loading": "Loading",
+      "pagination": "pagination",
+      "prev_page": "Go to previous page",
+      "next_page": "Go to next page",
+      "more_pages": "More pages",
+      "toggle_theme": "Toggle theme",
+      "toggle_sidebar": "Toggle sidebar",
+      "close_sidebar": "Close sidebar",
+      "toggle_nav": "Toggle navigation menu",
+      "back_to_home": "Back to home",
+      "clear_search": "Clear search",
+      "logo_alt": "AlertBox Logo",
+      "banner_alt": "Banner",
+      "toggle_provider": "Toggle {name}"
+    }
+  },
+  "header": {
+    "developers": "Developers",
+    "links": {
+      "about": "Good to know",
+      "pricing": "Pricing"
+    },
+    "actions": {
+      "get_started": "Get started"
+    },
+    "user_chip": {
+      "links": {
+        "dashboard": "My Dashboard",
+        "profile": "My Profile",
+        "account": "Account Settings"
+      },
+      "logout": "Logout"
+    }
+  },
+  "metadata": {
+    "title": "Alertbox.org | Open-Source & Private Donation Alerts",
+    "description": "Alertbox.org is a free, open-source alert box creator for streamers. Enjoy custom profiles, zero platform fees, and total privacy. Powered by Stripe, Ko-fi, and Buy Me a Coffee."
+  },
+  "pages": {
+    "docs": {
+      "devtools": "DevTools",
+      "use_header_credential": "Use My Header Credential",
+      "login_tooltip": "Please login to use your header credential",
+      "edit_page": "Edit this page",
+      "github": "GitHub",
+      "dialog": {
+        "title": "Use live account credentials?",
+        "description": "Interactive requests will execute with your active session token and affect real account data.",
+        "warning": "Do not enable while streaming or screen sharing.",
+        "cancel": "Cancel",
+        "confirm": "Enable with live token"
+      }
+    },
+    "notfound": {
+      "title": "Looks like you're lost.",
+      "description": "The page you requested doesn't exist.",
+      "back": "Go Home"
+    },
+    "index": {
+      "title": [
+        "Stream Freely.",
+        "Donate Privately."
+      ],
+      "description": "The real-time donation alert box built for everyone. Let your fans support your stream without revealing who you are.",
+      "actions": {
+        "primary": "Create Your Alert Box",
+        "secondary": "How It Works?",
+        "yourname": "your-name",
+        "claim": "Claim"
+      },
+      "hero": {
+        "features": [
+          {
+            "title": "By Creators",
+            "description": "to receive donations privately without exposing your identity."
+          },
+          {
+            "title": "For Creators",
+            "description": "to keep 100% of tips with direct routing via Stripe or Ko-fi."
+          },
+          {
+            "title": "Transparency by Design",
+            "description": "with an open-source codebase you can inspect and self-host."
+          }
+        ],
+        "studio": {
+          "connected": "Now we're connected with Streamlabs!",
+          "headline": "Centralize your stream stack. Connect platforms, route live alerts, and control every overlay.",
+          "continue_streamlabs": "Continue with Streamlabs"
+        }
+      },
+      "sections": {
+        "centralized_hub": {
+          "badge": "Seamless Integrations",
+          "title": "Connect your favorite tools and streamline alerts effortlessly",
+          "description": "Integrate your favorite payment gateways and OBS software to keep everything unified across your stream.",
+          "cta": "Start integrating"
+        },
+        "howitworks": {
+          "title": "How it Works?",
+          "description": "Direct, Secure, & Private",
+          "donated": "donated",
+          "test_message": "This is a test message.",
+          "steps_title": "Steps",
+          "viewer_guide_title": "Fans Guide",
+          "steps": [
+            {
+              "title": "Prepare Your Payment Gateway",
+              "description": "Ensure you have an active account with a supported provider like Stripe, Ko-fi, or Buy Me a Coffee."
+            },
+            {
+              "title": "Create Your Profile",
+              "description": "Sign up on Alertbox.org to generate your custom, privacy-focused streamer profile."
+            },
+            {
+              "title": "Connect via Webhook",
+              "description": "Link your payment gateway using our secure webhook so we can trigger alerts when you receive a donation."
+            },
+            {
+              "title": "Customize Your Alert Box",
+              "description": "Adjust the design, colors, and layout of your alerts to perfectly match your stream's aesthetic."
+            },
+            {
+              "title": "Add Overlay to OBS",
+              "description": "Copy your unique overlay URL and paste it as a Browser Source in your broadcasting software."
+            },
+            {
+              "title": "Go Live!",
+              "description": "You are all set. We handle the overlay and profile, while your funds go directly to you."
+            }
+          ],
+          "steps_for_viewer": [
+            {
+              "title": "Visit Streamer Profile (Optional)",
+              "description": "Go to the streamer's Alertbox.org page or click their direct donation link."
+            },
+            {
+              "title": "Make a Donation",
+              "description": "Pay securely through trusted platforms like Stripe, Buy Me a Coffee, or Ko-fi."
+            },
+            {
+              "title": "You're on Screen!",
+              "description": "That's it! Your support instantly triggers a live alert on their stream."
+            }
+          ],
+          "mockups": {
+            "payment_settings": "Payment Settings",
+            "connected": "Connected",
+            "create_profile": "Create Profile",
+            "your_link": "Your Link",
+            "display_name": "Display Name",
+            "accent_theme": "Accent Theme",
+            "save_settings": "Save Settings",
+            "webhook_settings": "Webhook Settings",
+            "active": "Active",
+            "webhook_instruction": "Paste this webhook URL into your provider developer dashboard to listen to events.",
+            "copy": "Copy",
+            "last_success": "Last success: 2 minutes ago (Stripe gateway)",
+            "alert_customizer": "Alert Customizer",
+            "alert_template": "Alert Template",
+            "alert_animation": "Alert Animation",
+            "bounce_up": "Bounce Up",
+            "browser_source_url": "Browser Source URL",
+            "browser_source_instruction": "Add this private URL as a Browser Source in OBS Studio or Streamlabs OBS.",
+            "sources": "Sources",
+            "alertbox_link": "Alertbox Link",
+            "gameplay": "Gameplay",
+            "webcam": "Webcam",
+            "main_canvas": "Main Canvas",
+            "channel_activity": "Channel Activity",
+            "live": "Live",
+            "recent_activity": "Recent Alert Activity",
+            "direct_100": "100% Direct",
+            "anonymous": "anonymous",
+            "net_revenue": "🎉 Net direct revenue:",
+            "welcome_bio": "Welcome to my tip page. Thank you for your support!",
+            "tip_amount": "Tip Amount",
+            "anonymous_fan": "Anonymous Fan",
+            "test_fan_msg": "Keep streaming! ❤️",
+            "send_alert": "Send Alert",
+            "complete_donation": "Complete Donation",
+            "selected_amount": "Selected Amount",
+            "change": "Change",
+            "credit_card": "Credit Card",
+            "pay_and_trigger": "Pay {amount} & Trigger Alert",
+            "live_overlay": "Live Overlay",
+            "viewers_count": "{count} Viewers",
+            "live_gameplay_stream": "Live Gameplay Stream",
+            "powered_by": "Powered by Alertbox.org",
+            "yourname": "yourname",
+            "your_stream_name": "Your Stream Name",
+            "rose": "Rose",
+            "tipped_banner": "{name} tipped {amount}",
+            "streamer_label": "Streamer"
+          }
+        },
+        "for_thai_people": {
+          "separate": "For Thai citizens currently residing in Thailand",
+          "title": "If our service doesn't meet your needs,",
+          "description": "and you are comfortable with the risks regarding your financial trail,",
+          "description2": "we highly recommend checking out %EasyDonate%.",
+          "faq": [
+            {
+              "q": "How is EasyDonate different from us?",
+              "a": {
+                "ezdn": [
+                  "EasyDonate triggers an alert only when a donor uploads a bank transfer slip for verification, and the funds are transferred directly to the streamer's bank account."
+                ],
+                "alertbox_org": [
+                  "However, we trigger alerts instantly when a donor makes a purchase, subscribes, or donates. Payment gateway providers like Stripe, Buy Me a Coffee, or Ko-fi send us a Webhook event to display the alert in real-time.",
+                  "This method protects the streamer's personal information, as the donor pays the payment gateway provider first before the funds are ultimately transferred to the streamer."
+                ]
+              }
+            },
+            {
+              "q": "Pricing & Fees",
+              "a": {
+                "ezdn": [
+                  "EasyDonate's free tier only allows up to 10 donation alerts per month and may display ads on the donation page.",
+                  "Please learn more about %EasyDonate's pricing here%."
+                ],
+                "alertbox_org": [
+                  "We are a non-profit platform. We charge zero platform fees. The only fees you incur are those deducted directly by your chosen payment gateways (e.g., Stripe, Buy Me a Coffee, Ko-fi), which are entirely out of our control.",
+                  "Because of this, our only source of revenue to maintain and keep Alertbox.org and tip-to.me running is through donations from our users."
+                ]
+              }
+            }
+          ],
+          "ref": "Check out EasyDonate.app",
+          "disclaimer": [
+            "We at AlertBox.org have no affiliation, partnership, or personal relationship with the management of EasyDonate.",
+            "AlertBox.org was created by a small group of passionate developers who share the same ideal:",
+            "\"True innovation flourishes when knowledge is free\"",
+            "Our intention in building AlertBox.org is not to destroy market competitors. We simply want to provide another alternative for everyone.",
+            "Built by humans, for humans, on Earth."
+          ]
+        },
+        "good_to_know": {
+          "title": "Deep FAQ",
+          "subtitle": "Streamer Secrets",
+          "description": "The hard questions about privacy, chargebacks, and fees that other alert platforms don't want to talk about.",
+          "insights": [
+            {
+              "title": "1. How do I mask my real name on Stripe/PayPal?",
+              "desc": "Alertbox doesn't touch your money, which means your gateway handles the billing statement. To stay anonymous, configure a custom 'Statement Descriptor' or 'Public Details' on your Stripe/Ko-fi dashboard. Avoid using personal PayPal accounts, as they expose your email and real name to donors."
+            },
+            {
+              "title": "2. How do I protect myself from troll chargebacks?",
+              "desc": "Troll donations are a huge risk. Since Alertbox connects directly to your Stripe or Ko-fi account, you can enable Stripe Radar rules to block high-risk cards. We also recommend setting a minimum alert threshold and using our alert delay features to intercept offensive messages before they display on stream."
+            },
+            {
+              "title": "3. Can I self-host Alertbox to avoid all tracking?",
+              "desc": "Yes, completely. Alertbox is open-source. You can run the entire system on your own server or a free service like Vercel/Fly.io. This ensures that no third party (including us) can ever track your donors, collect analytics, or change terms of service on you. Your overlay, your code, your absolute control."
+            }
+          ]
+        },
+        "social_proof": {
+          "badge": "Trusted by Creators Worldwide",
+          "description": "Powering donation alerts for streamers across the globe",
+          "aria_label": "Technology partners"
+        },
+        "privacy_guard": {
+          "title": "Zero-Trust Privacy Guard",
+          "subtitle": "Streamer Anonymity",
+          "description": "Alertbox is built to keep your financial trail separate from your streaming identity. Receive support directly, but reveal only what you choose.",
+          "items": {
+            "account": {
+              "title": "Masked Beneficiary Details",
+              "desc": "Your legal name, bank details, and email addresses are masked from payment records to protect you from doxxing."
+            },
+            "webhook": {
+              "title": "Gateway Webhook Ingest",
+              "desc": "Donors pay your chosen payment gateway directly. Alertbox only listens for webhook events to trigger the on-screen alert."
+            },
+            "tracking": {
+              "title": "Zero Transaction Trackers",
+              "desc": "We do not store, process, or sell donor profiles. Your transactions belong entirely to you and your payment gateway."
+            }
+          },
+          "simulator": {
+            "routing": "Privacy Routing",
+            "encrypted": "ENCRYPTED",
+            "exposed": "EXPOSED IN PLAIN TEXT",
+            "shield_active": "IDENTITY SHIELD: ACTIVE",
+            "shield_disabled": "IDENTITY SHIELD: DISABLED",
+            "disable_shield": "Disable Shield (Reveal)",
+            "enable_shield": "Enable Shield (Mask)",
+            "fields": {
+              "name": "Beneficiary Legal Name",
+              "account": "Payout Bank Account",
+              "email": "Streamer Private Email",
+              "routing": "Routing & Transit Code"
+            },
+            "values": {
+              "name": "Alex Rivers (Streamer)",
+              "account": "US Bank ****9840",
+              "email": "alex_rivers_official@gmail.com",
+              "routing": "RT-021000021"
+            }
+          }
+        },
+        "features": {
+          "headline": "Modern creators use our platform to elevate every stream alert, routing support directly through open primitives in a unified system that eliminates escrow middlemen.",
+          "card_onboarding": {
+            "title": "Guided Onboarding For Every Stream",
+            "description": "Get your broadcast overlay up and running in minutes with unified multi-gateway walkthroughs.",
+            "mockup_title": "Your overlay is ready!",
+            "mockup_desc": "Add this source to OBS Studio or Streamlabs to start receiving live alerts.",
+            "mockup_badge": "Alertbox Live",
+            "mockup_url": "overlay.alertbox.org/live",
+            "mockup_meta_left": "OBS • 60 FPS",
+            "mockup_meta_right": "● LIVE"
+          },
+          "card_realtime": {
+            "title": "Real-time Data",
+            "description": "Monitor webhook latency, gateway sync, and broadcast triggers instantly.",
+            "search_placeholder": "Search gateways...",
+            "gateways_label": "Active gateways",
+            "gateways_count": "4 running",
+            "sync_status_label": "Sync status",
+            "sync_status_value": "All passing",
+            "sync_rate": "✓ 100%"
+          },
+          "card_escrow": {
+            "kicker": "ZERO-ESCROW",
+            "title": "Direct P2P Settlement",
+            "description": "Funds settle directly into your own accounts with zero platform escrow.",
+            "footer": "100% Non-Custodial Architecture"
+          },
+          "card_scale": {
+            "title": "Built to Scale",
+            "description": "Broadcast-ready infrastructure designed to never drop an alert.",
+            "alerts_synced_label": "Alerts Synced",
+            "alerts_synced_value": "+99.9%",
+            "latency_label": "Edge Latency",
+            "latency_value": "<15ms"
+          }
+        },
+        "testimonials": {
+          "title": "Loved by Streamers",
+          "subtitle": "What Creators Say",
+          "items": [
+            {
+              "name": "Dear-zero-one",
+              "handle": "@dearzenone",
+              "role": "YouTube Streamer",
+              "quote": "Very interesting for me you guy have to try it too",
+              "avatar": "/promoted/avatar/dearzenone.png"
+            },
+            {
+              "name": "Petekung",
+              "handle": "@petekung",
+              "role": "Legend of Youtuber (torn niee..)",
+              "quote": "The privacy guard feature is a game changer for me.",
+              "avatar": "/promoted/avatar/petekung.png"
+            },
+            {
+              "name": "P'Pong",
+              "handle": "@banpong",
+              "role": "Cactus Seller",
+              "quote": "I love Cactus.",
+              "avatar": "/promoted/avatar/banpong.png"
+            },
+            {
+              "name": "Ponlponl123",
+              "handle": "@ponlponl123",
+              "role": "Developer",
+              "quote": "This project is for streamers who want 100% control over their donations.",
+              "avatar": "/promoted/avatar/ponlponl123-osu-avatar.png"
+            }
+          ]
+        },
+        "comparison": {
+          "title": "Why AlertBox.org?",
+          "subtitle": "Feature Comparison",
+          "description": "See how AlertBox.org stacks up against typical donation alert platforms.",
+          "headers": [
+            "Feature",
+            "AlertBox.org",
+            "Typical Platforms"
+          ],
+          "rows": [
+            {
+              "feature": "Platform Fee",
+              "alertbox": "0% Forever",
+              "others": "5% – 15%"
+            },
+            {
+              "feature": "Open Source",
+              "alertbox": true,
+              "others": false
+            },
+            {
+              "feature": "Privacy Protection",
+              "alertbox": true,
+              "others": false
+            },
+            {
+              "feature": "Self-Hostable",
+              "alertbox": true,
+              "others": false
+            },
+            {
+              "feature": "Custom Alert Design",
+              "alertbox": true,
+              "others": "Limited"
+            },
+            {
+              "feature": "Multiple Payment Gateways",
+              "alertbox": true,
+              "others": "Platform-locked"
+            },
+            {
+              "feature": "Real-time Webhooks",
+              "alertbox": true,
+              "others": "Varies"
+            },
+            {
+              "feature": "No Ads",
+              "alertbox": true,
+              "others": false
+            }
+          ]
+        },
+        "pricing_highlight": {
+          "title": "Forever Free",
+          "subtitle": "No hidden fees. No premium tiers. No catches.",
+          "price": "$0",
+          "period": "forever",
+          "description": "AlertBox.org is a non-profit, open-source project. Every feature is free for every creator.",
+          "features": [
+            "Unlimited donation alerts",
+            "Custom overlay design",
+            "Multiple payment gateways",
+            "Privacy-first architecture",
+            "Self-hostable codebase",
+            "Community support"
+          ],
+          "cta": "Start Creating — It's Free",
+          "footnote": "Only standard payment gateway fees apply (Stripe, Ko-fi, etc.)"
+        },
+        "faq": {
+          "title": "Questions & Answers",
+          "subtitle": "Frequently Asked",
+          "description": "Everything you need to know about the most advanced stream alert platform on the market.",
+          "items": [
+            {
+              "q": "Is AlertBox.org really free?",
+              "a": "Yes, 100% free. We are a non-profit, open-source project. We charge zero platform fees. The only fees you'll ever pay are the standard processing fees from your chosen payment gateway (Stripe, Ko-fi, Buy Me a Coffee)."
+            },
+            {
+              "q": "How does AlertBox protect my privacy?",
+              "a": "Donations are processed through third-party payment gateways. AlertBox never sees your financial data. We only receive webhook notifications to trigger alerts. Your real name, email, and bank details are never exposed to donors."
+            },
+            {
+              "q": "Which payment gateways are supported?",
+              "a": "We currently support Stripe, Buy Me a Coffee, Ko-fi, and FeelFreePay. More integrations are coming soon. Each gateway sends us webhook events when a donation occurs."
+            },
+            {
+              "q": "Can I self-host AlertBox?",
+              "a": "Absolutely. AlertBox is fully open-source under a permissive license. You can clone the repository, deploy it on your own infrastructure, and have complete control over your data and alerts."
+            },
+            {
+              "q": "How do I set up alerts for my stream?",
+              "a": "It takes under 2 minutes: Create a profile, connect your payment gateway via webhook, customize your alert design, then copy the overlay URL into OBS as a Browser Source. That's it!"
+            },
+            {
+              "q": "What makes AlertBox different from Streamlabs or StreamElements?",
+              "a": "Unlike closed-source platforms, AlertBox is open-source, charges 0% platform fees, protects creator privacy through webhook-based architecture, and gives you full ownership of your data and alerts."
+            }
+          ]
+        },
+        "cta_banner": {
+          "badge": "No gateway middleman fees",
+          "title": "Ready to Go Live?",
+          "description": "Set up your donation alerts in under 2 minutes. Free forever, no credit card required.",
+          "cta": "Create Your Alert Box",
+          "secondary": "View on GitHub",
+          "footnote": "Free forever • No credit card • Open source"
+        },
+        "cinematic_insights": {
+          "ledger_meta": [
+            {
+              "badge": "Anonymity",
+              "label": "Zero Intermediary",
+              "desc": "Billing statement settles directly between donor and your gateway."
+            },
+            {
+              "badge": "Chargeback Risk",
+              "label": "Native Radar Rules",
+              "desc": "Stripe Radar blocks high-risk cards; alert buffer intercepts trolls."
+            },
+            {
+              "badge": "Sovereignty",
+              "label": "Client-Side Code",
+              "desc": "Deploy anywhere. Zero telemetry, zero tracking, zero vendor lock-in."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "app": {
+    "sidebar": {
+      "links": {
+        "connection": "Integrations",
+        "profile": "My Profile",
+        "alertbox": {
+          "title": "Alert Box",
+          "donation": "Donations",
+          "subscription": "Subscriptions",
+          "purchased": "Purchases"
+        },
+        "settings": {
+          "title": "Settings",
+          "account": "Account",
+          "security": "Security",
+          "appearance": "Appearance",
+          "alerts": "Alerts",
+          "danger": "Danger Zone"
+        },
+        "explore": "Explore",
+        "account_section": "Account",
+        "organization_section": "Organization",
+        "finance_section": "Finance",
+        "overview": "Overview",
+        "members_staff": "Members & Staff",
+        "channels": "Channels",
+        "audit_logs": "Audit Logs",
+        "org_settings": "Settings",
+        "billing_plans": "Billing & Plans",
+        "home": "Home",
+        "my_supporters": "My Supporters",
+        "leaderboard": "Leaderboard",
+        "analytics": "Analytics",
+        "transactions": "Transactions"
+      },
+      "collapse": "Collapse"
+    },
+    "login": {
+      "title": "Welcome",
+      "description": "Access your account and continue your journey with us",
+      "disclaimer": "By signing in, you agree to our Terms of Service, Privacy Policy, and additional policies for our services.",
+      "methods": {
+        "discord": "Continue with Discord",
+        "google": "Continue with Google",
+        "streamlabs": "Continue with Streamlabs"
+      },
+      "beta": {
+        "title": "Alertbox is currently in Public Beta",
+        "description": "We are enabling Google and Streamlabs logins soon; please use Discord to sign in for now."
+      },
+      "announcement": {
+        "title": "Please Note",
+        "description": "Google login is currently under development and pending registration. We apologize for the inconvenience; please use Discord to sign in during this time."
+      }
+    },
+    "streamer_mode_protection": {
+      "title": "Streamer Mode Protection",
+      "description": "We can't display certain information because you have Streamer Mode enabled. Please disable Streamer Mode to access your dashboard.",
+      "button": "I Understand"
+    },
+    "dashboard": {
+      "title": "My Dashboard"
+    },
+    "account": {
+      "title": "Account Settings",
+      "display_name": "Display Name",
+      "display_name_placeholder": "Your awesome display name",
+      "bio": "About Me",
+      "bio_description": "Share a little bit about yourself, your stream, or what you do.",
+      "bio_placeholder": "Tell the world about yourself...",
+      "save": "Save Settings",
+      "success": "Account settings updated!",
+      "error": "Failed to update settings",
+      "illegal_content": "Your content contains illegal, NSFW, or prohibited material that is not allowed.",
+      "fatal": "An error occurred",
+      "change_banner": "Change Banner",
+      "change_avatar": "Change Avatar",
+      "crop_avatar": "Crop Avatar",
+      "crop_banner": "Crop Banner",
+      "crop_apply": "Apply Crop",
+      "crop_cancel": "Cancel",
+      "zoom": "Zoom",
+      "edit_display_name": "Edit Display Name",
+      "display_name_dialog_title": "Change Display Name",
+      "display_name_dialog_description": "This is how your name will appear to others on the platform.",
+      "eyebrow": "My Account",
+      "subtitle": "Manage your user account profile and settings"
+    },
+    "profile": {
+      "title": "My Profile",
+      "basic_info": "Basic Info",
+      "accent_color": "Profile Accent Color",
+      "accent_color_description": "Choose the main accent color for your profile page.",
+      "get_started": {
+        "title": "Claim Your Profile URL",
+        "description": "Choose a unique username for your donation page. This will be the link you share with your fans.",
+        "regis": "Claim URL",
+        "youre_in_cooldown": "You recently updated your profile link. You can only change your profile URL once every 7 days.",
+        "reset_in": "You will be able to change your profile link after {time}.",
+        "change": "Change Profile URL"
+      },
+      "my_uri": "My Profile Link",
+      "manage": {
+        "title": "Manage",
+        "publish": "Publish now",
+        "unpublish": "Unpublish"
+      },
+      "socials": {
+        "title": "Social Media",
+        "save": "Save",
+        "placeholder": "Your Username",
+        "discord_placeholder": "Invite Code e.g. ABC123",
+        "twitch": "Twitch.Tv",
+        "youtube": "Youtube",
+        "twitter": "Twitter",
+        "facebook": "Facebook",
+        "reddit": "Reddit",
+        "discord": "Discord",
+        "instagram": "Instagram",
+        "tiktok": "TikTok",
+        "github": "GitHub",
+        "custom": "Custom Link (HTTPS)",
+        "modal_title": "Creator Social Links",
+        "modal_desc": "Add up to {max} social channels or custom HTTPS links. Drag handles to reorder or toggle visibility.",
+        "label_placeholder": "Label (optional, e.g. VODs)",
+        "add": "Add",
+        "empty": "No social links yet. Add your first link above.",
+        "save_changes": "Save Changes",
+        "saved_toast": "Social links updated",
+        "save_failed": "Failed to save social links.",
+        "network_error": "Network error while saving social links.",
+        "max_links_error": "Maximum of {max} social links allowed.",
+        "enter_url_error": "Enter a valid https:// URL.",
+        "enter_handle_error": "Enter a handle or https:// URL.",
+        "custom_https_error": "Custom links must strictly start with https://",
+        "custom_url_error": "Enter a valid public https:// URL.",
+        "invalid_handle_error": "Invalid {platform} handle or https:// URL.",
+        "remove_aria": "Remove social link"
+      },
+      "preview": {
+        "official_account": "Official Account",
+        "no_bio": "This streamer hasn't set their bio yet.",
+        "support_title": "Support Streamer",
+        "support_desc": "Send a tip to show your appreciation!",
+        "tip_button": "TIP TO ME",
+        "select_amount": "Select Amount",
+        "custom_amount": "Custom Amount",
+        "name": "Name",
+        "support_message": "Support Message",
+        "message_placeholder": "Say something nice...",
+        "payment_gateway": "Payment Gateway",
+        "no_gateways": "No Payment Gateways",
+        "no_gateways_desc": "{name} has not configured any payment methods yet.",
+        "initializing_checkout": "INITIALIZING SECURE CHECKOUT...",
+        "tip_action": "TIP {symbol}{amount} TO {name}",
+        "support_on": "SUPPORT {name} ON {method}",
+        "tip_success_title": "Tip Sent Successfully!",
+        "tip_success_desc": "Thank you for supporting {name}! Your tip of {amount} has been processed securely and will show up on stream.",
+        "send_another_tip": "SEND ANOTHER TIP"
+      },
+      "my_profile": "My Profile",
+      "no_public_handle": "No public handle",
+      "read_only_notice": "You have read-only access to this channel profile. Profile modifications require editor permissions.",
+      "color_hex": "Color Hex:",
+      "danger": {
+        "title": "Channel Danger Zone",
+        "description": "Permanently delete this channel and disable donation pages.",
+        "button": "Delete Channel",
+        "dialog_title": "Delete Channel Permanently?",
+        "dialog_desc": "Are you sure you want to delete @{name}? Public donation links for this channel will cease to accept payments.",
+        "confirm_label": "Type channel handle {name} to confirm:",
+        "confirm_placeholder": "handle"
+      },
+      "toasts": {
+        "published": "Channel published successfully",
+        "publish_failed": "Failed to publish channel",
+        "unpublished": "Channel unpublished",
+        "unpublish_failed": "Failed to unpublish channel",
+        "deleted": "Channel \"{name}\" deleted",
+        "delete_failed": "Failed to delete channel",
+        "delete_network": "Network error deleting channel"
+      },
+      "public_page": {
+        "not_ready_title": "Streamer not ready",
+        "not_ready_desc": "This streamer hasn't quite set up their page yet.",
+        "display_name_placeholder": "Display Name",
+        "bio_placeholder": "Tell them about yourself...",
+        "change_banner": "Change Banner",
+        "upload_banner": "Upload Banner",
+        "remove_banner": "Remove banner",
+        "change_avatar": "Change Avatar",
+        "continue_with": "Continue with",
+        "select_other_method": "Select other tipping method",
+        "terms_prefix": "By processing to donation means you're agreeing to both our ",
+        "terms_link": "terms of service",
+        "terms_suffix": " and the payment provider's terms",
+        "removed": "Channel {type} removed",
+        "remove_failed": "Failed to remove {type}",
+        "remove_network": "Network error removing {type}"
+      },
+      "report": {
+        "trigger": "Report",
+        "title": "Report {name}",
+        "description": "Help us keep the community safe. Your report will be reviewed by our team.",
+        "topic_label": "Topic",
+        "topics": {
+          "INAPPROPRIATE_CONTENT": "Inappropriate content",
+          "IMPERSONATION": "Impersonation",
+          "FRAUD_SCAM": "Fraud or scam",
+          "HARASSMENT": "Harassment or hate speech",
+          "SPAM": "Spam or misleading",
+          "OTHER": "Other"
+        },
+        "message_label": "Details",
+        "message_placeholder": "Describe the issue (at least 10 characters)...",
+        "email_label": "Your Email Address",
+        "email_placeholder": "you@example.com",
+        "submit": "Submit Report",
+        "hold_to_submit": "Hold to Submit",
+        "submitted": "Report submitted. Thank you for helping keep Alertbox safe.",
+        "submit_failed": "Failed to submit report",
+        "rate_limited": "Too many reports submitted. Please wait before trying again.",
+        "network_error": "Network error submitting report",
+        "message_too_short": "Please enter at least 10 characters describing the issue",
+        "email_required": "Please enter a valid email address",
+        "email_checking": "Checking email domain...",
+        "email_mx_valid": "Email domain verified",
+        "email_mx_invalid": "Invalid or undeliverable email domain (no MX record)"
+      }
+    },
+    "alertbox": {
+      "title": "Alertbox",
+      "donation": {
+        "title": "Tip",
+        "description": "We are working hard to bring this feature to you, stay tuned!",
+        "or": "OR",
+        "streamlabs": {
+          "title": "Use Streamlabs integration!",
+          "description": "You can connect alertbox.org to your Streamlabs to let us trigger your overlay when we get your donation events via webhook.",
+          "button": "Connect with Streamlabs"
+        }
+      },
+      "subscription": {
+        "title": "Membership"
+      },
+      "purchased": {
+        "title": "Purchased"
+      }
+    },
+    "security": {
+      "title": "Account Security",
+      "description": "Manage your account security settings, such as changing your password, two-factor authentication, and recent login activity to ensure your account is safe and properly protected.",
+      "registered": "Registered On",
+      "registered_with": "Registered With",
+      "email": {
+        "title": "Linked Email",
+        "description": "This email is used for logging in and for important communications regarding your account. Please ensure this is an active email address you have access to."
+      },
+      "device": {
+        "title": "Active Sessions",
+        "description": "A list of devices logged into your account. If you see an unfamiliar device or location, please change your password immediately and review your account activity.",
+        "unknown": "Unknown",
+        "this": "This Device",
+        "unselected_map": "Please select the device to view map",
+        "info": {
+          "browser": "Browser",
+          "os": "Operating System",
+          "cpu_architecture": "CPU architecture",
+          "ip": "IP Address",
+          "location": "Approximate Location",
+          "lat": "Latitude",
+          "lon": "Longitude",
+          "country": "Country",
+          "region": "Region",
+          "city": "City",
+          "postal": "Postal Code",
+          "isp": "ISP",
+          "as": "ASN",
+          "expires": "Expires At",
+          "time": "Login Time",
+          "last_used": "Last Used"
+        },
+        "manage": {
+          "title": "Manage this",
+          "revoke": "Revoke Access",
+          "cant_selfrevoke": "Self-access cannot be revoked.",
+          "disable": "End this session",
+          "disabled": "This session has been disabled"
+        },
+        "unknown_location": "Unknown Location"
+      },
+      "eyebrow": "My Account",
+      "map_title": "Session Approximate Location Map",
+      "toasts": {
+        "revoke_failed": "Failed to revoke device session",
+        "revoke_network": "Network error revoking device session",
+        "load_failed": "Failed to load active sessions"
+      }
+    },
+    "connections": {
+      "title": "Integrations",
+      "description": "Connect your preferred gateways. We only listen for webhooks to trigger your alerts—we never touch your money or access your banking details.",
+      "tabs": {
+        "payment": "Payment Integrations",
+        "trigger": "Chain Trigger"
+      },
+      "sections": {
+        "active": "Active Integrations",
+        "active_desc": "Currently connected and actively receiving donation webhook alerts.",
+        "active_empty": "No active integrations yet. Connect an available integration below.",
+        "available": "Available Integrations",
+        "available_desc": "Ready to configure and connect to your Alertbox account right now.",
+        "unavailable": "Unavailable Integrations",
+        "unavailable_desc": "Upcoming integrations currently under development on our roadmap."
+      },
+      "privacy": "Privacy",
+      "payout": "Payout",
+      "providers": {
+        "stripe": {
+          "name": "Stripe",
+          "description": "Enterprise-grade payment gateway for accepting credit/debit cards, Apple Pay, and Google Pay globally.",
+          "privacy": "Highest. Viewers pay on Stripe's secure checkout. Alertbox.org only receives a webhook notification without any of your sensitive banking data.",
+          "payout": "Direct to your bank account based on your Stripe payout schedule."
+        },
+        "kofi": {
+          "name": "Ko-fi",
+          "description": "A popular, zero-fee platform for creators to receive one-time donations and subscriptions.",
+          "privacy": "Strong. Donors interact with your Ko-fi username, keeping your real identity safe. We simply read the alert signal.",
+          "payout": "Instant. Funds go directly to your connected PayPal or Stripe account."
+        },
+        "bmac": {
+          "name": "Buy Me a Coffee",
+          "description": "A fast, friendly way for fans to support your stream with a simple checkout experience.",
+          "privacy": "Strong. Viewers donate on your public creator page. Alertbox.org only processes the notification payload to show the alert.",
+          "payout": "Directly to your bank account via standard Buy Me a Coffee payout methods."
+        },
+        "xendit": {
+          "name": "Xendit",
+          "description": "Leading payment gateway in Southeast Asia, optimized for local bank transfers, e-wallets, and cards.",
+          "privacy": "Highest. Viewers pay on Xendit's secure checkout. Alertbox.org only receives a webhook notification without any of your sensitive banking data.",
+          "payout": "Direct to your bank account based on your Xendit payout schedule."
+        },
+        "omise": {
+          "name": "Omise",
+          "description": "A leading payment gateway in Southeast Asia, supporting a wide range of local and international payment methods.",
+          "privacy": "Highest. Viewers pay on Omise's secure checkout. Alertbox.org only receives a webhook notification without any of your sensitive banking data.",
+          "payout": "Direct to your bank account based on your Omise payout schedule."
+        },
+        "2c2p": {
+          "name": "2C2P",
+          "description": "Comprehensive payment platform helping businesses accept payments from across Southeast Asia and beyond.",
+          "privacy": "Highest. Viewers pay on 2C2P's secure checkout. Alertbox.org only receives a webhook notification without any of your sensitive banking data.",
+          "payout": "Direct to your bank account based on your 2C2P payout schedule."
+        },
+        "feelfreepay": {
+          "name": "FeelFreePay",
+          "description": "Seamless payment gateway optimized for quick and easy local transactions and QR codes.",
+          "privacy": "High. Alertbox.org only listens for the successful transaction signal to trigger your alert without accessing your financial data.",
+          "payout": "Funds collected from donors are processed and can be withdrawn to your registered bank account on a weekly basis."
+        },
+        "youtube": {
+          "name": "YouTube",
+          "description": "Receive alerts for new subscribers, channel memberships, and Super Chats.",
+          "privacy": "Strong. We only monitor for new events. We never access your private channel data or personal information.",
+          "payout": "N/A (Handled by YouTube/Google)"
+        },
+        "facebook": {
+          "name": "Facebook",
+          "description": "Get real-time alerts for new followers, stars, and supporters on your Facebook Gaming page.",
+          "privacy": "High. Alertbox.org only listens for event notifications. Your account remains private and secure.",
+          "payout": "N/A (Handled by Meta/Facebook)"
+        },
+        "twitch": {
+          "name": "Twitch",
+          "description": "Connect your Twitch channel for alerts on new followers, subscriptions, and bits.",
+          "privacy": "Strong. We only read the stream event signals. Your Twitch account security is never compromised.",
+          "payout": "N/A (Handled by Twitch/Amazon)"
+        },
+        "patreon": {
+          "name": "Patreon",
+          "description": "Automate your alerts for new patrons and membership tier updates.",
+          "privacy": "High. We only receive notification of new support. We do not have access to your patron lists or payment details.",
+          "payout": "N/A (Handled by Patreon)"
+        },
+        "streamlabs": {
+          "name": "Streamlabs",
+          "description": "Forward your donation alerts to Streamlabs to trigger their widgets and integrations.",
+          "privacy": "Strong. We only send the alert payload to your Streamlabs socket token. Your account remains secure.",
+          "payout": "N/A (Alert Forwarding)",
+          "oauth": {
+            "connecting": "Connecting with Streamlabs",
+            "connected": "Successfully connected with Streamlabs",
+            "failed": "Failed to connect with Streamlabs",
+            "connecting_description": "We're now connecting your Streamlabs account to Alertbox.org Please wait for a moment...",
+            "connected_description": "You can now forward donations from your viewers to Streamlabs",
+            "failed_description": "Please try again later"
+          }
+        },
+        "discord": {
+          "name": "Discord",
+          "description": "Instantly send a notification to your Discord community when your stream goes live or triggers an alert.",
+          "privacy": "Strong. We only send notifications to your configured webhook or channel. Your account remains secure."
+        }
+      },
+      "placeholder": "Webhook Secret Here",
+      "howto": "How to connect?",
+      "update": "Update",
+      "soon": "Coming Soon",
+      "status": {
+        "notconnected": "Not Connected",
+        "connect": "Connect",
+        "connected": "Connected",
+        "disconnect": "Disconnect"
+      },
+      "kofi_setup": {
+        "back": "Back to Integrations",
+        "title": "Ko-fi Setup",
+        "description": "Connect your Ko-fi account to trigger alerts when you receive donations",
+        "steps_title": "Setup Instructions",
+        "step1_title": "Copy Verification Code",
+        "step1_desc_prefix": "Go to your ",
+        "step1_desc_link": "Ko-fi Integrations Page",
+        "step1_desc_suffix": " and scroll down to the API / Webhooks section. Copy the Verification Code.",
+        "step2_title": "Configure Webhook URL on Ko-fi",
+        "step2_desc": "Paste the Webhook URL below into the Webhooks URL field on your Ko-fi integrations settings and click save.",
+        "step3_title": "Enter Credentials on This Page",
+        "step3_desc": "Enter your Ko-fi Username and paste the Verification Code you copied from Step 1 into the form on the right.",
+        "step4_title": "Save and Go Live",
+        "step4_desc": "Save settings and you're good to go! Alertbox will now process your Ko-fi donations in real-time.",
+        "settings_title": "Integration Settings",
+        "username": "Ko-fi Username",
+        "username_desc": "Used to redirect donors to your Ko-fi profile page",
+        "secret": "Verification Code / Webhook Secret",
+        "secret_placeholder": "Verification Code",
+        "btn_connect": "Connect Account",
+        "btn_update": "Update Settings",
+        "btn_disconnect": "Disconnect Integration",
+        "confirm_disconnect": "Are you sure you want to disconnect Ko-fi?",
+        "success_save": "Connection settings saved successfully!",
+        "success_disconnect": "Successfully disconnected",
+        "error_fields": "Please fill in all fields",
+        "error_save": "Failed to save settings",
+        "error_disconnect": "Failed to disconnect",
+        "error_network": "Network error occurred",
+        "copied": "Webhook URL copied!",
+        "step0_title": "First, finish your Ko-fi account.",
+        "step0_desc": "Make sure your Ko-fi creator page and payout account are fully configured before enabling webhook alerts.",
+        "open_integrations_page": "Go to Ko-fi Integrations Page",
+        "invalid_username": "Invalid Ko-fi username format"
+      },
+      "bmac_setup": {
+        "back": "Back to Integrations",
+        "title": "Buy Me a Coffee Setup",
+        "description": "Connect your Buy Me a Coffee account to trigger alerts when you receive donations",
+        "steps_title": "Setup Instructions",
+        "step1_title": "Go to Webhooks Settings",
+        "step1_desc_prefix": "Click the link to go directly to ",
+        "step1_desc_link": "Buy Me a Coffee Webhooks Settings",
+        "step1_desc_suffix": " (since there is no direct navigation menu to this page in their dashboard).",
+        "step2_title": "Add Webhook URL",
+        "step2_desc": "Click \"Create new webhook\" to open the creation card. Enter the target Webhook URL (shown below) in the \"Add your Webhook URL\" input field.",
+        "step3_title": "Select Webhook Events",
+        "step3_desc": "In the \"Add events\" field, select the following supported events:",
+        "step4_title": "Copy Webhook Secret",
+        "step4_desc": "After creating the webhook, copy the generated Webhook Secret key.",
+        "step5_title": "Enter Credentials & Connect",
+        "step5_desc": "Return to this page. Enter your Buy Me a Coffee username in the first input, paste the copied Webhook Secret into the second input, and click \"Connect Account\".",
+        "settings_title": "Integration Settings",
+        "username": "Buy Me a Coffee Username",
+        "username_desc": "Used to redirect donors to your Buy Me a Coffee page",
+        "secret": "Webhook Secret",
+        "secret_placeholder": "Webhook Secret",
+        "btn_connect": "Connect Account",
+        "btn_update": "Update Settings",
+        "btn_disconnect": "Disconnect Integration",
+        "confirm_disconnect": "Are you sure you want to disconnect Buy Me a Coffee?",
+        "success_save": "Connection settings saved successfully!",
+        "success_disconnect": "Successfully disconnected",
+        "error_fields": "Please fill in all fields",
+        "error_save": "Failed to save settings",
+        "error_disconnect": "Failed to disconnect",
+        "error_network": "Network error occurred",
+        "copied": "Webhook URL copied!",
+        "open_webhooks_page": "Go to Buy Me a Coffee Webhooks Page"
+      },
+      "streamlabs_setup": {
+        "back": "Back",
+        "settings_title": "Alert Relay Settings",
+        "relay_bmac_donation": "Buy Me a Coffee Donations",
+        "relay_bmac_donation_desc": "Relay single donation alerts to Streamlabs",
+        "relay_bmac_membership": "Buy Me a Coffee Memberships",
+        "relay_bmac_membership_desc": "Relay subscriber and membership alerts",
+        "relay_kofi_donation": "Ko-fi Donations",
+        "relay_kofi_donation_desc": "Relay page tips and donation alerts",
+        "relay_kofi_purchase": "Ko-fi Shop Purchases",
+        "relay_kofi_purchase_desc": "Relay Ko-fi shop items purchase events",
+        "relay_stripe": "Stripe Payment Success",
+        "relay_stripe_desc": "Relay direct card payment success events",
+        "btn_save": "Save Settings",
+        "btn_disconnect": "Disconnect Integration",
+        "logs_title": "Relay Event Logs",
+        "no_logs": "No relay events logged yet",
+        "no_logs_desc": "Relayed events will show up here in real time",
+        "confirm_disconnect_title": "Confirm Disconnection",
+        "confirm_disconnect_desc": "Are you sure you want to disconnect from Streamlabs? Webhook event notifications will no longer be forwarded.",
+        "btn_cancel": "Cancel",
+        "btn_confirm": "Confirm",
+        "success_save": "Settings updated successfully",
+        "error_save": "Failed to update settings",
+        "success_disconnect": "Disconnected successfully",
+        "error_disconnect": "Failed to disconnect",
+        "error_load": "Error loading integration settings",
+        "error_network": "Network error",
+        "enable_all": "Enable all",
+        "pause_all": "Pause all",
+        "saving": "Saving...",
+        "saved": "Saved",
+        "connect_cta": "Connect with Streamlabs",
+        "disconnected_title": "Streamlabs is not connected",
+        "disconnected_desc": "Connect your Streamlabs account to automatically forward donation, membership, and purchase webhooks from your connected payment gateways to your Streamlabs overlays.",
+        "setup_gateway": "Set up",
+        "active_rules_count": "{active} of {total} active",
+        "stat_total": "Total",
+        "stat_delivered": "Delivered",
+        "stat_failed": "Failed",
+        "filter_all": "All",
+        "filter_completed": "Delivered",
+        "filter_failed": "Failed",
+        "filter_pending": "Pending",
+        "no_filtered_logs": "No events match this filter",
+        "no_filtered_logs_desc": "Try selecting another status filter to inspect other relay events.",
+        "status_completed": "Delivered",
+        "status_failed": "Failed",
+        "status_pending": "Pending",
+        "danger_zone_title": "Disconnect Streamlabs",
+        "danger_zone_desc": "Stop relaying alerts to Streamlabs and revoke the stored OAuth connection."
+      },
+      "load_error": "Failed to load integrations.",
+      "stripe_connect_name": "Stripe Connect",
+      "setup_common": {
+        "how_to_setup": "How to setup",
+        "mark_done": "Mark as done",
+        "copy_endpoint": "Copy your endpoint",
+        "secret_warning": "Please ensure the secret is correct, because even when the preview widget works it does not mean the secret is valid. An incorrect secret will prevent alert recognition.",
+        "live_preview": "Live Preview",
+        "invalid_username": "Invalid username format",
+        "loading_preview": "Loading preview...",
+        "enter_username_preview": "Enter username to preview",
+        "username_placeholder": "username",
+        "via": "via ",
+        "error_prefix": "Error: "
+      },
+      "stripe_setup": {
+        "connecting_title": "Connecting with Stripe",
+        "connected_title": "Successfully connected with Stripe",
+        "failed_title": "Failed to connect with Stripe",
+        "connecting_desc": "We're now connecting your Stripe account to Alertbox.org. Please wait...",
+        "connected_desc": "You can now accept direct Stripe card donations and trigger live alerts",
+        "failed_desc": "Please try again later",
+        "gateway_desc": "Enterprise-grade payment gateway for accepting credit/debit cards, Apple Pay, and Google Pay globally."
+      },
+      "redirect": {
+        "redirecting_streamer": "Redirecting to streamer settings...",
+        "invalid_state": "Invalid connection redirect. Organization or streamer not found."
+      },
+      "toasts": {
+        "save_failed": "Failed to save integration settings",
+        "save_network": "Network error saving integration settings",
+        "disconnect_failed": "Failed to disconnect integration",
+        "disconnect_network": "Network error disconnecting integration",
+        "oauth_init_failed": "Failed to initialize OAuth connection",
+        "oauth_untrusted_url": "Blocked untrusted OAuth redirect URL",
+        "oauth_network": "Network error starting OAuth flow"
+      },
+      "disconnect_dialog": {
+        "title": "Confirm Disconnection",
+        "title_provider": "Disconnect {name}?",
+        "desc_webhook": "Disconnecting removes your webhook secret and creator handle, and stops incoming payment notifications from triggering alerts for this channel.",
+        "desc_confirm_provider": "Are you sure you want to disconnect {name}? All secret credentials will be permanently removed, and Alertbox will stop receiving donation webhook triggers from this platform."
+      }
+    },
+    "danger": {
+      "title": "Danger Zone",
+      "description": "This is where you'll find settings that could have a significant impact on your account. Please proceed with caution and make sure you understand the consequences of your actions before proceeding.",
+      "delete_account": {
+        "title": "Delete My Account",
+        "description": "This action is irreversible and will remove all data associated with your account from our system, including your streamer profile and all settings. Please consider carefully before proceeding.",
+        "cancel": "Cancel",
+        "delete": "Delete My Account"
+      },
+      "eyebrow": "My Account",
+      "toasts": {
+        "delete_failed": "Failed to delete account",
+        "delete_network": "Network error while deleting account"
+      }
+    },
+    "success": {
+      "title": "All done.",
+      "description": "Action completed successfully.",
+      "button": "Continue"
+    },
+    "failed": {
+      "title": "Oops!",
+      "description": "That didn't work. Let's give it another shot.",
+      "button": "Retry"
+    },
+    "preparing": {
+      "title": "Getting ready...",
+      "description": "Loading your preferences and preparing your dashboard."
+    },
+    "redirect": {
+      "title": "Redirecting...",
+      "description": "We're getting everything ready for you. Please wait a moment.",
+      "manually": {
+        "placeholder": "Redirect not working?",
+        "link": "Click here to proceed manually"
+      }
+    },
+    "feedback_button": "Tell us",
+    "feedback_sent": "Thank you for your feedback!",
+    "feedback_failed": "Failed to send feedback",
+    "onboarding": {
+      "welcome": {
+        "title": "The best workspace for you",
+        "subtitle": "was Here!"
+      },
+      "create_org": {
+        "intro": "Show the world\nwhat you can do",
+        "wait_title": "Give me a couple minute...",
+        "ready_title": "Perfect! Your team is ready",
+        "name_title": "First, name your team",
+        "creating_desc": "We're building your organization...",
+        "later_hint": "You can change this later",
+        "go_to": "Go to {name}",
+        "toast_failed": "Failed to create organization",
+        "toast_created": "Organization \"{name}\" created!",
+        "toast_network": "Network error while creating organization"
+      },
+      "join_org": {
+        "intro_1": "We're moved\nto new home",
+        "intro_2": "Work together\nAlways better",
+        "enter_code": "Enter the invitation code",
+        "otp_placeholder": "xxxxxxxx",
+        "no_code_hint": "No invite code? You should ask your organization admin to create one for you or create your own workspace!",
+        "expired": "Expired",
+        "time_remaining": "{mins}m {secs}s",
+        "verifying_code": "Verifying code...",
+        "joining_workspace": "Joining workspace...",
+        "tear_ticket_hint": "Tear the ticket to join",
+        "create_own_workspace": "Create my own workspace",
+        "reject": "Reject",
+        "ticket": {
+          "admit": "Admit",
+          "code_prefix": "No. ",
+          "motto": "Bring a small idea. Leave with a little momentum.",
+          "invited_by": "You got invited by ",
+          "inviter_fallback": "an Admin"
+        },
+        "toasts": {
+          "invalid_code": "Invalid or expired invitation code",
+          "verify_network": "Network error verifying invitation code",
+          "code_expired": "This invitation code has expired",
+          "accept_failed": "Failed to accept invitation",
+          "joined": "Joined {orgName} successfully!",
+          "join_network": "Network error joining organization"
+        }
+      },
+      "create_channel": {
+        "step0_title": "The new journey is coming..",
+        "step1_title": "Everyone should call you...",
+        "step1_hint_prefix": "You can change this later ",
+        "step1_hint_suffix": "but username cannot.",
+        "name_placeholder": "your name",
+        "hello_name": "Hello {name}!",
+        "glad_title": "Glad to see you here",
+        "almost_done": "Almost done...",
+        "lets_go": "Let's go",
+        "still_working": "We're still working on",
+        "bring_to_stage": "Now let's bring you to the stage...",
+        "toast_created": "Channel \"{name}\" created!",
+        "toast_failed": "Failed to create channel",
+        "toast_network": "Network error while creating channel",
+        "mock_profiles": {
+          "kai_role": "YouTube Streamer",
+          "kai_bio": "Chill gaming & late night streams",
+          "torn_role": "Content Creator",
+          "torn_bio": "Legend of Youtuber (torn niee..)",
+          "cactuzz_role": "Studio Lead",
+          "cactuzz_bio": "I love Cactus & creative art",
+          "ponlponl_role": "Developer",
+          "ponlponl_bio": "Building AlertBox.org for everyone"
+        }
+      }
+    },
+    "org": {
+      "overview": {
+        "eyebrow": "Organization Management",
+        "example_placeholder": "e.g. Acme Studio, Team Vitality",
+        "manage_all": "Manage All",
+        "skyline_unit": "transaction"
+      },
+      "members": {
+        "eyebrow": "Team & Delegated Access",
+        "title": "Members & Staff",
+        "subtitle": "Manage teammates, granular bitmask permissions, and channel assignments for {org}.",
+        "invite_button": "Invite Member",
+        "search_placeholder": "Search by name, email, or role...",
+        "total_staff": "Total Staff:",
+        "channels_count": "Channels:",
+        "table": {
+          "user": "User",
+          "role_perms": "Role & Permissions",
+          "status": "Status",
+          "joined_date": "Joined Date",
+          "assigned_channels": "Assigned Channels",
+          "actions": "Actions",
+          "loading": "Loading team members...",
+          "empty_search": "No members match your search query.",
+          "empty_default": "No members found.",
+          "all_channels": "All channels (Full Access)",
+          "no_channels": "No channels assigned",
+          "actions_title": "Member actions"
+        },
+        "popover": {
+          "perms_and_channels": "Permissions & Channels",
+          "higher_privileges": "Higher Privileges",
+          "your_account": "Your Account",
+          "org_owner": "Organization Owner",
+          "copy_email": "Copy Email",
+          "remove_member": "Remove Member"
+        },
+        "perms_dialog": {
+          "staff_fallback": "Staff Member",
+          "tab_org_role": "Org Role & Permissions",
+          "tab_channels": "Channel Assignments",
+          "preset_heading": "Organization Role Preset",
+          "preset_desc": "Select a standard preset to automatically populate the 64-bit permission bitmask.",
+          "preset_role_sub": "Role",
+          "unrestricted_title": "Unrestricted Channel Privileges",
+          "unrestricted_desc": "Organization {role}s automatically have full access and management permissions across all channels.",
+          "delegation_heading": "Streamer Channel Assignments & Unique Access",
+          "delegation_desc_prefix": "Staff members have ",
+          "delegation_desc_highlight": "no channels assigned by default",
+          "delegation_desc_suffix": ". Assign streaming channels below and select which unique operations this member may execute per channel.",
+          "assign_all": "Assign All",
+          "unassign_all": "Unassign All",
+          "no_channels_org": "No streaming channels found in this organization. Create a channel first under Organization Channels.",
+          "assigned": "Assigned",
+          "unassigned": "Unassigned",
+          "delegated_channel_perms": "Delegated Channel Permissions",
+          "unassigned_notice": "This channel is currently not assigned. Toggle the switch above to grant access.",
+          "configuring_for": "Configuring privileges for "
+        },
+        "invite_dialog": {
+          "step1_title": "Work together always better!",
+          "step1_desc": "Enter the email address of a registered Alertbox user to invite them to this organization.",
+          "email_label": "Email Address",
+          "email_placeholder": "colleague@example.com",
+          "registered_hint": "Must be registered in Alertbox. We will verify their identity before proceeding.",
+          "back_to_email": "Back to email",
+          "step2_badge": "Step 2 of 2",
+          "step2_title": "Verify Member Identity",
+          "step2_desc": "Confirm member identity and configure their assigned role and permissions.",
+          "alertbox_user_fallback": "Alertbox User",
+          "role_label": "Role & Access Level",
+          "generate_code": "Generate Invite Code",
+          "created_title": "Invitation Code Created",
+          "created_desc": "Share this 8-digit OTP code with {email}.",
+          "join_code_label": "8-Digit Join Code",
+          "copy_code": "Copy Code",
+          "target_email": "Target Email:",
+          "assigned_role": "Assigned Role:",
+          "validity": "Validity:",
+          "validity_value": "5 Minutes (Single-Use)"
+        },
+        "remove_dialog": {
+          "title": "Remove Member",
+          "desc": "Are you sure you want to remove {name} from {org}? They will lose access to all channels immediately."
+        },
+        "toasts": {
+          "load_failed": "Failed to load organization members",
+          "cannot_manage_self": "You cannot manage your own role or permissions.",
+          "cannot_modify_owner": "Organization Owner cannot be modified here. Ownership must be transferred from Organization Settings.",
+          "cannot_manage_higher": "You cannot manage this member because their permissions exceed your own.",
+          "cannot_select_higher_preset": "Cannot select {role} preset because it contains permissions above your own.",
+          "cannot_toggle_higher_perm": "You cannot toggle a permission higher than your own.",
+          "cannot_modify_self": "You cannot modify your own role or permissions.",
+          "cannot_modify_equal_or_higher": "Cannot modify a member with equal or higher privileges.",
+          "cannot_save_exceeding": "Cannot save permissions that exceed your own.",
+          "saved": "Permissions & channel assignments saved successfully",
+          "update_failed": "Failed to update permissions",
+          "update_network": "Network error updating permissions",
+          "user_not_found": "No active registered user found with this email",
+          "verify_network": "Network error verifying email",
+          "cannot_invite_higher": "You cannot invite a member with a role exceeding your permissions.",
+          "invite_created": "Invite code generated!",
+          "invite_failed": "Failed to send invitation",
+          "invite_network": "Network error sending invitation",
+          "cannot_remove_self": "You cannot remove yourself here. Use organization settings to leave.",
+          "cannot_remove_higher": "You cannot remove a member whose permissions exceed your own.",
+          "removed": "Member removed",
+          "remove_failed": "Failed to remove member",
+          "remove_network": "Network error removing member",
+          "email_copied": "Email copied to clipboard",
+          "code_copied": "Code copied to clipboard!",
+          "code_copy_failed": "Failed to copy code"
+        }
+      },
+      "streamers": {
+        "eyebrow": "Organization Channels",
+        "title": "Streamer Channels",
+        "subtitle": "Manage all streaming profiles and public channels belonging to {org}.",
+        "create_channel": "Create Channel",
+        "community_limit_notice": "This is a Community organization which is limited to 1 streamer channel. Enterprise organizations or Self-hosted have unlimited channels.",
+        "active_widgets_one": "{count} Active Alertbox Widget",
+        "active_widgets_other": "{count} Active Alertbox Widgets"
+      },
+      "audit": {
+        "eyebrow": "Audit & Compliance",
+        "title": "Audit Activity Log",
+        "subtitle": "Transparent security audit trail of staff delegations, roles, channels, and organization settings.",
+        "search_placeholder": "Search by name, email, or role...",
+        "actor": "Actor",
+        "event": "Event",
+        "summary": "Summary",
+        "timestamp": "Timestamp",
+        "origin_ip": "Origin IP",
+        "ip_copied": "IP copied",
+        "ip_copy_failed": "Failed to copy IP",
+        "copy_ip_title": "Click to copy IP",
+        "load_failed": "Failed to load audit logs",
+        "empty_title": "No activity records found",
+        "empty_filtered": "No audit events match your active filters or search query.",
+        "empty_default": "There are no security or audit events recorded for this organization yet."
+      },
+      "settings": {
+        "eyebrow": "Organization Administration",
+        "title": "Organization Settings",
+        "subtitle": "Manage organization branding, banner, logo, and administrative parameters.",
+        "read_only_notice": "You are viewing organization settings in read-only mode. Organization management permissions are required to edit branding or settings.",
+        "org_banner_alt": "Organization Banner",
+        "no_banner": "No banner uploaded",
+        "change_banner": "Change Banner",
+        "upload_banner": "Upload Banner",
+        "remove_banner_title": "Remove banner",
+        "org_initial_fallback": "Org",
+        "change_logo_title": "Change Logo",
+        "members_count_one": "{count} member",
+        "members_count_other": "{count} members",
+        "upload_logo": "Upload Logo",
+        "remove_logo_title": "Remove logo",
+        "name_label": "Organization Name",
+        "name_placeholder": "e.g. Pixel Studio",
+        "handle_label": "Organization Handle",
+        "slug_locked_hint": "Slug handle is permanently locked: /app/{slug}",
+        "transfer_heading": "Designate a new organization owner",
+        "transfer_desc": "Each organization can have only a single owner. You will become an Admin with full administrative privileges once transferred.",
+        "transfer_btn": "Transfer Ownership",
+        "leave_heading": "Leave this organization",
+        "leave_desc": "Revoke your membership and leave this organization. You will immediately lose access to all channels, widgets, and settings. You can only rejoin if an administrator re-invites you.",
+        "leave_btn": "Leave Organization",
+        "delete_heading": "Destroy this organization",
+        "delete_desc": "Permanently delete this organization, all attached streamer channels, widgets, and team memberships. As the owner, you cannot leave without deleting or transferring ownership first.",
+        "delete_btn": "Delete Organization",
+        "delete_dialog": {
+          "title": "Delete Organization Permanently?",
+          "desc": "This action CANNOT be undone. All streamer channels, alert widgets, team members, and presets under {org} will be immediately deleted.",
+          "confirm_label": "Type {expected} to confirm:",
+          "slug_placeholder": "org-slug"
+        },
+        "leave_dialog": {
+          "title": "Leave Organization?",
+          "desc": "Are you sure you want to leave {org}? You will immediately lose access to this organization, its channels, widgets, and administrative tools. An administrator will need to invite you again to rejoin."
+        },
+        "transfer_dialog": {
+          "title": "Transfer Organization Ownership",
+          "desc": "Transfer ownership of {org}. Each organization can only have one single owner.",
+          "loading_members": "Loading organization members...",
+          "no_eligible_title": "No eligible members found",
+          "no_eligible_desc": "There are no other members in this organization to transfer ownership to. Invite members in Members & Staff first.",
+          "select_owner_label": "Select New Owner",
+          "active_members": "Active Members",
+          "select_placeholder": "Select an active team member...",
+          "search_placeholder": "Search by name, email, or role...",
+          "empty_search": "No members match \"{query}\"",
+          "confirm_ack": "I understand that transferring ownership will demote my account to Admin and grant full control of the organization to the selected member.",
+          "final_warning_title": "Final Confirmation Required",
+          "final_warning_desc": "Once confirmed, only the new owner can transfer ownership back to you. There can only be one owner at a time.",
+          "phrase_prompt": "Type {phrase} to execute:"
+        },
+        "toasts": {
+          "media_updated": "Organization {type} updated successfully",
+          "media_update_failed": "Failed to update {type}",
+          "media_update_network": "Network error uploading {type}",
+          "media_removed": "Organization {type} removed",
+          "media_remove_failed": "Failed to remove {type}",
+          "media_remove_network": "Network error removing {type}",
+          "name_updated": "Organization name updated successfully",
+          "update_failed": "Failed to update settings",
+          "update_network": "Network error updating settings",
+          "deleted": "Organization deleted successfully",
+          "delete_failed": "Failed to delete organization",
+          "delete_network": "Network error deleting organization",
+          "left_org": "You have left {org}",
+          "leave_failed": "Failed to leave organization",
+          "leave_network": "Network error while leaving organization",
+          "members_load_failed": "Failed to load organization members",
+          "transfer_failed": "Failed to transfer ownership",
+          "transferred": "Organization ownership transferred successfully!",
+          "transfer_network": "Network error while transferring ownership"
+        }
+      },
+      "billing": {
+        "eyebrow": "Finance & Subscriptions",
+        "title": "Billing & Plans",
+        "subtitle": "Manage subscriptions, invoices, and billing tier for {org}.",
+        "active_tier_enterprise": "Active Tier: Enterprise",
+        "plan_title": "Unlimited Multi-Streamer Plan",
+        "plan_desc": "Unlimited channels, 0% platform transaction fees, and team permissions included.",
+        "manage_portal": "Manage Billing Portal",
+        "manage_portal_readonly": "Manage Billing Portal (Read-only)"
+      }
+    },
+    "streamer": {
+      "dashboard": {
+        "no_channel_title": "No Channel Assigned",
+        "no_channel_desc": "You do not have access to this streaming channel in {org}. Contact an administrator to assign channel permissions to your account.",
+        "this_organization": "this organization",
+        "channel_fallback": "Channel",
+        "channel_dashboard": "Channel Dashboard",
+        "managed_under": "Managed under organization {name}"
+      },
+      "transactions": {
+        "title": "Transactions",
+        "subtitle": "Here's where you manage everything related to your transactions.",
+        "ws": {
+          "connected": "Connected (Live Feed)",
+          "connecting": "Connecting...",
+          "lost": "Connection lost"
+        },
+        "tabs": {
+          "all": "All Status",
+          "completed": "Completed",
+          "pending": "Pending",
+          "failed": "Failed",
+          "refunded": "Refunded"
+        },
+        "status_badges": {
+          "succeeded": "Succeeded",
+          "pending": "Pending",
+          "failed": "Failed",
+          "refunded": "Refunded",
+          "test_suffix": "(Test)",
+          "deleted_suffix": "(Deleted)"
+        },
+        "simulate_tip": "Simulate Tip",
+        "search_placeholder": "Search supporter or message...",
+        "all_gateways": "All Gateways",
+        "promptpay_ffp": "PromptPay (FFP)",
+        "sort_date": "Date",
+        "sort_amount": "Amount",
+        "sort_desc": "Desc",
+        "sort_asc": "Asc",
+        "table": {
+          "status_type": "Status & Type",
+          "supporter": "Supporter",
+          "amount": "Amount",
+          "gateway": "Gateway",
+          "date": "Date",
+          "actions": "Actions",
+          "actions_aria": "Transaction Actions",
+          "resend_alert": "Resend Alert",
+          "copy_id": "Copy ID",
+          "restore_row": "Restore Row",
+          "soft_delete": "Soft Delete"
+        },
+        "empty": {
+          "title": "No transactions recorded yet",
+          "desc": "Incoming tips and donations from connected gateways will appear here in real-time."
+        },
+        "toasts": {
+          "load_failed": "Failed to load transactions",
+          "live_tip": "⚡ Live: {sender} tipped {amount}",
+          "test_amount_range": "Test amount must be between 1 and 1,000,000",
+          "test_dispatched": "Test {provider} alert dispatched successfully!",
+          "test_failed": "Failed to trigger test transaction",
+          "hidden": "Transaction hidden (dashed)",
+          "restored": "Transaction restored",
+          "status_update_failed": "Failed to update transaction status",
+          "replayed": "Replayed alert for {sender} ({amount})",
+          "resend_failed": "Failed to resend alert",
+          "id_copied": "Transaction ID copied",
+          "id_copy_failed": "Failed to copy ID"
+        },
+        "simulate_dialog": {
+          "title": "Simulate Donation Transaction",
+          "desc": "Dispatch a mock donation alert through any configured payment gateway to test on-screen OBS alertbox widgets.",
+          "provider_label": "Payment Gateway Provider",
+          "provider_bmac": "Buy Me a Coffee (BMAC)",
+          "provider_stripe": "Stripe Payments",
+          "provider_promptpay": "PromptPay / FastPay",
+          "providers_hint": "Only integrations currently active or available for @{streamer} are listed.",
+          "amount_label": "Amount",
+          "currency_label": "Currency",
+          "donor_name_label": "Donor Name",
+          "donor_name_placeholder": "Donor nickname",
+          "donor_default_name": "Generous Supporter",
+          "message_label": "Donation Message",
+          "message_placeholder": "Alert message...",
+          "message_default": "Keep up the great stream! 🔥",
+          "dispatch_btn": "Dispatch Alert"
+        }
+      },
+      "audit": {
+        "title": "Channel Audit Logs",
+        "subtitle": "Review configuration changes, gateway updates, and security events for this channel.",
+        "search_placeholder": "Search action, email, or IP...",
+        "load_failed": "Failed to load channel audit logs",
+        "empty_title": "No activity recorded yet",
+        "empty_desc": "Channel settings, OBS token rotations, and payment gateway updates will appear here in real-time."
+      }
+    }
+  },
+  "helpus": {
+    "title": "Keep Alertbox.org Free",
+    "description": "We provide this service with zero platform fees, but running the backend infrastructure costs money. If you find it useful, buying us a coffee helps cover server costs and fuels our motivation to maintain this project for everyone.",
+    "button": "Buy Me a Coffee"
+  },
+  "about": {
+    "description": "Alertbox.org is a free, open-source, and private alert box designed for streamers. We believe that true innovation flourishes when knowledge is free.",
+    "faq_question": "If you don't collect any service charge, how do you survive?",
+    "faq_answer": "We don't. Alertbox.org is not a commercial enterprise or a venture-backed startup. It is a public utility run entirely on volunteer contributions and personal pocket funds. We survive solely on donations from the streamers and viewers who use our tools to keep the servers running.",
+    "hero_title": "We're a group of people who want to make the world a better place.",
+    "motto": "Knowledge · Innovative · For Human / Earth",
+    "about_us_tag": "About Us",
+    "about_us_desc": "We are a team of passionate developers who want to make a difference in the world.",
+    "quote": "True innovation flourishes when knowledge is free",
+    "journey_tag": "Our journey",
+    "journey_title": "Our journey to serving the community",
+    "journey_desc": "From early days of Ponlponl123 Labs, we always put our heart into the communities we serve. Alertbox.org is a testament to that commitment, born from a desire to provide a seamless and reliable alerting system for content creators worldwide.",
+    "journey_milestones": [
+      {
+        "time": "Early 2025",
+        "description": "Started Ponlponl123 Labs with a vision to build purposeful open-source technology."
+      },
+      {
+        "time": "Late 2025",
+        "description": "Shipped ultra-lightweight infra utilities and optimized real-time microservices."
+      },
+      {
+        "time": "Mid 2026",
+        "description": "Built Alertbox.org — a free, private, modern alerting platform for streamers worldwide."
+      },
+      {
+        "time": "Today",
+        "description": "Continuously innovating and serving creator communities with free, accessible tools."
+      }
+    ],
+    "faq_title": "FAQ.",
+    "faq_desc": "Clear answers regarding privacy, zero-platform fees, and architecture.",
+    "faqs": [
+      {
+        "q": "If you don't collect any service charge, how do you survive?",
+        "a": "We don't. Alertbox.org is not a commercial enterprise or a venture-backed startup. It is a public utility run entirely on volunteer contributions and personal pocket funds. We survive solely on donations from the streamers and viewers who use our tools to keep the servers running."
+      },
+      {
+        "q": "How does Alertbox protect creator and donor privacy?",
+        "a": "Unlike closed platforms that hold financial accounts, Alertbox is an event router. Donors pay your payment gateway (Stripe, Ko-fi, BMAC) directly. We never store bank cards, accounts, or financial trails — we only receive signed webhooks to trigger overlays."
+      },
+      {
+        "q": "Are there really zero hidden fees or premium paywalls?",
+        "a": "Yes. Alertbox charges 0% fees, forever. You only pay standard merchant processing fees directly to payment processors like Stripe (2.9% + $0.30) without any markup from Alertbox."
+      },
+      {
+        "q": "Can I self-host Alertbox or run it locally?",
+        "a": "Yes. Alertbox is 100% open source under the MIT License. The entire API, webapp, and webhook engine can be audited, modified, or self-hosted via Docker."
+      }
+    ]
+  },
+  "pricing": {
+    "kicker": "PRICING",
+    "title": "Flexible Plans Built for Every Stage of Growth",
+    "description": "Whether you're streaming your first session or running custom self-hosted infra, Alertbox provides free, transparent primitives.",
+    "cta_button": "Get Started",
+    "plans": [
+      {
+        "id": "starter",
+        "badge": "STARTER PLAN",
+        "icon": "rocket",
+        "name": "Cloud Hosted",
+        "desc": "Perfect for creators starting out who want instant, zero-cut alerts.",
+        "price": "$0",
+        "period": "/forever",
+        "features": [
+          "0% platform fee on all creator tips",
+          "Ultra-lightweight OBS browser overlay (<50ms)",
+          "Direct Stripe, Ko-fi & BMAC webhooks",
+          "Custom HTML, CSS, and sound triggers",
+          "Zero telemetry and zero viewer tracking"
+        ],
+        "button": "Get Started",
+        "href": "/app",
+        "highlighted": false
+      },
+      {
+        "id": "growth",
+        "badge": "GROWTH PLAN",
+        "icon": "star",
+        "name": "Self-Hosted Stack",
+        "desc": "For developers and power streamers demanding full infrastructure control.",
+        "price": "$0",
+        "period": "/MIT License",
+        "features": [
+          "100% open-source Docker Compose deployment",
+          "Dedicated self-hosted API and background workers",
+          "Local Redis queue and persistent storage",
+          "Unlimited overlay profiles and scenes",
+          "Complete sovereignty over all data streams"
+        ],
+        "button": "Deploy with Docker",
+        "href": "https://github.com/Ponlponl123-Labs/alertbox-org",
+        "highlighted": true
+      },
+      {
+        "id": "enterprise",
+        "badge": "ENTERPRISE PLAN",
+        "icon": "fire",
+        "name": "Community Sponsor",
+        "desc": "For backers and organizations helping sustain free public software.",
+        "price": "Any",
+        "period": "/voluntary",
+        "features": [
+          "Fund free public infrastructure for streamers",
+          "Direct input on community feature roadmap",
+          "Exclusive GitHub Sponsor supporter badge",
+          "Priority developer support on Discord",
+          "Zero contracts, cancel or adjust anytime"
+        ],
+        "button": "Become a Sponsor",
+        "href": "/donate",
+        "highlighted": false
+      }
+    ],
+    "gateway_fees": {
+      "kicker": "TRANSPARENCY",
+      "title": "Payment Gateway Processing Fees",
+      "desc": "While Alertbox charges 0%, payment gateways charge standard transaction processing fees to transfer money to your bank account:",
+      "providers": [
+        {
+          "name": "Stripe",
+          "fee": "2.9% + $0.30",
+          "desc": "Standard direct card processing. Deposited directly to your bank."
+        },
+        {
+          "name": "Buy Me a Coffee",
+          "fee": "5.0%",
+          "desc": "Platform fee taken by BMAC for their tipping and page features."
+        },
+        {
+          "name": "Ko-fi",
+          "fee": "0% / 5.0%",
+          "desc": "0% fee for direct donations; 5% applies for shop items or memberships."
+        }
+      ]
+    },
+    "faq": {
+      "kicker": "FAQ",
+      "title": "Frequently Asked Questions",
+      "subtitle": "Everything you need to know about our zero-fee streaming platform.",
+      "docs_link": "View Documentation",
+      "items": [
+        {
+          "q": "How can Alertbox remain 0% fee forever?",
+          "a": "Alertbox is an open-source public utility. Because we use a non-custodial webhook architecture, we don't hold wallets or process financial transactions directly, keeping our server overhead minimal. The project is sustained by voluntary developer donations."
+        },
+        {
+          "q": "Where does the donation money go?",
+          "a": "Straight to your own connected Stripe, Ko-fi, or Buy Me a Coffee account. Alertbox never touches, delays, or holds your money."
+        },
+        {
+          "q": "Do I need a credit card to use Alertbox?",
+          "a": "No. You never have to enter any credit card or billing details to use Alertbox."
+        },
+        {
+          "q": "Can I self-host Alertbox on my own hardware?",
+          "a": "Yes. Our repository includes a complete Docker Compose template with the web UI, API, Redis queue, and database."
+        }
+      ]
+    },
+    "comparison": {
+      "features_col": "FEATURES",
+      "starter_badge": "Recommended",
+      "growth_badge": "Ideal for Organizations",
+      "categories": [
+        {
+          "name": "ALERTS & OVERLAYS",
+          "features": [
+            {
+              "name": "Platform fee",
+              "starter": "0%",
+              "growth": "0%",
+              "enterprise": "0%"
+            },
+            {
+              "name": "OBS overlay latency",
+              "starter": "<50ms",
+              "growth": "<5ms (Local)",
+              "enterprise": "<50ms"
+            },
+            {
+              "name": "Stripe, Ko-fi & BMAC webhooks",
+              "starter": true,
+              "growth": true,
+              "enterprise": true
+            },
+            {
+              "name": "Custom HTML, CSS & sound triggers",
+              "starter": true,
+              "growth": true,
+              "enterprise": true
+            },
+            {
+              "name": "Telemetry & viewer tracking",
+              "starter": "Zero",
+              "growth": "Zero",
+              "enterprise": "Zero"
+            }
+          ]
+        },
+        {
+          "name": "INFRASTRUCTURE & HOSTING",
+          "features": [
+            {
+              "name": "Hosting environment",
+              "starter": "Our Private Lab Cloud",
+              "growth": "Self-Hosted",
+              "enterprise": "Our Private Lab Cloud"
+            },
+            {
+              "name": "Docker Compose 1-click deployment",
+              "starter": false,
+              "growth": true,
+              "enterprise": false
+            },
+            {
+              "name": "Dedicated Redis queue & workers",
+              "starter": false,
+              "growth": true,
+              "enterprise": false
+            },
+            {
+              "name": "Complete data sovereignty",
+              "starter": false,
+              "growth": true,
+              "enterprise": false
+            }
+          ]
+        },
+        {
+          "name": "SUPPORT & COMMUNITY",
+          "features": [
+            {
+              "name": "Support channel",
+              "starter": "Community",
+              "growth": "GitHub / Community",
+              "enterprise": "Priority Discord"
+            },
+            {
+              "name": "Direct roadmap input & voting",
+              "starter": false,
+              "growth": "GitHub PRs",
+              "enterprise": true
+            },
+            {
+              "name": "GitHub Sponsor supporter badge",
+              "starter": false,
+              "growth": false,
+              "enterprise": true
+            },
+            {
+              "name": "License / Commitment",
+              "starter": "Free Forever",
+              "growth": "MIT License",
+              "enterprise": "Voluntary"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "donate": {
+    "title_prefix": "Keep",
+    "title_highlight": "Alertbox.org",
+    "title_suffix": "Free Forever",
+    "description": "We never take a cut from your tips. If Alertbox powers your stream, chip in to keep our infrastructure fast, reliable, and free.",
+    "button_bmac": "Support on Buy Me a Coffee",
+    "button_bmac_tier": "Support with {amount}",
+    "button_github": "Sponsor on GitHub",
+    "footnote": "Zero obligations • All features free forever • 100% open source",
+    "tiers": [
+      {
+        "amount": 1,
+        "label": "Coffee! ☕"
+      },
+      {
+        "amount": 5,
+        "label": "Shortcake! 🍰"
+      },
+      {
+        "amount": 10,
+        "label": "Add some rice! 🍚"
+      },
+      {
+        "amount": null,
+        "label": "Buffet! 🍱"
+      }
+    ]
+  },
+  "footer": {
+    "description": "Alertbox.org is an open-source alert box service featuring custom streamer profiles, zero platform fees, and robust privacy protection. \nPowered by trusted payment gateways like Buy Me a Coffee, Ko-fi, and Stripe.",
+    "copyright": "Copyright {year} @ {name}.",
+    "powered_by": "Powered by ",
+    "author": "Designed & Developed by Ponlponl123",
+    "links": {
+      "legal": {
+        "title": "Legal",
+        "privacy": "Privacy Policy",
+        "tos": "Terms of Service",
+        "additional": "Additional Terms"
+      },
+      "common": {
+        "title": "Useful Links",
+        "docs": "Documentation",
+        "status": "Status",
+        "donate": "Help us"
+      }
+    },
+    "made_with_love": "Made with ❤︎ by Ponlponl123 Labs",
+    "motto_tags": "Innovative / Human / Open / Earth"
+  },
+  "errors": {
+    "page_title": "Unable to render this page",
+    "page_desc": "A runtime error occurred while loading this view.",
+    "global_title": "Something went wrong",
+    "global_desc": "An unexpected application error occurred. Please retry or reload the page.",
+    "ref_code": "Ref: {digest}",
+    "try_again": "Try again",
+    "backend_offline_title": "API Backend Offline",
+    "status_levels": {
+      "down": "Offline",
+      "degraded": "Degraded",
+      "maintenance": "Maintenance"
+    }
+  },
+  "badges": {
+    "verified": "Verified",
+    "staff": "Staff",
+    "early_user": "Early User",
+    "partner": "Partner"
+  },
+  "roles": {
+    "owner": {
+      "label": "Owner",
+      "summary": "Root Admin · All Channels",
+      "invite_desc": "Organization owner"
+    },
+    "admin": {
+      "label": "Admin",
+      "summary": "Members, Channels & Finance",
+      "invite_desc": "Full administrative access except owner"
+    },
+    "manager": {
+      "label": "Manager",
+      "summary": "Channels, Widgets & Stats",
+      "invite_desc": "Manage staff, channels & statistics"
+    },
+    "editor": {
+      "label": "Editor",
+      "summary": "Profiles & AlertBox",
+      "invite_desc": "Manage channels, alerts & widgets"
+    },
+    "viewer": {
+      "label": "Viewer",
+      "summary": "Read-only View",
+      "invite_desc": "Read-only view across organization"
+    },
+    "member": {
+      "label": "Member",
+      "summary": "Standard Access",
+      "invite_desc": "Standard staff access"
+    }
+  },
+  "permissions": {
+    "org_categories": {
+      "admin": "Organization Administration",
+      "channels": "Streamer Channels",
+      "widgets": "Widgets & Overlays",
+      "integrations": "Integrations & Gateways",
+      "analytics": "Analytics & Finance"
+    },
+    "org": {
+      "ORG_VIEW": {
+        "name": "View Organization",
+        "desc": "View organization dashboard, overview & public profile"
+      },
+      "ORG_MANAGE": {
+        "name": "Manage Settings",
+        "desc": "Update organization branding, banner, and parameters"
+      },
+      "ORG_MEMBER_ADD": {
+        "name": "Invite Members",
+        "desc": "Send invites and generate OTP join codes"
+      },
+      "ORG_MEMBER_MODIFY": {
+        "name": "Modify Members",
+        "desc": "Update member roles, permissions, and delegations"
+      },
+      "ORG_MEMBER_REMOVE": {
+        "name": "Remove Members",
+        "desc": "Kick members and revoke pending invitations"
+      },
+      "ORG_ROLES_MANAGE": {
+        "name": "Manage Roles & Perms",
+        "desc": "Delegate permissions, roles, and channel assignments"
+      },
+      "STREAMER_VIEW": {
+        "name": "View Streamers",
+        "desc": "Access the channels list and channel dashboards"
+      },
+      "STREAMER_CREATE": {
+        "name": "Create Streamers",
+        "desc": "Provision new streaming channels under the organization"
+      },
+      "STREAMER_MANAGE": {
+        "name": "Edit Channel Profiles",
+        "desc": "Modify handles, display names, bios, and visuals"
+      },
+      "STREAMER_DELETE": {
+        "name": "Delete Channels",
+        "desc": "Permanently delete streaming channels"
+      },
+      "WIDGET_VIEW": {
+        "name": "View Overlays",
+        "desc": "Access alert overlay previews and OBS browser sources"
+      },
+      "WIDGET_MANAGE": {
+        "name": "Manage AlertBox",
+        "desc": "Customize alert events, animations, sounds, and TTS"
+      },
+      "WIDGET_TOKEN_ROTATE": {
+        "name": "Rotate Widget Tokens",
+        "desc": "Invalidate and regenerate OBS browser source tokens"
+      },
+      "INTEGRATION_VIEW": {
+        "name": "View Integrations",
+        "desc": "Inspect connected payment gateways and relay status"
+      },
+      "INTEGRATION_MANAGE": {
+        "name": "Manage Gateways",
+        "desc": "Connect/disconnect Stripe, Ko-fi, BMAC, and Streamlabs"
+      },
+      "ANALYTICS_VIEW": {
+        "name": "View Analytics",
+        "desc": "Access viewer engagement charts and stream metrics"
+      },
+      "TRANSACTION_VIEW": {
+        "name": "View Transactions",
+        "desc": "Access financial donation history and supporter receipts"
+      },
+      "REPORT_EXPORT": {
+        "name": "Export Reports",
+        "desc": "Download CSV audit logs and accounting reports"
+      }
+    },
+    "streamer": {
+      "STREAMER_VIEW": {
+        "name": "View Channel & OBS",
+        "short": "View Channel & OBS",
+        "desc": "View channel dashboard and browser source overlay URLs"
+      },
+      "STREAMER_MANAGE": {
+        "name": "Edit Channel Profile",
+        "short": "Edit Profile",
+        "desc": "Edit display name, bio, appearance, banner, and socials"
+      },
+      "STREAMER_WIDGET_MANAGE": {
+        "name": "Manage AlertBox",
+        "short": "Manage AlertBox",
+        "desc": "Edit alert layouts, events, audio volumes, and TTS"
+      },
+      "STREAMER_INTEGRATION_MANAGE": {
+        "name": "Manage Gateways",
+        "short": "Manage Gateways",
+        "desc": "Configure Ko-fi, BMAC, Stripe, and Streamlabs relays"
+      },
+      "STREAMER_ANALYTICS_VIEW": {
+        "name": "View Analytics",
+        "short": "View Analytics",
+        "desc": "View stream performance charts and viewer statistics"
+      },
+      "STREAMER_TRANSACTION_VIEW": {
+        "name": "View Transactions",
+        "short": "View Transactions",
+        "desc": "Inspect donation histories, tips, and supporter records"
+      }
+    }
+  },
+  "audit": {
+    "categories": {
+      "all": "All Activities",
+      "members": "Members & Roles",
+      "channels": "Channels",
+      "settings": "Settings",
+      "security": "Security & Ownership",
+      "ownership": "Ownership",
+      "integrations": "Integrations",
+      "organization": "Organization",
+      "overlays_profile": "Overlays & Profile",
+      "gateways": "Gateways",
+      "transactions": "Transactions",
+      "other": "Other"
+    },
+    "fields": {
+      "name": "Handle / Name",
+      "displayName": "Display Name",
+      "bio": "Bio Description",
+      "avatar": "Avatar Image",
+      "banner": "Header Banner",
+      "accentColor": "Brand Accent Color",
+      "slug": "URL Slug",
+      "uri": "Custom URI",
+      "type": "Organization Type",
+      "twitch": "Twitch",
+      "youtube": "YouTube",
+      "twitter": "X / Twitter",
+      "facebook": "Facebook",
+      "reddit": "Reddit",
+      "discord": "Discord"
+    },
+    "relative_time": {
+      "just_now": "Just now",
+      "minutes_ago": "{count}m ago",
+      "hours_ago": "{count}h ago",
+      "yesterday_at": "Yesterday at {time}",
+      "days_ago": "{count}d ago"
+    },
+    "actions": {
+      "fallback_desc": "Administrative event recorded in organization security audit trail.",
+      "transferred_ownership": {
+        "title": "Transferred Ownership",
+        "desc": "Organization ownership was safely transferred to a new team member."
+      },
+      "org_deleted": {
+        "title": "Organization Deleted",
+        "desc": "Organization was marked for permanent deletion."
+      },
+      "member_left": {
+        "title": "Member Left",
+        "desc": "Member voluntarily left the organization."
+      },
+      "org_settings_updated": {
+        "title": "Updated Org Settings",
+        "desc_renamed": "Updated organization configuration (Renamed to \"{name}\").",
+        "desc_default": "Updated organization profile details, branding, or configuration."
+      },
+      "member_invited": {
+        "title": "Invited Member",
+        "desc_with_email": "Sent invite to {email} with {role} role.",
+        "desc_default": "Invited a new member to join the organization."
+      },
+      "member_invite_revoked": {
+        "title": "Revoked Invite",
+        "desc_with_email": "Cancelled pending invitation for {email}.",
+        "desc_default": "Revoked a pending organization invite."
+      },
+      "member_role_updated": {
+        "title": "Role Changed",
+        "desc_with_role": "Assigned {role} role{channelsSuffix}.",
+        "with_channels": " with {count} channel(s)",
+        "desc_default": "Modified team member role and granular channel permissions."
+      },
+      "member_removed": {
+        "title": "Member Removed",
+        "desc_with_email": "Removed {email} from the organization.",
+        "desc_default": "Revoked organization membership from staff member."
+      },
+      "member_joined": {
+        "title": "Member Joined",
+        "desc": "Accepted team invitation and activated organization access."
+      },
+      "streamer_created": {
+        "title": "Channel Created",
+        "desc_with_name": "Provisioned channel @{name}{displayNameSuffix}.",
+        "desc_default": "Provisioned a new streaming channel."
+      },
+      "streamer_updated": {
+        "title": "Channel Updated",
+        "desc_with_name": "Updated channel profile and metadata for @{name}.",
+        "desc_default": "Updated channel profile, appearance, or social connections."
+      },
+      "streamer_deleted": {
+        "title": "Channel Deleted",
+        "desc_with_name": "Permanently removed channel @{name}.",
+        "desc_default": "Permanently deleted a streaming channel."
+      },
+      "token_rotated": {
+        "title": "Token Rotated",
+        "desc": "Invalidated and regenerated OBS browser source security token."
+      },
+      "integration_connected": {
+        "title": "Connected Gateway",
+        "desc_with_platform": "Linked {platform} integration to channel.",
+        "desc_default": "Connected new payment gateway."
+      },
+      "integration_disconnected": {
+        "title": "Disconnected Gateway",
+        "desc_with_platform": "Removed {platform} payment gateway.",
+        "desc_default": "Disconnected payment integration."
+      },
+      "integration_updated": {
+        "title": "Updated Gateway",
+        "desc_with_platform": "Updated {platform} payment gateway configuration.",
+        "desc_default": "Updated payment gateway settings."
+      },
+      "transaction_deleted": {
+        "title": "Deleted Transaction",
+        "desc_with_sender": "Soft-deleted transaction from {sender}{amountSuffix}.",
+        "desc_default": "Soft-deleted a transaction record."
+      },
+      "transaction_restored": {
+        "title": "Restored Transaction",
+        "desc_with_sender": "Restored transaction from {sender}{amountSuffix}.",
+        "desc_default": "Restored a deleted transaction record."
+      },
+      "transaction_resent": {
+        "title": "Resent Alert",
+        "desc_with_sender": "Re-triggered donation alert for {sender}{amountSuffix}.",
+        "desc_default": "Re-triggered donation alert overlay."
+      },
+      "widget_updated": {
+        "title": "Widget Updated",
+        "desc": "Modified AlertBox overlay configuration, sound, or visual triggers."
+      }
+    },
+    "summary_labels": {
+      "target_email": "Target Email",
+      "assigned_role": "Assigned Role",
+      "channel_delegations": "Channel Delegations",
+      "channels_assigned": "{count} channel(s) assigned",
+      "channel_handle": "Channel Handle",
+      "display_name": "Display Name",
+      "gateway_provider": "Gateway Provider",
+      "target_user_id": "Target User ID",
+      "donor_name": "Donor Name",
+      "donation_amount": "Donation Amount",
+      "transaction_id": "Transaction ID",
+      "transfer_flow": "Transfer Flow",
+      "transfer_flow_value": "Member #{prev} -> Member #{next}"
+    },
+    "narrative": {
+      "user_fallback_id": "User #{id}",
+      "member_fallback": "member",
+      "a_member_fallback": "a member",
+      "channel_fallback": "channel",
+      "payment_fallback": "PAYMENT",
+      "channel_count_one": "{count} channel",
+      "channel_count_other": "{count} channels",
+      "assigned_verb": "assigned",
+      "role_noun": "role",
+      "with_word": "with",
+      "to_word": "to",
+      "invited_verb": "invited",
+      "revoked_invite": "revoked invitation for",
+      "removed_verb": "removed",
+      "from_org": "from the organization",
+      "joined_org": "accepted invitation and joined the organization",
+      "left_org": "voluntarily left the organization",
+      "transferred_ownership": "transferred organization ownership to",
+      "scheduled_deletion": "scheduled organization for deletion",
+      "updated_org_settings": "updated organization settings",
+      "renamed_org_to": "and renamed organization to",
+      "created_channel": "created channel",
+      "updated_channel": "updated channel",
+      "deleted_channel": "deleted channel",
+      "rotated_token": "rotated OBS browser source stream security token",
+      "connected_verb": "connected",
+      "updated_verb": "updated",
+      "disconnected_verb": "disconnected",
+      "gateway_noun": "gateway",
+      "gateway_settings_noun": "gateway settings",
+      "on_channel": "on channel",
+      "from_channel": "from channel",
+      "deleted_tx": "soft-deleted transaction",
+      "restored_tx": "restored transaction",
+      "replayed_tx": "replayed transaction alert",
+      "from_sender": "from {sender}",
+      "for_sender": "for {sender}",
+      "updated_widget": "updated AlertBox overlay configuration",
+      "performed_action": "performed {action}",
+      "on_channel_word": "on channel",
+      "on_member_word": "on member",
+      "on_organization": "on organization",
+      "on_target": "on {target}"
+    },
+    "breakdown": {
+      "role_and_perms": "Role & Permissions",
+      "role_transition": "Role Transition:",
+      "granted": "Granted:",
+      "revoked": "Revoked:",
+      "active_perms": "Active Permissions:",
+      "more_count": "+{count} more",
+      "assigned_channels": "Assigned Channels & Permissions ({count})",
+      "standard_view": "Standard View",
+      "updated_properties": "Updated Properties",
+      "property": "Property",
+      "previous": "Previous",
+      "updated": "Updated",
+      "ownership_transfer": "Ownership Transfer:",
+      "transaction": "Transaction:",
+      "payload": "payload"
+    }
+  },
+  "components": {
+    "image_cropper": {
+      "title": "Crop Image",
+      "apply": "Apply Crop",
+      "cancel": "Cancel",
+      "zoom": "Zoom",
+      "straighten": "Straighten",
+      "backdrop_alt": "Backdrop",
+      "crop_org_logo": "Crop Organization Logo",
+      "crop_org_banner": "Crop Organization Banner",
+      "crop_avatar": "Crop Avatar",
+      "crop_banner": "Crop Banner"
+    },
+    "org_switcher": {
+      "organizations": "Organizations",
+      "no_org": "No Organization",
+      "workspace": "Workspace",
+      "personal_org": "{name}'s Org",
+      "types": {
+        "enterprise": "Enterprise",
+        "community": "Community"
+      },
+      "create_org": "Create organization",
+      "join_org": "Join organization"
+    },
+    "streamer_selector": {
+      "channel_workspace": "Channel / Workspace",
+      "org_overview": "Organization Overview",
+      "org_overview_short": "Org Overview",
+      "org_overview_desc": "Staff, Roles & Finance",
+      "select_channel": "Select Channel",
+      "no_channel": "No Channel",
+      "add_channel": "Add channel"
+    },
+    "org_analytics": {
+      "series_transactions": "Transactions",
+      "series_revenue": "Revenue",
+      "series_other": "Other",
+      "sample_active": "Sample Active",
+      "preview_sample": "Preview Sample",
+      "mode_revenue": "Revenue",
+      "mode_volume": "Volume",
+      "timeframes": {
+        "d7": "7d",
+        "d30": "30d",
+        "d90": "90d",
+        "y1": "1y"
+      },
+      "total_revenue": "Total Organization Revenue",
+      "across_currencies": "across {count} currencies",
+      "tx_badge": "TX",
+      "tx_processed": "Transactions Processed",
+      "real_count": "{count} real",
+      "test_count": "{count} test",
+      "active_gateways": "Active Payment Gateways",
+      "gateway_lead": "({pct}% lead)",
+      "no_gateway": "No gateway connected",
+      "tooltip_txns": "{count} TXns ",
+      "chart_title_revenue": "Revenue History Timeline",
+      "chart_title_volume": "Transaction Volume History",
+      "chart_desc_revenue": "Detailed transaction revenue trend in the past {timeframe}.",
+      "chart_desc_volume": "Daily processed transaction volume in the past {timeframe}.",
+      "gateways_title": "Payment Gateways",
+      "gateways_desc": "Volume & share distribution across providers",
+      "gateway_tx_count": " ({count} transactions)",
+      "no_gateway_tx": "No gateway transactions recorded yet",
+      "globe_title": "Global Currency Breakdown",
+      "globe_desc": "Interactive 3D representation of donation sources",
+      "regions": {
+        "thailand": "Thailand",
+        "united_states": "United States",
+        "europe": "Europe",
+        "international": "International"
+      }
+    },
+    "contribution_skyline": {
+      "calculating": "Calculating...",
+      "loading_activity": "Loading activity...",
+      "unit_one": "transaction",
+      "unit_other": "transactions",
+      "no_unit_label": "No {unitPlural}",
+      "on_word": "on",
+      "year_total": "1 year total",
+      "real_test_split": "{real} real · {test} test",
+      "busiest_day": "Busiest day",
+      "longest_streak": "Longest streak",
+      "current_streak": "Current streak",
+      "day_one": "day",
+      "day_other": "days",
+      "levels": {
+        "light": "Light",
+        "moderate": "Moderate",
+        "heavy": "Heavy",
+        "heaviest": "Heaviest"
+      },
+      "hint_2d": "Hover a day for details · arrow keys to explore",
+      "hint_3d": "Drag to orbit · double-click to reset",
+      "total_last_year": "{total} {noun} in the last year",
+      "chart_view": "Chart view",
+      "flat_heatmap": "Flat heat map",
+      "skyline_3d": "3D skyline",
+      "canvas_aria": "{total} {noun} between {range}, shown as a {view}. Use the arrow keys to read individual days.",
+      "real_test_parens": " ({real} real, {test} test)",
+      "less": "Less",
+      "more": "More",
+      "highlight_level": "Highlight {level} days",
+      "test_badge": "Test"
+    },
+    "helpful_rating": {
+      "default_question": "Was this page helpful?",
+      "sentiments": {
+        "awful": "Awful",
+        "meh": "Meh",
+        "okay": "Okay",
+        "good": "Good",
+        "love_it": "Love it"
+      },
+      "negative_reasons": {
+        "hard_to_follow": "Hard to follow",
+        "missing_example": "Missing an example",
+        "out_of_date": "Out of date",
+        "code_failed": "Code didn't work"
+      },
+      "positive_reasons": {
+        "clear_steps": "Clear steps",
+        "good_examples": "Good examples",
+        "found_fast": "Found it fast"
+      },
+      "thanks_title": "Thanks, that helps",
+      "thanks_desc": "We read every note.",
+      "prompt_negative": "What went wrong?",
+      "prompt_positive": "What helped most?",
+      "note_aria": "Anything else?",
+      "note_placeholder": "Anything else? (optional)",
+      "send_feedback": "Send feedback",
+      "change_answer": "Change my answer"
+    },
+    "photo_straighten": {
+      "default_alt": "A lake below mountains",
+      "level": "Level",
+      "crooked": "Crooked",
+      "auto": "Auto",
+      "reset": "Reset",
+      "straighten": "Straighten"
+    },
+    "pull_cord": {
+      "default_label": "Desk lamp theme toggle"
+    },
+    "hold_button": {
+      "hold_to_delete": "Hold to delete",
+      "deleted": "Deleted",
+      "sr_hint": "Press and hold for {seconds} seconds to confirm"
+    },
+    "tear_ticket": {
+      "default_aria": "Tear off the stub",
+      "used": "Used"
+    },
+    "language_switcher": {
+      "title": "Language"
+    },
+    "nav_user": {
+      "account_settings": "Account settings",
+      "security": "Security",
+      "theme": "Theme",
+      "dark": "Dark",
+      "light": "Light",
+      "logout": "Log out"
+    }
+  }
+}

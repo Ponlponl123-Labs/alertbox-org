@@ -1,0 +1,50 @@
+# Dependencies & Package Managers
+node_modules
+/node_modules
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Next.js Build & Outputs
+.next
+out
+build
+dist
+coverage
+.nyc_output
+
+# Git & GitHub
+.git
+.github
+.gitignore
+.dockerignore
+
+# Docker & CI
+Dockerfile*
+docker-compose*
+Jenkinsfile
+
+# Environment & Secrets
+.env*
+*.pem
+
+# Editor & System
+.vscode
+.idea
+.gitattributes
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Documentation & Development Artifacts
+README.md
+*.md
+LICENSE
+*.tsbuildinfo
+*.js.map
+*.zip
+*.tar.gz

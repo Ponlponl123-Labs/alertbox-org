@@ -1,0 +1,36 @@
+{
+  "name": "alertbox-org",
+  "private": true,
+  "license": "Ponlponl123 Labs License (MIT)",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "bun --filter @alertbox/api dev",
+    "dev:web": "bun --filter @alertbox/web dev",
+    "build:api": "bun --filter @alertbox/api build",
+    "build:types": "bun --filter @alertbox/api build:types",
+    "build:web": "bun --filter @alertbox/web build",
+    "test:api": "bun --filter @alertbox/api test",
+    "test:web": "bun --filter @alertbox/web test",
+    "db:migrate:up": "bun --filter @alertbox/api db:migrate:up",
+    "db:migrate:status": "bun --filter @alertbox/api db:migrate:status",
+    "db:codegen": "bun --filter @alertbox/api db:codegen",
+    "db:inspect": "bun --filter @alertbox/api db:inspect"
+  },
+  "overrides": {
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.43.15",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/autocomplete": "6.20.4",
+    "@lezer/common": "1.5.5",
+    "baseline-browser-mapping": "^2.11.39",
+    "brace-expansion": "^1.1.22",
+    "browserslist": "^4.29.6",
+    "cross-spawn": "^7.1.0",
+    "minimatch": "^11.0.1",
+    "semver": "^7.8.6",
+    "source-map-js": "^1.2.4",
+    "zod": "^4.6.7"
+  }
+}

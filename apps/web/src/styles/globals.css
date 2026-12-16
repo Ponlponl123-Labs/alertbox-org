@@ -1,0 +1,263 @@
+@layer scalar-base, scalar-theme, scalar-config, theme, base, components, utilities;
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@source "../../node_modules/react-smooth-input/dist/**/*.{js,mjs}";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(
+        --radix-accordion-content-height,
+        var(--accordion-panel-height, auto)
+      );
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(
+        --radix-accordion-content-height,
+        var(--accordion-panel-height, auto)
+      );
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+@custom-variant data-open {
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-closed {
+  &:where([data-state="closed"]),
+  &:where([data-closed]:not([data-closed="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-checked {
+  &:where([data-state="checked"]),
+  &:where([data-checked]:not([data-checked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-unchecked {
+  &:where([data-state="unchecked"]),
+  &:where([data-unchecked]:not([data-unchecked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-selected {
+  &:where([data-selected="true"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-disabled {
+  &:where([data-disabled="true"]),
+  &:where([data-disabled]:not([data-disabled="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-active {
+  &:where([data-state="active"]),
+  &:where([data-active]:not([data-active="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-horizontal {
+  &:where([data-orientation="horizontal"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-vertical {
+  &:where([data-orientation="vertical"]) {
+    @slot;
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  @import "./theme.css";
+
+  * {
+    @apply border-border outline-ring/50 font-sans;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  .apply-smooth-transition,
+  .transition-interactive {
+    transition: all 0.64s cubic-bezier(0, 0, .065, 1.55);
+  }
+
+  .recharts-tooltip-wrapper {
+    transition: none !important;
+  }
+
+  [data-base-ui-portal] {
+    z-index: 30000;
+  }
+
+  p {
+    @apply font-read;
+  }
+
+  button:active,
+  a:active,
+  .transition-interactive:active {
+    @apply opacity-80 scale-98;
+    transition: all 2s cubic-bezier(.075, .82, .165, 1);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    @apply font-mono;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .text-glow-rose {
+    text-shadow:
+      0 0 20px rgba(244, 63, 94, 0.3),
+      0 0 40px rgba(244, 63, 94, 0.15);
+  }
+
+  .text-glow-cyan {
+    text-shadow:
+      0 0 20px rgba(56, 189, 248, 0.3),
+      0 0 40px rgba(56, 189, 248, 0.15);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .dark .glass-card {
+    background: rgba(9, 9, 11, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .old-browser * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  .old-browser [class*="blur-3xl"]:not([data-force-visible]),
+  .old-browser [class*="blur-2xl"]:not([data-force-visible]),
+  .old-browser [class*="blur-xl"]:not([data-force-visible]),
+  .old-browser [class*="blur-lg"]:not([data-force-visible]),
+  .old-browser [class*="blur-[1"]:not([data-force-visible]),
+  .old-browser [class*="blur-[9"]:not([data-force-visible]),
+  .old-browser [class*="blur-[12"]:not([data-force-visible]),
+  .old-browser [class*="blur-[13"]:not([data-force-visible]),
+  .old-browser [class*="blur-[14"]:not([data-force-visible]),
+  .old-browser [class*="blur-[15"]:not([data-force-visible]),
+  .old-browser .blur-decoration,
+  .old-browser [data-blur-decorative] {
+    display: none !important;
+  }
+
+  .old-browser .glass-card,
+  .old-browser [class*="backdrop-blur-"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .old-browser .glass-card {
+    background: #ffffff !important;
+    border: 1px solid #e4e4e7 !important;
+  }
+
+  .old-browser.dark .glass-card,
+  .old-browser .dark .glass-card {
+    background: #18181b !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+
+  @keyframes shiny-shimmer {
+    0% {
+      transform: translateX(-150%) skewX(-15deg);
+    }
+    100% {
+      transform: translateX(150%) skewX(-15deg);
+    }
+  }
+
+  .shimmer-shiny {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer-shiny::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: translateX(-150%) skewX(-15deg);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.45) 50%,
+      transparent 100%
+    );
+    animation: shiny-shimmer 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    pointer-events: none;
+  }
+
+  .dark .shimmer-shiny::after {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.08) 50%,
+      transparent 100%
+    );
+  }
+}

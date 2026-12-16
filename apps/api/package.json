@@ -1,0 +1,46 @@
+{
+  "name": "@alertbox/api",
+  "version": "1.0.50",
+  "license": "Ponlponl123 Labs License (MIT)",
+  "exports": {
+    "./types": {
+      "types": "./dist-types/routes/index.d.ts",
+      "default": "./src/routes/index.ts"
+    }
+  },
+  "scripts": {
+    "test": "bun test",
+    "dev": "NODE_ENV=development bun run --watch src/index.ts",
+    "db:codegen": "bun scripts/codegen.ts",
+    "db:migrate:up": "bun src/db/migrate.ts up",
+    "db:migrate:deploy": "bun src/db/migrate.ts up",
+    "db:migrate:down": "bun src/db/migrate.ts down",
+    "db:migrate:status": "bun src/db/migrate.ts status",
+    "build": "bun build --compile --minify-whitespace --minify-syntax --target bun src/index.ts --outfile dist/server",
+    "build:types": "bunx tsc -p tsconfig.types.json",
+    "build:windows": "bun build ./src/index.ts --compile --minify-whitespace --minify-syntax --target=bun-windows-x64 --outfile dist/server.exe",
+    "db:inspect": "bun test test/queries.performance.test.ts",
+    "db:state": "bun test/inspect-db-state.ts",
+    "db:debug": "bun test/inspect-db-state.ts"
+  },
+  "dependencies": {
+    "@elysia/openapi": "^1.4.17",
+    "@elysiajs/cors": "^1.4.3",
+    "@elysiajs/static": "^1.4.12",
+    "elysia": "^1.4.32",
+    "elysia-ip": "^1.1.1",
+    "ioredis": "^5.11.1",
+    "nanoid": "^5.1.16",
+    "ts-better-console": "^0.1.4",
+    "ua-parser-js": "^2.0.11"
+  },
+  "devDependencies": {
+    "@sinclair/typebox": "^0.34.52",
+    "@types/bun": "^1.4.5",
+    "bun-types": "latest",
+    "kysely": "^0.29.9",
+    "kysely-codegen": "^0.20.0",
+    "mysql2": "^3.27.0"
+  },
+  "module": "src/index.js"
+}

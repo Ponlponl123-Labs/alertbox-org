@@ -1,0 +1,64 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.*
+
+# Package manager locks (using bun.lockb)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build & Compilation
+dist/
+build/
+*.tsbuildinfo
+*.js.map
+*.exe
+
+# Database & Generated
+/src/generated/prisma
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+*.pem
+
+# Logs & Diagnostics
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+**/*.trace
+
+# Testing & Coverage
+coverage/
+.nyc_output/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Archives & Temp
+*.zip
+*.tar.gz
+*.tgz
+*.tmp
+*.temp
+
+*development*
+*production*
+*local*
+
+/public/uploads
+.cache/
