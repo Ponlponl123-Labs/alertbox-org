@@ -242,10 +242,7 @@ export class WebhookDispatcher {
       );
 
       const strPayload = JSON.stringify(alertPayload);
-      const bunServer = getBunServer();
-      if (bunServer) {
-        bunServer.publish(`widget:${widget.id}`, strPayload);
-      }
+      let publishedViaRedis = false;
 
       try {
         if (redis.redis.status === "ready") {
@@ -253,9 +250,17 @@ export class WebhookDispatcher {
             `alertbox-org:alerts:${widget.id}`,
             strPayload,
           );
+          publishedViaRedis = true;
         }
       } catch {
-        // ignore redis error
+        // fall back to local pod publish below
+      }
+
+      if (!publishedViaRedis) {
+        const bunServer = getBunServer();
+        if (bunServer) {
+          bunServer.publish(`widget:${widget.id}`, strPayload);
+        }
       }
     }
   }

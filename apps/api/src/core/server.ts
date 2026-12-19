@@ -12,6 +12,9 @@ import { smallerBannerAsciiArt } from "@/consts/ascii-arts/alertbox-org";
 import openapi from "@elysia/openapi";
 import staticPlugin from "@elysiajs/static";
 import { isAlertboxProduction } from "@/utils/infra/instance";
+import tomlConfig from "@/config/toml";
+import { redis } from "@/core/redis";
+import { sql } from "@/db";
 
 if (!("toJSON" in BigInt.prototype)) {
   (BigInt.prototype as any).toJSON = function (): string {
@@ -23,6 +26,7 @@ class Server {
   public app: Elysia;
   public port: number;
   public isShuttingDown = false;
+  private lastDbOkAt = 0;
 
   constructor(port: number = 3000) {
     this.app = new Elysia({ serve: { reusePort: false } });
@@ -201,10 +205,26 @@ class Server {
 
     this.app.get(
       "/ready",
-      ({ set }) => {
+      async ({ set }) => {
         if (this.isShuttingDown) {
           set.status = 503;
           return { status: "shutting_down" };
+        }
+        if (tomlConfig.redis?.enabled && redis.redis.status !== "ready") {
+          set.status = 503;
+          return { status: "redis_unavailable" };
+        }
+        if (isProduction) {
+          const now = Date.now();
+          if (now - this.lastDbOkAt > 5000) {
+            try {
+              await sql`SELECT 1`;
+              this.lastDbOkAt = now;
+            } catch {
+              set.status = 503;
+              return { status: "db_unavailable" };
+            }
+          }
         }
         return { status: "ready" };
       },

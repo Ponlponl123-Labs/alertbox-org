@@ -1,4 +1,5 @@
-import { mkdir, writeFile, unlink } from "node:fs/promises";
+import { mkdir, writeFile, rename, unlink } from "node:fs/promises";
+import { randomBytes } from "node:crypto";
 import { join, dirname, resolve, sep } from "node:path";
 
 const STORAGE_PATH = resolve(process.env.STORAGE_PATH || join(process.cwd(), "public", "uploads"));
@@ -23,8 +24,16 @@ export async function saveProfileImage(
     throw new Error("Invalid storage destination");
   }
 
-  await mkdir(dirname(fullPath), { recursive: true });
-  await writeFile(fullPath, buffer);
+  const targetDir = dirname(fullPath);
+  await mkdir(targetDir, { recursive: true });
+  const tmpPath = join(targetDir, `.${finalFilename}.${process.pid}.${randomBytes(4).toString("hex")}.tmp`);
+  try {
+    await writeFile(tmpPath, buffer);
+    await rename(tmpPath, fullPath);
+  } catch (err) {
+    await unlink(tmpPath).catch(() => {});
+    throw err;
+  }
 
   return {
     path: relativePath,

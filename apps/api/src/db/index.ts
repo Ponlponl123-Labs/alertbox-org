@@ -46,6 +46,12 @@ if (logger.isVerbose()) {
     .forEach((line) => betterConsole.log(tsflag("info", true, line)));
 }
 
+const parsedPoolMax = Number(process.env.DB_POOL_MAX);
+const linuxPoolMax =
+  Number.isFinite(parsedPoolMax) && parsedPoolMax >= 1 && parsedPoolMax <= 50
+    ? Math.floor(parsedPoolMax)
+    : 10;
+
 export const sql = new SQL({
   adapter: "mysql",
   hostname: dbConfig.host,
@@ -53,7 +59,7 @@ export const sql = new SQL({
   username: dbConfig.user,
   password: dbConfig.password,
   database: dbConfig.database,
-  max: process.platform === "win32" ? 1 : 10,
+  max: process.platform === "win32" ? 1 : linuxPoolMax,
   idleTimeout: 30,
   bigint: true,
   tls: buildTlsOptions(),

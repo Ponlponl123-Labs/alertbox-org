@@ -85,13 +85,23 @@ export const server = new Server(Number(values.port || 3000));
 export { redis, db };
 
 const exitSignals: NodeJS.Signals[] = ["SIGINT", "SIGTERM", "SIGQUIT"];
+let isExiting = false;
 
 const handleExit = async (signal: NodeJS.Signals): Promise<void> => {
+  if (isExiting) return;
+  isExiting = true;
   logger.process(tsflag("info", true, `Received ${signal}, shutting down...`));
 
   try {
     if (server) {
       server.isShuttingDown = true;
+    }
+
+    const defaultDrainMs = process.env.NODE_ENV === "production" ? 3000 : 0;
+    const drainMs = Math.max(0, Number(process.env.SHUTDOWN_DRAIN_MS ?? defaultDrainMs) || 0);
+    if (drainMs > 0) {
+      logger.process(tsflag("info", true, `Draining readiness probe for ${drainMs}ms...`));
+      await new Promise((r) => setTimeout(r, drainMs));
     }
 
     if (server && server.app) {

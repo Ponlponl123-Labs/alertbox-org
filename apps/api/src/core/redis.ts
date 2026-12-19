@@ -145,10 +145,8 @@ export class RedisClient {
       lazyConnect: true,
       enableReadyCheck: true,
       keyPrefix: "alertbox-org:",
-      sentinelReconnectStrategy: (times) =>
-        times > 20 ? null : Math.min(times * 200, 5000),
-      retryStrategy: (times) =>
-        times > 20 ? null : Math.min(times * 200, 5000),
+      sentinelReconnectStrategy: (times) => Math.min(times * 250, 5000),
+      retryStrategy: (times) => Math.min(times * 250, 5000),
     });
 
     this.connect();

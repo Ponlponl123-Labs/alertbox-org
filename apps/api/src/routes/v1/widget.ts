@@ -27,45 +27,43 @@ if (tomlConfig.redis?.enabled) {
     );
   });
 
-  subRedis
-    .connect()
-    .then(() => {
-      logger.process(
-        tsflag(
-          "info",
-          true,
-          s("Redis Subscriber connected successfully", { color: "green" }),
-        ),
-      );
+  subRedis.on("ready", () => {
+    logger.process(
+      tsflag(
+        "info",
+        true,
+        s("Redis Subscriber ready — subscribing to pub/sub channels", { color: "green" }),
+      ),
+    );
+    subRedis.psubscribe(
+      `${ALERTS_PREFIX}*`,
+      `${LOGS_PREFIX}*`,
+      `${TX_PREFIX}*`,
+      (err) => {
+        if (err) {
+          logger.error(
+            tsflag(
+              "error",
+              true,
+              s("Failed to psubscribe to Redis channels:", { color: "red" }),
+            ),
+            err,
+          );
+        }
+      },
+    );
+  });
 
-      subRedis.psubscribe(
-        `${ALERTS_PREFIX}*`,
-        `${LOGS_PREFIX}*`,
-        `${TX_PREFIX}*`,
-        (err) => {
-          if (err) {
-            logger.error(
-              tsflag(
-                "error",
-                true,
-                s("Failed to psubscribe to Redis channels:", { color: "red" }),
-              ),
-              err,
-            );
-          }
-        },
-      );
-    })
-    .catch((err: Error) => {
-      logger.error(
-        tsflag(
-          "error",
-          true,
-          s("Redis Subscriber Connection Failed:", { color: "red" }),
-        ),
-        err,
-      );
-    });
+  subRedis.connect().catch((err: Error) => {
+    logger.error(
+      tsflag(
+        "error",
+        true,
+        s("Redis Subscriber Initial Connection Failed (will auto-retry):", { color: "red" }),
+      ),
+      err,
+    );
+  });
 }
 
 subRedis.on("pmessage", (_pattern: string, channel: string, message: string) => {

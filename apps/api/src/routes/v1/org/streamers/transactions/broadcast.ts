@@ -28,19 +28,23 @@ export const broadcastStreamerTransaction = async (
   const channel = `org:${String(orgId)}:streamer:${String(streamerId)}:transactions`;
   const payload = JSON.stringify(event);
 
-  const bunServer = getBunServer();
-  if (bunServer) {
-    bunServer.publish(channel, payload);
-  }
-
+  let publishedViaRedis = false;
   try {
     if (redis.redis.status === "ready") {
       await redis.redis.publish(
         `alertbox-org:tx:${String(orgId)}:${String(streamerId)}`,
         payload,
       );
+      publishedViaRedis = true;
     }
   } catch {
-    // ignore redis error
+    // fall back to local pod publish below
+  }
+
+  if (!publishedViaRedis) {
+    const bunServer = getBunServer();
+    if (bunServer) {
+      bunServer.publish(channel, payload);
+    }
   }
 };
