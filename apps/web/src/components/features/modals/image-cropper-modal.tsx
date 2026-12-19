@@ -13,7 +13,7 @@ import Image from "next/image";
 import { AnimateIcon } from "@animate-ui/react/icons";
 import { Check } from "@/components/animate-ui/icons/hugeicons/check";
 import { AnimatePresence, motion } from "motion/react";
-import { toast } from "sonner";
+import { toast } from "@/components/custom-ui/toast";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/custom-ui/dialog";
 
 interface ImageCropperModalProps {

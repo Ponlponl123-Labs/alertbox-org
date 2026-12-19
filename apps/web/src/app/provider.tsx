@@ -9,6 +9,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { Footer, Header } from "@/components/layout";
 import { CountryFlagsPolyfill } from "@/components/shared";
+import { HolidayOverlay } from "@/components/features/holiday";
 
 export default function Provider({ children }: { children: React.ReactNode }) {
   const isBackendAlive = useStore(coreStore, (state) => state.isBackendAlive);
@@ -21,6 +22,7 @@ export default function Provider({ children }: { children: React.ReactNode }) {
   return (
     <AnimateUIProvider tempo={1.2} checkAnimation="draw">
       <Toaster progressBar={false}>
+        <HolidayOverlay />
         <div
           className={cn(
             "w-dvw h-dvh transition-[padding,height] duration-200 ease-out",

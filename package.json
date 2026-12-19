@@ -7,7 +7,7 @@
   ],
   "scripts": {
     "dev:api": "bun --filter @alertbox/api dev",
-    "dev:web": "bun --filter @alertbox/web dev",
+    "dev:web": "bun run --cwd apps/web dev",
     "build:api": "bun --filter @alertbox/api build",
     "build:types": "bun --filter @alertbox/api build:types",
     "build:web": "bun --filter @alertbox/web build",

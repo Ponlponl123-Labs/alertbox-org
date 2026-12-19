@@ -1,0 +1,48 @@
+{
+  "languages": {
+    "TypeScript": {
+      "language_servers": ["vtsls", "eslint", "!typescript-language-server", "!deno", "..."]
+    },
+    "TSX": {
+      "language_servers": ["vtsls", "eslint", "tailwindcss-language-server", "!typescript-language-server", "!deno", "..."]
+    },
+    "JavaScript": {
+      "language_servers": ["vtsls", "eslint", "!typescript-language-server", "!deno", "..."]
+    },
+    "JSX": {
+      "language_servers": ["vtsls", "eslint", "tailwindcss-language-server", "!typescript-language-server", "!deno", "..."]
+    }
+  },
+  "lsp": {
+    "vtsls": {
+      "settings": {
+        "vtsls": {
+          "autoUseWorkspaceTsdk": true
+        },
+        "typescript": {
+          "tsdk": "apps/web/node_modules/typescript/lib",
+          "tsserver": {
+            "useSyntaxServer": "never"
+          }
+        }
+      }
+    },
+    "eslint": {
+      "settings": {
+        "workingDirectory": {
+          "mode": "auto"
+        },
+        "experimental": {
+          "useFlatConfig": true
+        }
+      }
+    },
+    "tailwindcss-language-server": {
+      "settings": {
+        "experimental": {
+          "configFile": "apps/web/src/styles/globals.css"
+        }
+      }
+    }
+  }
+}

@@ -476,8 +476,9 @@ export default function ShapeWaves({
         );
         return;
       }
-      const mw = Math.min(512, Math.max(64, Math.round(width * 0.5)));
-      const mh = Math.min(512, Math.max(64, Math.round(height * 0.5)));
+      const maskScale = Math.min(0.5, 1024 / Math.max(width, height));
+      const mw = Math.max(1, Math.round(width * maskScale));
+      const mh = Math.max(1, Math.round(height * maskScale));
       maskCanvas.width = mw;
       maskCanvas.height = mh;
       maskCtx.fillStyle = "#000000";

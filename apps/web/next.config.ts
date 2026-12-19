@@ -1,8 +1,5 @@
 import os from "node:os";
-import { loadEnvConfig } from "@next/env";
 import type { NextConfig } from "next";
-
-loadEnvConfig(process.cwd());
 
 export const allowedLocalhostWhen = ["development", "shipped"];
 
