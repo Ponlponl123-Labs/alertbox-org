@@ -198,9 +198,9 @@ export default function BackendLivenessBanner() {
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: -48, opacity: 0 }}
                 transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                className={`pointer-events-auto relative w-full overflow-hidden rounded-sm bg-popover bg-linear-to-r ${conf.gradient} ${conf.border} shadow-[0_8px_32px_rgba(0,0,0,0.36)] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-linear-to-r before:from-transparent before:via-black/20 before:to-transparent after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-linear-to-r ${conf.glowLine}`}
+                className={`pointer-events-auto flex relative w-full overflow-hidden rounded-sm bg-popover bg-linear-to-r ${conf.gradient} ${conf.border} shadow-[0_8px_32px_rgba(0,0,0,0.36)] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-linear-to-r before:from-transparent before:via-black/20 before:to-transparent after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-linear-to-r ${conf.glowLine}`}
               >
-                <div className="max-w-7xl mx-auto px-4 py-2 sm:py-2.5 flex items-center justify-between gap-3 sm:gap-6">
+                <div className="max-w-7xl flex-1 min-w-0 mx-auto px-4 py-3 flex items-center justify-between gap-3 sm:gap-6">
                   <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                     <div className="relative items-center justify-center size-2.5 shrink-0 hidden">
                       <span
@@ -209,7 +209,7 @@ export default function BackendLivenessBanner() {
                     </div>
 
                     <span
-                      className={`inline-flex absolute left-2 items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider ${conf.badgeText} shrink-0`}
+                      className={`inline-flex absolute left-2.5 items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider ${conf.badgeText} shrink-0`}
                     >
                       <Icon className={cn("size-4 shrink-0", conf.iconColor)} weight="fill" />
                       <span>{lang.data.errors.status_levels[banner.level]}</span>
@@ -223,13 +223,13 @@ export default function BackendLivenessBanner() {
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center gap-1 shrink-0 absolute right-2">
                     {hasDetails && (
                       <Button
                         variant="secondary"
                         size="sm"
                         onClick={() => setSelectedBanner(banner)}
-                        className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border ${conf.actionBg} backdrop-blur-md transition-interactive shadow-xs`}
+                        className={`inline-flex items-center px-3 py-1.5 h-max rounded-l-lg rounded-r-sm text-[11px] font-semibold border-0 ${conf.actionBg} transition-interactive`}
                       >
                         <span>{lang.data.common.read_more}</span>
                       </Button>
@@ -240,7 +240,7 @@ export default function BackendLivenessBanner() {
                         href={banner.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border ${conf.actionBg} backdrop-blur-md transition-interactive shadow-xs`}
+                        className={`inline-flex items-center gap-1 px-3 py-1.5 h-max rounded-r-lg rounded-l-sm text-[11px] font-semibold border-0 ${conf.actionBg} transition-interactive`}
                       >
                         <span>{lang.data.common.status_page}</span>
                         <ArrowUpRightIcon className="size-3" weight="bold" />

@@ -46,7 +46,21 @@ import { OrgPerm, StreamerPerm } from "@/consts/domain/permission";
 import { coreStore } from "@/stores/core";
 import { useUriCooldown } from "@/hooks/use-uri-cooldown";
 import { useUserContext } from "@/contexts/user";
-import { motion } from "motion/react"
+import { AnimatePresence, motion } from "motion/react"
+import {
+  Tabs,
+  TabsContent,
+  TabsContents,
+  TabsHighlight,
+  TabsHighlightItem,
+  TabsList,
+  TabsTrigger,
+} from "@/components/animate-ui/primitives/animate/tabs";
+import { UserRound } from "@/components/animate-ui/icons/hugeicons/user-round";
+import { LayoutDashboard } from "@/components/animate-ui/icons/hugeicons/layout-dashboard";
+import { LayoutIcon } from "@phosphor-icons/react/dist/icons/Layout";
+import { CaretLeftIcon } from "@phosphor-icons/react/dist/icons/CaretLeft";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const ACCENT_PRESETS = [
   { value: "#6366f1", label: "Indigo" },
@@ -71,6 +85,7 @@ function Page() {
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [confirmHandle, setConfirmHandle] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isLayoutSidepanelOpen, setIsLayoutSidepanelOpen] = useState(false);
 
   const targetOrg = activeOrg?.slug || activeOrg?.id || (routeParams?.org as string);
   const currentStreamer = activeStreamer;
@@ -210,13 +225,35 @@ function Page() {
     : null;
 
   return (
-    <>
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="w-full mx-auto max-w-384 px-12 pt-12 flex flex-col gap-6 z-10 min-h-0 flex-1"
-    >
-        <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div className="relative w-full h-full flex justify-center gap-3">
+      <AnimatePresence mode="wait">
+        {
+          isLayoutSidepanelOpen &&
+          <motion.div
+            initial={{ opacity: 0, marginLeft: -300 }}
+            animate={{ opacity: 1, marginLeft: 0 }}
+            exit={{ opacity: 0, marginLeft: -300 }}
+            className="flex flex-col w-72 overflow-hidden h-[calc(100dvh-8px-var(--status-banner-height,0))] fixed top-1 left-0 md:left-54 z-20 rounded-sm bg-sidebar border border-border/70"
+          >
+            <div className="flex w-full p-3 bg-card border-b items-center h-max gap-2 font-medium text-base">
+              <LayoutIcon size={24} />
+              <h1>Layout</h1>
+              <Button variant="ghost" size="icon" onClick={()=>setIsLayoutSidepanelOpen(false)} className="ml-auto rounded-lg">
+                <CaretLeftIcon size={32} />
+              </Button>
+            </div>
+            <ScrollArea className="flex p-3 flex-1 min-h-0 min-w-0">
+
+            </ScrollArea>
+          </motion.div>
+        }
+      </AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0, marginLeft: isLayoutSidepanelOpen?300:0 }}
+        className="w-full max-xl:ml-0! max-w-384 px-12 pt-12 flex flex-col gap-6 z-10 min-h-0 flex-1"
+      >
+        <header className="flex flex-col gap-4 -mb-3">
           <div className="flex flex-col gap-1 min-w-0">
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-foreground">
               {lang.data.app.profile.my_profile}
@@ -254,50 +291,19 @@ function Page() {
             </div>
           </div>
 
-          {canEditProfile && (
-            <div className="flex flex-wrap items-center gap-2">
-              <ColorPicker
-                value={accentColor}
-                onValueChange={setAccentColor}
-                onValueCommit={(hex) => {
-                  void handleCommitAccentColor(hex);
-                }}
-                alpha={false}
-              >
-                <ColorPickerTrigger className="h-9 rounded-xl border border-border/80 bg-background transition-all px-3 text-xs font-medium hover:bg-muted/50 gap-2 whitespace-nowrap">
-                  <span className="text-muted-foreground hidden sm:inline">
-                    {lang.data.app.profile.accent_color}
-                  </span>
-                  <span
-                    className={cn(
-                      "font-mono text-[11px] font-semibold uppercase tracking-wider tabular-nums text-foreground transition-opacity",
-                      isSavingColor && "opacity-60",
-                    )}
-                  >
-                    {accentColor}
-                  </span>
-                </ColorPickerTrigger>
-                <ColorPickerContent align="end" className="w-72 rounded-2xl p-3.5 shadow-lg border border-border">
-                  <div className="flex flex-col gap-3">
-                    <ColorPickerArea className="rounded-xl" />
-                    <ColorPickerHue />
-                    <div className="flex items-center gap-2">
-                      <ColorPickerHexInput className="flex-1" />
-                      <ColorPickerEyeDropper />
-                    </div>
-                    <ColorPickerPresets>
-                      {ACCENT_PRESETS.map((preset) => (
-                        <ColorPickerPreset
-                          key={preset.value}
-                          value={preset.value}
-                          label={preset.label}
-                        />
-                      ))}
-                    </ColorPickerPresets>
-                  </div>
-                </ColorPickerContent>
-              </ColorPicker>
-
+          <div className="flex flex-wrap items-center gap-2">
+            <AnimateIcon animateOnHover>
+              <Button
+                variant={isLayoutSidepanelOpen ? "default" : "secondary"}
+                onClick={()=>setIsLayoutSidepanelOpen(prev=>!prev)}
+                className="flex h-9 w-max items-center justify-center gap-2 rounded-2xl px-4 text-sm font-medium">
+                <LayoutDashboard size={16} />
+                Layout
+              </Button>
+            </AnimateIcon>
+            {canEditProfile && (
+                <>
+              <div className="mx-auto" />
               {currentStreamer?.publishedAt ? (
                 <AnimateIcon animateOnHover>
                   <Button
@@ -335,7 +341,47 @@ function Page() {
                   </Button>
                 </AnimateIcon>
               )}
-
+              <ColorPicker
+                value={accentColor}
+                onValueChange={setAccentColor}
+                onValueCommit={(hex) => {
+                  void handleCommitAccentColor(hex);
+                }}
+                alpha={false}
+              >
+                <ColorPickerTrigger className="h-9 rounded-xl border-0 bg-secondary transition-all px-3 text-xs font-medium hover:bg-muted/50 gap-2 whitespace-nowrap">
+                  <span className="text-muted-foreground hidden sm:inline">
+                    {lang.data.app.profile.accent_color}
+                  </span>
+                  <span
+                    className={cn(
+                      "font-mono hidden text-[11px] font-semibold uppercase tracking-wider tabular-nums text-foreground transition-opacity",
+                      isSavingColor && "opacity-60",
+                    )}
+                  >
+                    {accentColor}
+                  </span>
+                </ColorPickerTrigger>
+                <ColorPickerContent align="end" className="w-72 rounded-2xl p-3.5 shadow-lg border border-border">
+                  <div className="flex flex-col gap-3">
+                    <ColorPickerArea className="rounded-xl" />
+                    <ColorPickerHue />
+                    <div className="flex items-center gap-2">
+                      <ColorPickerHexInput className="flex-1" />
+                      <ColorPickerEyeDropper />
+                    </div>
+                    <ColorPickerPresets>
+                      {ACCENT_PRESETS.map((preset) => (
+                        <ColorPickerPreset
+                          key={preset.value}
+                          value={preset.value}
+                          label={preset.label}
+                        />
+                      ))}
+                    </ColorPickerPresets>
+                  </div>
+                </ColorPickerContent>
+              </ColorPicker>
               <Link
                 href={`/app/${activeOrg?.slug || activeOrg?.id}/${currentStreamer?.name || "channel"}/profile/renew`}
                 className={cn(isUriCooldown && "pointer-events-none")}
@@ -350,9 +396,10 @@ function Page() {
                     {lang.data.app.profile.get_started.change}
                   </Button>
                 </AnimateIcon>
-              </Link>
-            </div>
-          )}
+                </Link>
+              </>
+            )}
+          </div>
         </header>
 
         {!canEditProfile && (
@@ -398,7 +445,7 @@ function Page() {
               <span>{lang.data.app.profile.danger.button}</span>
             </Button>
           </footer>
-        )}
+          )}
       </motion.div>
 
       <Dialog open={isDeleteOpen} onOpenChange={setIsDeleteOpen}>
@@ -482,7 +529,7 @@ function Page() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </>
+    </div>
   );
 }
 

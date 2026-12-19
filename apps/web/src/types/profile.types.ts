@@ -16,6 +16,7 @@ export interface PublicProfileData {
   avatar: string | null;
   banner: string | null;
   accentColor: number;
+  layoutId?: number;
   badges: number;
   twitch: string | null;
   youtube: string | null;

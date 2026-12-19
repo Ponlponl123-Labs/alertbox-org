@@ -75,6 +75,7 @@ export interface SidebarLink {
   text: string;
   icon: ReactNode;
   href: string;
+  disabled?: boolean;
 }
 
 export interface SidebarItem {

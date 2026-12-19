@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
 import { useStore } from "zustand";
 import { Button } from "@/components/ui/button";
-import { HandHeartIcon, XIcon } from "@phosphor-icons/react";
+import { HandHeartIcon, TrophyIcon, XIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Collapsible } from '@animate-ui/react/primitives/base-ui/collapsible';
@@ -340,9 +340,16 @@ const AppSidebar = React.memo(function AppSidebar() {
         icon: <Favourite className="rotate-0!" size={16} />,
         links: [
           {
-            text: lang.data.app.sidebar.links.leaderboard,
+            text: lang.data.app.sidebar.links.supporters,
             icon: <UsersRound size={16} />,
             href: `/app/${orgKey}/${streamerKey}/member/supporters`,
+            disabled: true,
+          },
+          {
+            text: lang.data.app.sidebar.links.leaderboard,
+            icon: <TrophyIcon size={16} />,
+            href: `/app/${orgKey}/${streamerKey}/member/leaderboard`,
+            disabled: true,
           },
         ],
       });
@@ -496,12 +503,17 @@ const AppSidebar = React.memo(function AppSidebar() {
                   )}
                   {section.items.map((l: SidebarItem) =>
                     !l.href ? (
-                      <Collapsible.Root key={`${l.id}-${sidebarHydrated}`} className={"group/collapsible overflow-visible"}>
-                        <AnimateIcon animateOnHover animateOnTap={"default-loop"} asChild>
+                      <Collapsible.Root
+                        key={`${l.id}-${sidebarHydrated}`}
+                        disabled={l.disabled}
+                        className={"group/collapsible overflow-visible"}
+                      >
+                        <AnimateIcon animateOnHover={!l.disabled} animateOnTap={l.disabled ? undefined : "default-loop"} asChild>
                           <Collapsible.Trigger
                             className={cn(
                               "rounded-xl whitespace-nowrap group overflow-hidden text-base gap-2.25 border-0 px-3 py-1.5 h-8 max-w-none text-foreground/40 w-full justify-start items-center flex no-underline!",
-                              "hover:bg-primary/5 hover:text-primary",
+                              !l.disabled && "hover:bg-primary/5 hover:text-primary",
+                              l.disabled && "opacity-35 cursor-not-allowed",
                               isCollapsed &&
                               "aria-expanded:bg-muted aria-expanded:rounded-b-none",
                               isSidebarCollapsed && "p-2.5"
@@ -551,46 +563,63 @@ const AppSidebar = React.memo(function AppSidebar() {
                           )}
                           <div className="flex flex-col relative gap-1 flex-1 min-w-0">
                             {l.links &&
-                              l.links.map((ll: SidebarLink, ii: number) => (
-                                <Link key={ii} href={ll.href}>
-                                  <AnimateIcon animateOnHover asChild>
-                                    <Button
-                                      className={cn(
-                                        "rounded-xl text-base gap-2.25 border-0 px-3 py-1.5 h-8 max-w-none text-foreground/40 w-full justify-start relative",
-                                        "hover:bg-primary/5 hover:text-primary",
-                                        pathname === ll.href && "text-foreground",
-                                        isSidebarCollapsed && "p-2.5"
-                                      )}
-                                      variant="ghost"
-                                    >
-                                      <AnimatePresence mode="wait">
-                                        {pathname === ll.href && (
-                                          <motion.div
-                                            data-default-transition="false"
-                                            id="sidebar-link-active"
-                                            layoutId="sidebar-link-active"
-                                            className="absolute inset-0 rounded-xl bg-foreground/10 z-100! transition-none!"
-                                          />
+                              l.links.map((ll: SidebarLink, ii: number) =>
+                                ll.disabled ? (
+                                  <Button
+                                    key={ii}
+                                    disabled
+                                    className={cn(
+                                      "rounded-xl text-base gap-2.25 border-0 px-3 py-1.5 h-8 max-w-none text-foreground/40 opacity-35 w-full justify-start relative cursor-not-allowed",
+                                      isSidebarCollapsed && "p-2.5"
+                                    )}
+                                    variant="ghost"
+                                  >
+                                    <div className="size-4 shrink-0 flex items-center justify-center">{ll.icon}</div>
+                                    {!isCollapsed && (
+                                      <span className="text-xs truncate">{ll.text}</span>
+                                    )}
+                                  </Button>
+                                ) : (
+                                  <Link key={ii} href={ll.href}>
+                                    <AnimateIcon animateOnHover asChild>
+                                      <Button
+                                        className={cn(
+                                          "rounded-xl text-base gap-2.25 border-0 px-3 py-1.5 h-8 max-w-none text-foreground/40 w-full justify-start relative",
+                                          "hover:bg-primary/5 hover:text-primary",
+                                          pathname === ll.href && "text-foreground",
+                                          isSidebarCollapsed && "p-2.5"
                                         )}
-                                      </AnimatePresence>
-                                      <div className="size-4 shrink-0 flex items-center justify-center">{ll.icon}</div>
-                                      <AnimatePresence initial={false} mode="popLayout">
-                                        {!isCollapsed && (
-                                          <motion.span
-                                            initial={{ opacity: 0, x: -6 }}
-                                            animate={{ opacity: 1, x: 0 }}
-                                            exit={{ opacity: 0, x: -6 }}
-                                            transition={{ duration: 0.15, ease: "easeOut" }}
-                                            className="text-xs truncate"
-                                          >
-                                            {ll.text}
-                                          </motion.span>
-                                        )}
-                                      </AnimatePresence>
-                                    </Button>
-                                  </AnimateIcon>
-                                </Link>
-                              ))}
+                                        variant="ghost"
+                                      >
+                                        <AnimatePresence mode="wait">
+                                          {pathname === ll.href && (
+                                            <motion.div
+                                              data-default-transition="false"
+                                              id="sidebar-link-active"
+                                              layoutId="sidebar-link-active"
+                                              className="absolute inset-0 rounded-xl bg-foreground/10 z-100! transition-none!"
+                                            />
+                                          )}
+                                        </AnimatePresence>
+                                        <div className="size-4 shrink-0 flex items-center justify-center">{ll.icon}</div>
+                                        <AnimatePresence initial={false} mode="popLayout">
+                                          {!isCollapsed && (
+                                            <motion.span
+                                              initial={{ opacity: 0, x: -6 }}
+                                              animate={{ opacity: 1, x: 0 }}
+                                              exit={{ opacity: 0, x: -6 }}
+                                              transition={{ duration: 0.15, ease: "easeOut" }}
+                                              className="text-xs truncate"
+                                            >
+                                              {ll.text}
+                                            </motion.span>
+                                          )}
+                                        </AnimatePresence>
+                                      </Button>
+                                    </AnimateIcon>
+                                  </Link>
+                                ),
+                              )}
                           </div>
                         </Collapsible.Panel>
                       </Collapsible.Root>
