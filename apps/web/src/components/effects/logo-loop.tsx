@@ -6,7 +6,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { isSafeHref } from "@/lib/security";
+import { isSafeHref } from "@/lib/security/security";
 
 export type LogoItem =
   | {

@@ -10,7 +10,7 @@ import {
   sanitizeSocialLabel,
   serializeSocialLink,
   validateSocialValue,
-} from "@/utils/social";
+} from "@/utils/data/social";
 
 describe("Flexible SocialLink Validation & Serialization", () => {
   it("resolves compact numeric platform IDs and string aliases", () => {

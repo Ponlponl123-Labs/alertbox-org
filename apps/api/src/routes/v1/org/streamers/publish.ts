@@ -5,7 +5,7 @@ import { redis } from "@/core/redis";
 import { OrgPerm, StreamerPerm } from "@/consts/permission";
 import { authorizeStreamer } from "@/core/org";
 import { logOrgAudit } from "@/core/audit";
-import { updateStreamerCache } from "@/utils/cache-sync";
+import { updateStreamerCache } from "@/utils/infra/cache-sync";
 import {
   streamerParamsSchema,
   okResponseSchema,

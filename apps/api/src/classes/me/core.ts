@@ -17,11 +17,11 @@ import { createAccount, isExist, deleteAccount, ensureUserWidgets } from "./acco
 import { getCachedUser, setCachedUser, filterUserSelection } from "./cache";
 import { listUserDevices, destroyUserDevice } from "./device";
 import { supported_providers } from "@/consts/providers";
-import { hasPermission, parseStreamerPermissions } from "@/utils/rbac";
+import { hasPermission, parseStreamerPermissions } from "@/utils/security/rbac";
 import { OrgPerm, StreamerPerm } from "@/consts/permission";
-import { verifyTokenAndRevocation, revokeUserCredentials } from "@/utils/token-auth";
+import { verifyTokenAndRevocation, revokeUserCredentials } from "@/utils/security/token-auth";
 import { SocialOwnerType } from "@/consts/social";
-import { extractLegacySocialFields, serializeSocialLink } from "@/utils/social";
+import { extractLegacySocialFields, serializeSocialLink } from "@/utils/data/social";
 import { nanoid } from "nanoid";
 
 export type AuthenticatedMe<S extends UserSelect = typeof basicUserSelect> =

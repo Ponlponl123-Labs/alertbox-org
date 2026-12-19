@@ -1,13 +1,13 @@
 import { db } from "@/db";
 import betterConsole, { tsflag, s } from "ts-better-console";
-import { logDev } from "@/utils/log";
-import { timingSafeEqualString } from "@/utils/security";
+import { logDev } from "@/utils/infra/log";
+import { timingSafeEqualString } from "@/utils/security/security";
 import {
   parseKofiPayload,
   isKofiTest,
   generateTestTransactionId,
   resolveKofiEventType,
-} from "@/utils/webhook";
+} from "@/utils/integrations/webhook";
 import type { WebhookResponse, KofiPayload } from "@/types/webhook.types";
 import { WebhookDispatcher } from "./dispatcher";
 

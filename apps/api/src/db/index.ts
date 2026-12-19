@@ -1,6 +1,6 @@
 import { SQL } from "bun";
 import { dbConfig, nodeEnv } from "@/config/env";
-import { logger } from "@/utils/log";
+import { logger } from "@/utils/infra/log";
 import betterConsole, { Card, cs, rgb, s, tsflag } from "ts-better-console";
 
 export * from "./enums";

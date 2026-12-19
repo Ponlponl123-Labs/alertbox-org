@@ -14,11 +14,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { useUserContext } from "@/contexts/user";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { TrashIcon, WarningOctagonIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { useStore } from "zustand";
-import { eden } from "@/lib/eden";
+import { eden } from "@/lib/api/eden";
 import { toast } from "@/components/custom-ui/toast";
 import { motion } from "motion/react";
 import HoldButton from "@/components/HoldButton";

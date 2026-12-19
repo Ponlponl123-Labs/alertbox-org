@@ -2,11 +2,11 @@ import Elysia, { t } from "elysia";
 import { auth } from "@/core/auth";
 import { db, OrgRole } from "@/db";
 import { redis } from "@/core/redis";
-import { hasAnyPermission } from "@/utils/rbac";
+import { hasAnyPermission } from "@/utils/security/rbac";
 import { OrgPerm, RolePresets } from "@/consts/permission";
 import { resolveOrgId, getMemberPermissions, parseBigIntParam } from "@/core/org";
 import { logOrgAudit } from "@/core/audit";
-import { updateMemberCache } from "@/utils/cache-sync";
+import { updateMemberCache } from "@/utils/infra/cache-sync";
 import {
   orgMemberParamsSchema,
   orgMemberUpdateResponseSchema,

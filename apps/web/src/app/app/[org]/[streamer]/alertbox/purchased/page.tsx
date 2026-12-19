@@ -1,5 +1,5 @@
 "use client";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { useStore } from "zustand";
 import { motion } from "motion/react";
 import Soon from "../soon";

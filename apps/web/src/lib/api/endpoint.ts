@@ -1,4 +1,4 @@
-import { allowedLocalhostWhen } from "@/consts/statement";
+import { allowedLocalhostWhen } from "@/consts/app/statement";
 
 export const resolveApiEndpoint = (): string => {
   if (

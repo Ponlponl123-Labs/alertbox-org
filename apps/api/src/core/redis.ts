@@ -3,7 +3,7 @@ import Redis, { type SentinelAddress } from "ioredis";
 import betterConsole, { Card, cs, link, s, tsflag, rgb } from "ts-better-console";
 import tomlConfig from "../config/toml";
 import { redisConfig } from "../config/env";
-import { logger } from "@/utils/log";
+import { logger } from "@/utils/infra/log";
 
 function buildTlsOptions(
   envTls?: string,

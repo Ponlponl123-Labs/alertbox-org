@@ -12,8 +12,8 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import Link from "next/link";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
-import { orgStore } from "@/hooks/store/org";
+import { coreStore } from "@/stores/core";
+import { orgStore } from "@/stores/org";
 import { WorkspaceSwitchSkeleton } from "@/components/shared/workspace-switch-skeleton";
 import OrgOverviewPage from "@/app/app/[org]/page";
 import StreamerDashboardPage from "@/app/app/[org]/[streamer]/page";
@@ -34,7 +34,7 @@ import { PageTransition } from "@/components/animate-ui/components/page-transiti
 import { Dialog, DialogContent, DialogTrigger } from "@/components/custom-ui/dialog";
 import HelpfulRating from "@/components/kokonutui/helpful-rating";
 import { LanguageSwitcher, ViolationAlertBanner } from "@/components/shared";
-import { eden, getEdenErrorMessage } from "@/lib/eden";
+import { eden, getEdenErrorMessage } from "@/lib/api/eden";
 import { toast } from "@/components/custom-ui/toast";
 
 export const AppFooter = React.memo(function AppFooter() {

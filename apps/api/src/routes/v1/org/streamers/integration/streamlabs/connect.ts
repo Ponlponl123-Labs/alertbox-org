@@ -2,7 +2,7 @@ import Elysia from "elysia";
 import { auth } from "@/core/auth";
 import { setConnection } from "@/classes/streamer";
 import { ConnectionProvider, integrationRedirectUri } from "@/consts/integration";
-import { verifyOAuthState } from "@/utils/oauth-state";
+import { verifyOAuthState } from "@/utils/security/oauth-state";
 import {
   authorizeIntegrationManage,
   getExistingIntegrationSecret,

@@ -4,9 +4,9 @@ import { useRef, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
-import { orgStore } from "@/hooks/store/org";
-import { formatI18n } from "@/lib/i18n";
+import { coreStore } from "@/stores/core";
+import { orgStore } from "@/stores/org";
+import { formatI18n } from "@/lib/domain/i18n";
 import type { Streamer } from "@/types/user.types";
 import SplitText from "@/components/SplitText";
 import { gsap } from "gsap";
@@ -16,13 +16,13 @@ import { useUserContext } from "@/contexts/user";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckmarkCircle02 } from "@/components/animate-ui/icons/hugeicons/checkmark-circle-02";
 import { CircleX } from "@/components/animate-ui/icons/hugeicons/circle-x";
-import { eden, getEdenErrorMessage, publicEden } from "@/lib/eden";
+import { eden, getEdenErrorMessage, publicEden } from "@/lib/api/eden";
 import { Loading03 } from "@/components/animate-ui/icons/hugeicons/loading-03";
 import { cn } from "@/lib/utils";
 import { AutoHeight } from "@/components/animate-ui/primitives/effects/auto-height";
 import { toast } from "@/components/custom-ui/toast";
 import { ShimmeringText } from "@animate-ui/react/primitives/texts/shimmering";
-import { ONBOARDING_MOCK_PROFILES as MOCK_PROFILES, RESERVED_NAMES } from "@/consts/profile";
+import { ONBOARDING_MOCK_PROFILES as MOCK_PROFILES, RESERVED_NAMES } from "@/consts/domain/profile";
 
 const availabilityCache = new Map<string, "available" | "taken">();
 

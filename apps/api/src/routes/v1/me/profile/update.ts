@@ -1,9 +1,9 @@
 import Elysia, { t } from "elysia";
-import { isValidUri } from "@/utils/regex";
+import { isValidUri } from "@/utils/data/regex";
 import { orgContext, requireOrgPermission } from "@/core/org";
 import { OrgPerm } from "@/consts/permission";
 import { registerURI } from "@/classes/streamer";
-import { extractRequestToken } from "@/utils/bearer-token";
+import { extractRequestToken } from "@/utils/security/bearer-token";
 import { db } from "@/db";
 
 /**

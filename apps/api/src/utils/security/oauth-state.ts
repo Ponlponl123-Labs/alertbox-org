@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { isProduction } from "@/config/env";
 import { redis } from "@/core/redis";
-import { timingSafeEqualString } from "@/utils/security";
+import { timingSafeEqualString } from "@/utils/security/security";
 
 const OAUTH_STATE_TTL_SEC = 600;
 const FALLBACK_MAX_SIZE = 1000;

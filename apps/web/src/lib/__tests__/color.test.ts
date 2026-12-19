@@ -4,7 +4,7 @@ import {
   numberToHexColor,
   getAccentForeground,
   hexToOklch,
-} from "../color";
+} from "../ui/color";
 
 describe("Frontend Color Utilities", () => {
   describe("hexColorToNumber", () => {

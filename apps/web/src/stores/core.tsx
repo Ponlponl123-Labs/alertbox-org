@@ -1,6 +1,6 @@
 "use client";
 
-import lang, { Language, isValidLanguageKey, languageKeys } from "@/lib/i18n";
+import lang, { Language, isValidLanguageKey, languageKeys } from "@/lib/domain/i18n";
 import { createStore } from "zustand";
 
 export type SystemStatusLevel = "down" | "degraded" | "maintenance" | "operational";

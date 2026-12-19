@@ -33,11 +33,11 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { EASE_OUT, SPRING_GLIDE, SPRING_LAYOUT, SPRING_PRESS } from "@/consts/ease";
-import { useDismiss } from "@/lib/hooks/use-dismiss";
+import { EASE_OUT, SPRING_GLIDE, SPRING_LAYOUT, SPRING_PRESS } from "@/consts/app/ease";
+import { useDismiss } from "@/hooks/use-dismiss";
 function useMessages<T extends Record<string, string>>(_namespace: string, defaults: T, overrides?: Partial<T>) { return (key: keyof T, values?: Record<string, string | number>) => { let out = String(overrides?.[key] ?? defaults[key] ?? ""); if (values) { for (const [k, v] of Object.entries(values)) out = out.replaceAll(`{${k}}`, String(v)); } return out; }; }
-import { PresenceGate } from "@/lib/presence-gate";
-import { capturePointer, releasePointer, TOUCH_GESTURE_CLASS } from "@/lib/touch";
+import { PresenceGate } from "@/lib/ui/presence-gate";
+import { capturePointer, releasePointer, TOUCH_GESTURE_CLASS } from "@/lib/ui/touch";
 import {
   BLACK,
   clamp,
@@ -49,7 +49,7 @@ import {
   parseHex,
   type Rgba,
   rgbaToHsva,
-} from "@/lib/beui-color";
+} from "@/lib/ui/beui-color";
 import { cn } from "@/lib/utils";
 
 // ---------------------------------------------------------------------------
@@ -58,8 +58,8 @@ import { cn } from "@/lib/utils";
 
 // The conversions live in lib/color.ts; the public ones are re-exported here
 // so code that took them from this file keeps working.
-export type { Hsva, Rgba } from "@/lib/beui-color";
-export { formatHex, hsvaToRgba, parseHex, rgbaToHsva } from "@/lib/beui-color";
+export type { Hsva, Rgba } from "@/lib/ui/beui-color";
+export { formatHex, hsvaToRgba, parseHex, rgbaToHsva } from "@/lib/ui/beui-color";
 
 // ---------------------------------------------------------------------------
 // Root

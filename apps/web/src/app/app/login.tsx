@@ -1,6 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import {
   DiscordLogoIcon,
 } from "@phosphor-icons/react";

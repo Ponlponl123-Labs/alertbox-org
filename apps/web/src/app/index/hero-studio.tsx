@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Streamlabs } from "@thesvg/react";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import dynamic from "next/dynamic";
 import { Input } from "react-smooth-input";
 import { motion, AnimatePresence } from "motion/react";

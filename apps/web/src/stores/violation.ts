@@ -1,12 +1,12 @@
 "use client";
 
 import { createStore } from "zustand";
-import { eden } from "@/lib/eden";
+import { eden } from "@/lib/api/eden";
 import {
   VIOLATION_CACHE_TTL_MS,
   SAMPLE_VIOLATIONS_BY_SCOPE,
   isSampleViolationsEnabled,
-} from "@/consts/violation";
+} from "@/consts/domain/violation";
 import type { ViolationResponse, ViolationScope } from "@/types";
 
 type AuthFetch = (url: string, init?: RequestInit) => Promise<Response>;

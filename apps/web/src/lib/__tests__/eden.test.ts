@@ -6,8 +6,8 @@ import {
   getEdenErrorMessage,
   setOnUnauthorizedHandler,
   unwrapEden,
-} from "../eden";
-import { getApiUrl } from "../api";
+} from "../api/eden";
+import { getApiUrl } from "../api/endpoint";
 
 describe("Eden Treaty Secure Transport Layer", () => {
   afterEach(() => {

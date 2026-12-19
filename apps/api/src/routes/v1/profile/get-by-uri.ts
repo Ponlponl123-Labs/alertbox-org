@@ -1,7 +1,7 @@
 import Elysia, { t } from "elysia";
 import { Streamer } from "@/classes/streamer";
-import { isValidUri } from "@/utils/regex";
-import { checkRateLimit } from "@/utils/rate-limit";
+import { isValidUri } from "@/utils/data/regex";
+import { checkRateLimit } from "@/utils/security/rate-limit";
 
 /**
  * GET endpoint to check if a specific URI exists/has an owner.

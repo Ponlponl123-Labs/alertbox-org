@@ -6,7 +6,7 @@ import { useStore } from "zustand";
 import { Button } from "@/components/ui/button";
 import ThemeSwitcher from '@/components/shared/theme-switcher';
 import { usePathname } from "next/navigation";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import LanguageSwitcher from '@/components/shared/language-switcher';
 import {
   CaretLeftIcon,

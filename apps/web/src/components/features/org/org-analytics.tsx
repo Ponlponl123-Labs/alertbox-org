@@ -4,8 +4,8 @@ import * as React from "react";
 import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "motion/react";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
-import { formatI18n } from "@/lib/i18n";
+import { coreStore } from "@/stores/core";
+import { formatI18n } from "@/lib/domain/i18n";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { BarMarker } from "@/components/ui/cobe-globe-bars";
@@ -14,13 +14,13 @@ import {
   CURRENCY_DEFAULT_COORDS,
   PROVIDER_COLORS,
   PROVIDER_NAMES,
-} from "@/consts/analytics";
-import { generateMockAnalytics } from "@/lib/analytics";
-import { formatCurrency } from "@/lib/formatters";
+} from "@/consts/domain/analytics";
+import { generateMockAnalytics } from "@/lib/domain/analytics";
+import { formatCurrency } from "@/lib/ui/formatters";
 import type { OrgAnalyticsData, Timeframe } from "@/types";
 
 export type { OrgAnalyticsData, Timeframe } from "@/types";
-export { formatCurrency } from "@/lib/formatters";
+export { formatCurrency } from "@/lib/ui/formatters";
 
 const GlobeBars = dynamic(
   () => import("@/components/ui/cobe-globe-bars").then((mod) => mod.GlobeBars),
@@ -43,7 +43,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import { eden } from "@/lib/eden";
+import { eden } from "@/lib/api/eden";
 import {
   TrendUpIcon,
   SparkleIcon,

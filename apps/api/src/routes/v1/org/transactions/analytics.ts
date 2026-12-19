@@ -4,7 +4,7 @@ import { auth } from "@/core/auth";
 import { db } from "@/db";
 import { redis } from "@/core/redis";
 import { resolveOrgId } from "@/core/org";
-import { hasAnyPermission } from "@/utils/rbac";
+import { hasAnyPermission } from "@/utils/security/rbac";
 import { OrgPerm } from "@/consts/permission";
 import { orgParamsSchema, orgAnalyticsResponseSchema, standardOrgErrors } from "../schemas";
 

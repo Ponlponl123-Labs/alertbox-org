@@ -2,9 +2,9 @@
 
 import { useRef, useEffect, useState } from "react";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
-import { formatI18n } from "@/lib/i18n";
-import { getRoleLabel } from "@/consts/org";
+import { coreStore } from "@/stores/core";
+import { formatI18n } from "@/lib/domain/i18n";
+import { getRoleLabel } from "@/consts/domain/org";
 import SplitText from "@/components/SplitText";
 import { gsap } from "gsap";
 import { cn } from "@/lib/utils";
@@ -23,8 +23,8 @@ import { ShimmeringText } from "@animate-ui/react/primitives/texts/shimmering";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useUserContext } from "@/contexts/user";
-import { eden, getEdenErrorMessage } from "@/lib/eden";
-import { orgStore } from "@/hooks/store/org";
+import { eden, getEdenErrorMessage } from "@/lib/api/eden";
+import { orgStore } from "@/stores/org";
 import { toast } from "@/components/custom-ui/toast";
 import { Spinner } from "@/components/ui/spinner";
 import type { VerifiedOrgInfo } from "@/types";

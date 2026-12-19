@@ -13,7 +13,7 @@ import React, {
 } from 'react';
 import { motion, useMotionTemplate, useReducedMotion, useSpring, useTransform } from 'motion/react';
 import { useStore } from 'zustand';
-import { coreStore } from '@/hooks/store/core';
+import { coreStore } from '@/stores/core';
 
 export type TearTicketOrientation = 'horizontal' | 'vertical';
 

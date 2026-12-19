@@ -7,7 +7,7 @@ import {
   type Layer,
   openLayer,
   ownsEscape,
-} from "@/lib/layers";
+} from "@/lib/ui/layers";
 
 /**
  * What the dismissing gesture does to the control it landed on.

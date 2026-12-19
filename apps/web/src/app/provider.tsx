@@ -4,7 +4,7 @@ import React from "react";
 import { useStore } from "zustand";
 import { AnimateUIProvider } from "@animate-ui/react/provider";
 import { Toaster } from "@/components/custom-ui/toast";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { Footer, Header } from "@/components/layout";

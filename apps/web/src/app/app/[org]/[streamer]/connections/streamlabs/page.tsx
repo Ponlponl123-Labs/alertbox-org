@@ -21,23 +21,23 @@ import { AnimateIcon } from "@animate-ui/react/icons";
 import { RefreshCcw } from "@/components/animate-ui/icons/hugeicons/refresh-ccw";
 import { AutoHeight } from "@/components/animate-ui/primitives/effects/auto-height";
 import { useUserContext } from "@/contexts/user";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { useAuthenticatedWebSocket } from "@/hooks/use-authenticated-ws";
-import { eden } from "@/lib/eden";
-import { formatMoneyMinorUnits, getCachedDateFormat } from "@/lib/formatters";
-import { formatI18n } from "@/lib/i18n";
-import { canAccessStreamer } from "@/lib/rbac";
-import { isSafePathSegment, validateOAuthRedirectUrl } from "@/lib/security";
+import { eden } from "@/lib/api/eden";
+import { formatMoneyMinorUnits, getCachedDateFormat } from "@/lib/ui/formatters";
+import { formatI18n } from "@/lib/domain/i18n";
+import { canAccessStreamer } from "@/lib/security/rbac";
+import { isSafePathSegment, validateOAuthRedirectUrl } from "@/lib/security/security";
 import { cn } from "@/lib/utils";
-import { OrgPerm, StreamerPerm } from "@/consts/permission";
+import { OrgPerm, StreamerPerm } from "@/consts/domain/permission";
 import {
   ALL_RELAY_BITS,
   MAX_RELAY_LOGS,
   SAMPLE_RELAY_LOGS,
   StreamlabsOption,
   TOTAL_RULES,
-} from "@/consts/streamlabs";
-import { countEnabledBits, renderProviderIcon } from "@/lib/streamlabs";
+} from "@/consts/domain/streamlabs";
+import { countEnabledBits, renderProviderIcon } from "@/lib/domain/streamlabs";
 import type { LogStatusFilter, RelayLog } from "@/types";
 import type { Connections } from "@/types/user.types";
 import { Button } from "@/components/ui/button";

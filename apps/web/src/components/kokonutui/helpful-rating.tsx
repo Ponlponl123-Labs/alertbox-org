@@ -14,7 +14,7 @@ import { Check } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { type KeyboardEvent, useId, useMemo, useRef, useState } from "react";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 

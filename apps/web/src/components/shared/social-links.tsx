@@ -3,11 +3,11 @@ import React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { getActiveSocials } from "@/lib/social";
+import { getActiveSocials } from "@/lib/domain/social";
 import type { SocialLinksProps } from "@/types";
 
-export { SOCIAL_PLATFORMS } from "@/consts/social";
-export { getActiveSocials } from "@/lib/social";
+export { SOCIAL_PLATFORMS } from "@/consts/domain/social";
+export { getActiveSocials } from "@/lib/domain/social";
 export type {
   SocialPlatformKey,
   SocialItem,

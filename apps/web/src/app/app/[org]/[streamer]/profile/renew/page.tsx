@@ -1,13 +1,13 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { isValidUri } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { Input } from "react-smooth-input";
 import { useStore } from "zustand";
 import { toast } from "@/components/custom-ui/toast";
-import { eden, getEdenErrorMessage, publicEden } from "@/lib/eden";
+import { eden, getEdenErrorMessage, publicEden } from "@/lib/api/eden";
 import { AnimatePresence, motion } from "motion/react";
 
 import { useUserContext } from "@/contexts/user";

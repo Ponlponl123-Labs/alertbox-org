@@ -13,10 +13,10 @@ import {
 } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
-import { orgStore } from "@/hooks/store/org";
-import { hasPermission } from "@/lib/rbac";
-import { OrgPerm } from "@/consts/permission";
+import { coreStore } from "@/stores/core";
+import { orgStore } from "@/stores/org";
+import { hasPermission } from "@/lib/security/rbac";
+import { OrgPerm } from "@/consts/domain/permission";
 import { AnimateIcon } from "@animate-ui/react/icons";
 import { ChevronUpDown } from "@/components/animate-ui/icons/chevron-up-down";
 import { motion, AnimatePresence } from "motion/react";

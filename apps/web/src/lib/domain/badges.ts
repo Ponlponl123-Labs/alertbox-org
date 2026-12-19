@@ -4,8 +4,8 @@ import {
   SparkleIcon,
   HandshakeIcon,
 } from "@phosphor-icons/react";
-import { ProfileBadges } from "@/consts/profile";
-import lang from "@/lib/i18n";
+import { ProfileBadges } from "@/consts/domain/profile";
+import lang from "@/lib/domain/i18n";
 import type { LanguageData } from "@/types";
 import { type BadgeInfo } from "@/types/badges.types";
 

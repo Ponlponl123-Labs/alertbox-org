@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { motion } from "motion/react";
 import Link from "next/link";
 import {

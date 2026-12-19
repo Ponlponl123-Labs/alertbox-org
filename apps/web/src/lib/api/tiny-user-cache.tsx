@@ -2,12 +2,12 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { getFallbackInitial } from "./utils";
+import { getFallbackInitial } from "../utils";
 import { BroadcastIcon } from "@phosphor-icons/react";
 import { eden } from "./eden";
 import { useUserContext } from "@/contexts/user";
-import { BoundedLruCache } from "@/lib/lru-cache";
-import { isSafePathSegment } from "@/lib/security";
+import { BoundedLruCache } from "@/lib/api/lru-cache";
+import { isSafePathSegment } from "@/lib/security/security";
 import type { TinyStreamer, TinyUser } from "@/types";
 
 export type { TinyUser, TinyStreamer };

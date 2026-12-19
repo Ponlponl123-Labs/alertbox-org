@@ -18,7 +18,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { SPRING_LAYOUT } from "@/consts/ease";
+import { SPRING_LAYOUT } from "@/consts/app/ease";
 function useMessages<T extends Record<string, string>>(_namespace: string, defaults: T, overrides?: Partial<T>) { return (key: keyof T, values?: Record<string, string | number>) => { let out = String(overrides?.[key] ?? defaults[key] ?? ""); if (values) { for (const [k, v] of Object.entries(values)) out = out.replaceAll(`{${k}}`, String(v)); } return out; }; }
 import { cn } from "@/lib/utils";
 

@@ -9,7 +9,7 @@ import {
   providerAliases,
   type SupportedProvider,
 } from "@/consts/providers";
-import { resolveProvider } from "@/utils/connections";
+import { resolveProvider } from "@/utils/integrations/connections";
 import { ConnectionSecretPayload } from "@/types/streamer.types";
 import { IntegrationType } from "@/db/enums";
 

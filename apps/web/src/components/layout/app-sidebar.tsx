@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useMemo } from "react";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "motion/react";
 import { useStore } from "zustand";
@@ -18,8 +18,8 @@ import {
   hasAnyPermission,
   canAccessStreamer,
   isOrgOwnerOrAdmin,
-} from "@/lib/rbac";
-import { OrgPerm, StreamerPerm } from "@/consts/permission";
+} from "@/lib/security/rbac";
+import { OrgPerm, StreamerPerm } from "@/consts/domain/permission";
 import { PanelLeftClose } from "../animate-ui/icons/hugeicons/panel-left-close";
 import { PanelLeftOpen } from "../animate-ui/icons/hugeicons/panel-left-open";
 import { AnimateIcon } from "@animate-ui/react/icons";

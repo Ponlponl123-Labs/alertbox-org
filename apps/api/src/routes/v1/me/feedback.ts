@@ -2,8 +2,8 @@ import Elysia, { t } from "elysia";
 import { orgContext } from "@/core/org";
 import { sessionUserSelect } from "@/consts/session";
 import { db } from "@/db";
-import { checkRateLimit } from "@/utils/rate-limit";
-import { sanitizeDiscordText, sendDiscordWebhook } from "@/utils/discord-webhook";
+import { checkRateLimit } from "@/utils/security/rate-limit";
+import { sanitizeDiscordText, sendDiscordWebhook } from "@/utils/integrations/discord-webhook";
 
 export const endpoint = new Elysia()
   .use(orgContext)

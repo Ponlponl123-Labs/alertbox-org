@@ -1,8 +1,8 @@
 "use client";
 import { useUserContext } from "@/contexts/user";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
-import { formatCount, formatI18n } from "@/lib/i18n";
+import { coreStore } from "@/stores/core";
+import { formatCount, formatI18n } from "@/lib/domain/i18n";
 import {
   BuildingsIcon,
   SmileyIcon,
@@ -17,7 +17,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { useParams, usePathname } from "next/navigation";
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import { Input } from "react-smooth-input";
-import { orgStore } from "@/hooks/store/org";
+import { orgStore } from "@/stores/org";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 

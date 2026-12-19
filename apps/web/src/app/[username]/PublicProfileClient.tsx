@@ -4,13 +4,13 @@ import dynamic from "next/dynamic";
 import { notFound, useParams } from "next/navigation";
 import Image from "next/image";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
-import { eden, getEdenErrorMessage, publicEden } from "@/lib/eden";
-import { formatI18n } from "@/lib/i18n";
-import { isSafeIframeHandle, safeDecodeURIComponent } from "@/lib/security";
-import { getActiveBadges } from "@/lib/badges";
+import { coreStore } from "@/stores/core";
+import { eden, getEdenErrorMessage, publicEden } from "@/lib/api/eden";
+import { formatI18n } from "@/lib/domain/i18n";
+import { isSafeIframeHandle, safeDecodeURIComponent } from "@/lib/security/security";
+import { getActiveBadges } from "@/lib/domain/badges";
 import { cn, getFallbackInitial } from "@/lib/utils";
-import { numberToHexColor, getAccentForeground, hexToOklch } from "@/lib/color";
+import { numberToHexColor, getAccentForeground, hexToOklch } from "@/lib/ui/color";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Spinner } from "@/components/ui/spinner";
@@ -38,8 +38,8 @@ import { ArrowLeft01 } from "@/components/animate-ui/icons/hugeicons/arrow-left-
 import { AutoHeight } from "@/components/animate-ui/primitives/effects/auto-height";
 import Link from "next/link";
 import { useUserContext } from "@/contexts/user";
-import { canAccessStreamer } from "@/lib/rbac";
-import { OrgPerm, StreamerPerm } from "@/consts/permission";
+import { canAccessStreamer } from "@/lib/security/rbac";
+import { OrgPerm, StreamerPerm } from "@/consts/domain/permission";
 import { toast } from "@/components/custom-ui/toast";
 import { CameraIcon, TrashIcon } from "@phosphor-icons/react/dist/ssr";
 import { PencilEdit02 } from "@/components/animate-ui/icons/hugeicons/pencil-edit-02";
@@ -58,7 +58,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 
-import { MAX_UPLOAD_BYTES } from "@/consts/profile";
+import { MAX_UPLOAD_BYTES } from "@/consts/domain/profile";
 import type { PaymentMethodType, PublicProfileData } from "@/types/profile.types";
 import type { SocialLinkRecord } from "@/types";
 

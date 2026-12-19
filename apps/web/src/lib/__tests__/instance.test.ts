@@ -1,5 +1,5 @@
 import { describe, expect, it, mock } from "bun:test";
-import { isAlertboxProduction, isSelfHosted, checkIsAlertboxProduction } from "../instance";
+import { isAlertboxProduction, isSelfHosted, checkIsAlertboxProduction } from "../api/instance";
 
 describe("Instance & Deployment Mode Detection", () => {
   it("defaults to self-hosted when not yet checked or when endpoint returns 404", async () => {

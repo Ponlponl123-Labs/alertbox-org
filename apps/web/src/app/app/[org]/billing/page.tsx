@@ -1,12 +1,12 @@
 "use client";
 import { useUserContext } from "@/contexts/user";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
-import { formatI18n } from "@/lib/i18n";
+import { coreStore } from "@/stores/core";
+import { formatI18n } from "@/lib/domain/i18n";
 import { HandCoinsIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
-import { hasPermission } from "@/lib/rbac";
-import { OrgPerm } from "@/consts/permission";
+import { hasPermission } from "@/lib/security/rbac";
+import { OrgPerm } from "@/consts/domain/permission";
 import { motion } from "motion/react";
 
 export default function OrgBillingPage() {

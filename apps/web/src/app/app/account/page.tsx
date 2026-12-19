@@ -3,7 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { useUserContext } from "@/contexts/user";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { cn, getFallbackInitial } from "@/lib/utils";
 import {
   CameraIcon,
@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import { Input } from "react-smooth-input";
 import { toast } from "@/components/custom-ui/toast";
 import { useStore } from "zustand";
-import { eden, getEdenErrorMessage } from "@/lib/eden";
+import { eden, getEdenErrorMessage } from "@/lib/api/eden";
 import { ImageCropperModal } from "@/components/features/modals/image-cropper-modal";
 import {
   Dialog,

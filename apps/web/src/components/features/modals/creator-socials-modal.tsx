@@ -4,10 +4,10 @@ import React, { useEffect, useState } from "react";
 import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
 import { Input } from "react-smooth-input";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
-import { formatI18n } from "@/lib/i18n";
-import { SOCIAL_PLATFORMS } from "@/consts/social";
-import { eden, getEdenErrorMessage } from "@/lib/eden";
+import { coreStore } from "@/stores/core";
+import { formatI18n } from "@/lib/domain/i18n";
+import { SOCIAL_PLATFORMS } from "@/consts/domain/social";
+import { eden, getEdenErrorMessage } from "@/lib/api/eden";
 import { cn, getSocialUrl } from "@/lib/utils";
 import type { SocialLinkRecord, SocialPlatformKey } from "@/types";
 import {

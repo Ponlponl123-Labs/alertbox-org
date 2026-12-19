@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { motion, AnimatePresence } from "motion/react";
 import {
   ArrowUpRightIcon,

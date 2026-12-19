@@ -7,7 +7,7 @@ import { nanoid } from "nanoid";
 import betterConsole, { tsflag } from "ts-better-console";
 import { DEFAULT_ALERTBOX_EVENTS } from "@/consts/widget";
 import { toSessionCacheKey } from "./session";
-import { revokeUserCredentials } from "@/utils/token-auth";
+import { revokeUserCredentials } from "@/utils/security/token-auth";
 
 /**
  * Create a new user in the database with their primary organization, streamer profile, and widgets.

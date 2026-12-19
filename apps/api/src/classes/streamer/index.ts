@@ -16,7 +16,7 @@ import {
   ConnectionSecretPayload,
   SupportedProvider,
 } from "@/types/streamer.types";
-import { resolveProvider } from "@/utils/connections";
+import { resolveProvider } from "@/utils/integrations/connections";
 import {
   supported_providers,
   allowed_user_update_providers,

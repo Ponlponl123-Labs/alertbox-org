@@ -2,12 +2,12 @@ import Elysia, { t } from "elysia";
 import { auth } from "@/core/auth";
 import { db } from "@/db";
 import { redis } from "@/core/redis";
-import { hasPermission } from "@/utils/rbac";
+import { hasPermission } from "@/utils/security/rbac";
 import { OrgPerm, StreamerPerm } from "@/consts/permission";
 import { authorizeStreamer, resolveOrgId } from "@/core/org";
 import { SocialOwnerType } from "@/consts/social";
 import { listSocialLinks } from "@/classes/social";
-import { extractLegacySocialFields } from "@/utils/social";
+import { extractLegacySocialFields } from "@/utils/data/social";
 import {
   orgStreamersParamsSchema,
   streamerParamsSchema,

@@ -63,7 +63,7 @@ const printBanner = (): void => {
   );
 };
 
-import { logger } from "./utils/log";
+import { logger } from "./utils/infra/log";
 
 if (logger.isVerbose()) {
   printBanner();

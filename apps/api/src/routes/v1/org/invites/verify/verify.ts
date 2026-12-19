@@ -2,7 +2,7 @@ import Elysia, { t } from "elysia";
 import { auth } from "@/core/auth";
 import { db } from "@/db";
 import { orgInviteVerifyResponseSchema } from "../../schemas";
-import { checkRateLimit } from "@/utils/rate-limit";
+import { checkRateLimit } from "@/utils/security/rate-limit";
 
 export const endpoint = new Elysia()
   .use(auth)

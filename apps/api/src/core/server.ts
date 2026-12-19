@@ -1,17 +1,17 @@
 import Elysia, { t } from "elysia";
 import { cors } from "@elysiajs/cors";
 import { cs, link, s, tsflag } from "ts-better-console";
-import { logger } from "@/utils/log";
+import { logger } from "@/utils/infra/log";
 import router, { availableVersions } from "../routes";
 import { UnauthorizedError, BadRequestError, ForbiddenError } from "./auth";
 import { setBunServer, getBunServer } from "./bun-server";
 import fs from "node:fs";
 import { isDev, isProduction } from "../config/env";
-import { isAllowedOrigin } from "@/utils/security";
+import { isAllowedOrigin } from "@/utils/security/security";
 import { smallerBannerAsciiArt } from "@/consts/ascii-arts/alertbox-org";
 import openapi from "@elysia/openapi";
 import staticPlugin from "@elysiajs/static";
-import { isAlertboxProduction } from "@/utils/instance";
+import { isAlertboxProduction } from "@/utils/infra/instance";
 
 if (!("toJSON" in BigInt.prototype)) {
   (BigInt.prototype as any).toJSON = function (): string {

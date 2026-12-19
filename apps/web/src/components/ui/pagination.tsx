@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { useStore } from "zustand"
-import { coreStore } from "@/hooks/store/core"
+import { coreStore } from "@/stores/core"
 import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"

@@ -3,7 +3,7 @@ import { auth } from "@/core/auth";
 import { authorizeStreamer } from "@/core/org";
 import { OrgPerm, StreamerPerm } from "@/consts/permission";
 import { ViolationTargetType } from "@/db/enums";
-import { getTargetViolations, violationResponseSchema } from "@/utils/violation";
+import { getTargetViolations, violationResponseSchema } from "@/utils/data/violation";
 import { streamerParamsSchema, standardErrors } from "./schemas";
 
 export const endpoint = new Elysia()

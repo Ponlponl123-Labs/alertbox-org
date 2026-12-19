@@ -4,7 +4,7 @@ import {
   getCachedNumberFormat,
   getCachedDateFormat,
   formatMoneyMinorUnits,
-} from "../formatters";
+} from "../ui/formatters";
 
 describe("Currency & Intl Formatter Utilities", () => {
   describe("getCurrencyFractionDigits", () => {

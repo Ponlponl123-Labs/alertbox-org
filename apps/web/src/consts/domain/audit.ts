@@ -1,4 +1,4 @@
-import lang from "@/lib/i18n";
+import lang from "@/lib/domain/i18n";
 import type { LanguageData } from "@/types";
 
 export type AuditCategory = "ALL" | "MEMBERS" | "CHANNELS" | "SETTINGS" | "SECURITY";

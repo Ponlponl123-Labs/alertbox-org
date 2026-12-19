@@ -3,7 +3,7 @@ import { auth } from "@/core/auth";
 import { db } from "@/db";
 import { OrgPerm, StreamerPerm } from "@/consts/permission";
 import { authorizeStreamer } from "@/core/org";
-import { formatKeysetCursor, parseKeysetCursor } from "@/utils/pagination";
+import { formatKeysetCursor, parseKeysetCursor } from "@/utils/data/pagination";
 import {
   streamerParamsSchema,
   streamerTransactionsResponseSchema,

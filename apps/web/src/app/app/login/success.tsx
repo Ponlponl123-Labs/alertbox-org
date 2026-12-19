@@ -1,6 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { CheckCircleIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useStore } from "zustand";

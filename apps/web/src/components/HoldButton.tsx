@@ -2,8 +2,8 @@
 
 import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useStore } from 'zustand';
-import { coreStore } from '@/hooks/store/core';
-import { formatI18n } from '@/lib/i18n';
+import { coreStore } from '@/stores/core';
+import { formatI18n } from '@/lib/domain/i18n';
 
 export type HoldButtonSize = 'sm' | 'md' | 'lg';
 export type HoldButtonDirection = 'right' | 'up';

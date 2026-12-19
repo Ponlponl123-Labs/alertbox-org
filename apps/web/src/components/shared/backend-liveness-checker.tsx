@@ -1,17 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { coreStore, SystemStatus } from "@/hooks/store/core";
-import { publicEden } from "@/lib/eden";
-import { isSelfHosted } from "@/lib/instance";
-import { isSafeHostname } from "@/lib/security";
+import { coreStore, SystemStatus } from "@/stores/core";
+import { publicEden } from "@/lib/api/eden";
+import { isSelfHosted } from "@/lib/api/instance";
+import { isSafeHostname } from "@/lib/security/security";
 import {
   BASE_INTERVAL_MS,
   MAX_BACKOFF_MS,
   REQUEST_TIMEOUT_MS,
   STATUS_URLS,
   VISIBILITY_COOLDOWN_MS,
-} from "@/consts/status";
+} from "@/consts/app/status";
 import type { BetterStackPayload } from "@/types/status.types";
 
 export default function BackendLivenessChecker() {

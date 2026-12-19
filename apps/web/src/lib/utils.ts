@@ -1,5 +1,5 @@
-import { allowed_uri } from "@/consts/regex";
-import { isAllowedSocialHost } from "@/lib/security";
+import { allowed_uri } from "@/consts/app/regex";
+import { isAllowedSocialHost } from "@/lib/security/security";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 

@@ -1,7 +1,7 @@
 import Elysia, { t } from "elysia";
 import { auth } from "@/core/auth";
 import { ViolationTargetType } from "@/db/enums";
-import { getTargetViolations, violationResponseSchema } from "@/utils/violation";
+import { getTargetViolations, violationResponseSchema } from "@/utils/data/violation";
 
 export const endpoint = new Elysia()
   .use(auth)

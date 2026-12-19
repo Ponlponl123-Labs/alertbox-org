@@ -1,5 +1,5 @@
 import type { Language, LanguageKey } from "@/types/i18n.types";
-import { VALID_LANGUAGE_KEYS, LANG_MAP, LANGS } from "@/consts/i18n";
+import { VALID_LANGUAGE_KEYS, LANG_MAP, LANGS } from "@/consts/app/i18n";
 import enUS from "@/data/langs/en.json";
 
 export type languageKeys = LanguageKey;

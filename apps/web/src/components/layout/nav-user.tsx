@@ -6,7 +6,7 @@ import { Popover } from '@animate-ui/react/primitives/base-ui/popover';
 import { cn, getFallbackInitial } from "@/lib/utils";
 import Link from "next/link";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { ChevronUpDown } from "../animate-ui/icons/chevron-up-down";
 import { AnimateIcon } from "@animate-ui/react/icons";
 import { Logout01 } from "../animate-ui/icons/hugeicons/logout-01";

@@ -1,9 +1,9 @@
 import { treaty } from "@elysiajs/eden";
 import type { App } from "@alertbox/api/types";
 import { deleteCookie, getCookie } from "cookies-next/client";
-import { orgStore, selectActiveOrg, selectActiveStreamer } from "@/hooks/store/org";
-import { getApiOrigin, resolveApiEndpoint } from "./api";
-import { isTrustedApiUrl, safeDecodeBase64 } from "./security";
+import { orgStore, selectActiveOrg, selectActiveStreamer } from "@/stores/org";
+import { getApiOrigin, resolveApiEndpoint } from "./endpoint";
+import { isTrustedApiUrl, safeDecodeBase64 } from "../security/security";
 
 const FETCH_CREDENTIALS: RequestCredentials | undefined =
   process.env.NEXT_PUBLIC_USE_COOKIE_AUTH === "true" ? "include" : undefined;

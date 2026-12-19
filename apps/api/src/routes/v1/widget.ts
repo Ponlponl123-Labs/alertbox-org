@@ -4,7 +4,7 @@ import { redis } from "@/core/redis";
 import { getBunServer } from "@/core/bun-server";
 import tomlConfig from "@/config/toml";
 import betterConsole, { tsflag, s } from "ts-better-console";
-import { logger } from "@/utils/log";
+import { logger } from "@/utils/infra/log";
 
 const ALERTS_PREFIX = "alertbox-org:alerts:";
 const LOGS_PREFIX = "alertbox-org:streamlabs-relay-logs:";

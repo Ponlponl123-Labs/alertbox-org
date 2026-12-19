@@ -1,8 +1,8 @@
 import React, { cache } from "react";
 import { Metadata } from "next";
-import { publicEden } from "@/lib/eden";
-import { allowed_uri } from "@/consts/regex";
-import { safeDecodeURIComponent } from "@/lib/security";
+import { publicEden } from "@/lib/api/eden";
+import { allowed_uri } from "@/consts/app/regex";
+import { safeDecodeURIComponent } from "@/lib/security/security";
 import PublicProfileClient, { PublicProfileData } from "./PublicProfileClient";
 import Footer from "./footer";
 

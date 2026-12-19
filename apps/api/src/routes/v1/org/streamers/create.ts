@@ -6,7 +6,7 @@ import { OrgPerm } from "@/consts/permission";
 import { DEFAULT_ALERTBOX_EVENTS } from "@/consts/widget";
 import { nanoid } from "nanoid";
 import { authorizeOrg } from "@/core/org";
-import { isSelfHosted } from "@/utils/instance";
+import { isSelfHosted } from "@/utils/infra/instance";
 import { logOrgAudit } from "@/core/audit";
 import { ChannelNameRegistry } from "@/classes/streamer/channel-name";
 import {

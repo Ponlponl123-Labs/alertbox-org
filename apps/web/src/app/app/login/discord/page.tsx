@@ -5,10 +5,10 @@ import { useUserContext } from "@/contexts/user";
 import { useEffect, useRef, useState, Suspense } from "react";
 import ErrorView from "../error";
 import Success from "../success";
-import { constantTimeEqual } from "@/lib/security";
-import { getDiscordRedirectUri } from "@/lib/api";
-import { DISCORD_CLIENT_ID, OAUTH_STATE_KEY } from "@/consts/oauth";
-import { consumeOAuthState, getOrCreateOAuthState } from "@/lib/oauth";
+import { constantTimeEqual } from "@/lib/security/security";
+import { getDiscordRedirectUri } from "@/lib/api/endpoint";
+import { DISCORD_CLIENT_ID, OAUTH_STATE_KEY } from "@/consts/app/oauth";
+import { consumeOAuthState, getOrCreateOAuthState } from "@/lib/api/oauth";
 
 function DiscordLoginContent() {
   const { login } = useUserContext();

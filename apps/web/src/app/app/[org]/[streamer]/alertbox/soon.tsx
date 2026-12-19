@@ -1,6 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { CraneTowerIcon } from "@phosphor-icons/react";
 import { Streamlabs } from "@thesvg/react";
 import Link from "next/link";

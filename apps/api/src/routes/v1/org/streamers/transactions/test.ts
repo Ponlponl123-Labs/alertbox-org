@@ -5,7 +5,7 @@ import { sql } from "kysely";
 import { OrgPerm, StreamerPerm } from "@/consts/permission";
 import { authorizeStreamer } from "@/core/org";
 import { broadcastStreamerTransaction } from "./broadcast";
-import { checkRateLimit } from "@/utils/rate-limit";
+import { checkRateLimit } from "@/utils/security/rate-limit";
 import { WebhookDispatcher } from "@/classes/webhook/dispatcher";
 import { recordActivityTransaction } from "@/routes/v1/org/transactions/activity";
 import {

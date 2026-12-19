@@ -1,6 +1,6 @@
 "use client";
 import { Layers } from "@/components/animate-ui/icons/layers";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { CircleNotchIcon } from "@phosphor-icons/react";
 import { useStore } from "zustand";
 

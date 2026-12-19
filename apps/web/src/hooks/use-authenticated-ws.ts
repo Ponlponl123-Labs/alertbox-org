@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { getApiUrl } from "@/lib/api";
-import { eden } from "@/lib/eden";
+import { getApiUrl } from "@/lib/api/endpoint";
+import { eden } from "@/lib/api/eden";
 
 export type WsStatus = "connected" | "connecting" | "disconnected";
 

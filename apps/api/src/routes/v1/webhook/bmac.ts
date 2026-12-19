@@ -3,7 +3,7 @@ import {
   webhookBodySchema,
   type WebhookBodySchemaType,
 } from "@/types/webhooks/bmac.types";
-import { webhookParser } from "@/utils/webhook";
+import { webhookParser } from "@/utils/integrations/webhook";
 import { Webhook, BmacWebhook } from "@/classes/webhook";
 
 export const getBmacIntegrations = BmacWebhook.getIntegrations.bind(BmacWebhook);

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { PublicProfileData } from "./PublicProfileClient";
 import { LanguageSwitcher } from "@/components/shared";
 import { ReportStreamerDialog } from "@/components/features/modals/report-streamer-dialog";

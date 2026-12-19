@@ -2,9 +2,9 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { useParams } from "next/navigation";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { useUserContext } from "@/contexts/user";
-import { eden } from "@/lib/eden";
+import { eden } from "@/lib/api/eden";
 import { Button } from "@/components/ui/button";
 import {
   ArrowsClockwiseIcon,
@@ -30,20 +30,20 @@ import {
   humanizeAuditAction,
   formatTableDate,
   AuditExpandedRowContent,
-} from "@/lib/audit-format";
+} from "@/lib/domain/audit-format";
 import {
   getAuditCategoryTabs,
   DEFAULT_AUDIT_PAGE_SIZE,
   AUDIT_CLIENT_CACHE_TTL,
   type AuditCategory,
-} from "@/consts/audit";
+} from "@/consts/domain/audit";
 import { motion, AnimatePresence } from "motion/react";
 import JellyRadio from "@/components/JellyRadio";
 import { Input } from "react-smooth-input";
-import { useTinyUser, useTinyStreamer } from "@/lib/tiny-user-cache";
+import { useTinyUser, useTinyStreamer } from "@/lib/api/tiny-user-cache";
 import { AutoHeight } from "@/components/animate-ui/primitives/effects/auto-height";
-import { BoundedLruCache } from "@/lib/lru-cache";
-import { isSafePathSegment } from "@/lib/security";
+import { BoundedLruCache } from "@/lib/api/lru-cache";
+import { isSafePathSegment } from "@/lib/security/security";
 import type { AuditLogItem } from "@/types";
 
 const PAGE_SIZE = DEFAULT_AUDIT_PAGE_SIZE;

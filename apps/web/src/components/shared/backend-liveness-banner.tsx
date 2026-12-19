@@ -2,7 +2,7 @@
 
 import { useRef, useEffect, useState } from "react";
 import { useStore } from "zustand";
-import { coreStore, SystemStatusLevel } from "@/hooks/store/core";
+import { coreStore, SystemStatusLevel } from "@/stores/core";
 import { WarningIcon, WrenchIcon, ArrowUpRightIcon } from "@phosphor-icons/react";
 import { motion, AnimatePresence } from "motion/react";
 import { Button } from "@/components/ui/button";

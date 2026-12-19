@@ -5,7 +5,7 @@ import { redis } from "@/core/redis";
 import { nanoid } from "nanoid";
 import { OrgPerm } from "@/consts/permission";
 import { pureUserSelect } from "@/consts/session";
-import { isSelfHosted } from "@/utils/instance";
+import { isSelfHosted } from "@/utils/infra/instance";
 
 export const createOrgEndpoint = new Elysia()
   .use(auth)

@@ -1,5 +1,5 @@
-import { OrgPerm, RolePresets, StreamerPerm } from "@/consts/permission";
-import { safeParseBigInt } from "@/lib/security";
+import { OrgPerm, RolePresets, StreamerPerm } from "@/consts/domain/permission";
+import { safeParseBigInt } from "@/lib/security/security";
 
 const STREAMER_PERM_KEY_MAP: Record<string, number> = {
   READ_STREAMER_BASIC: StreamerPerm.STREAMER_VIEW,

@@ -4,9 +4,9 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useStore } from "zustand";
 import { WarningIcon, ShieldWarningIcon, CaretRightIcon } from "@phosphor-icons/react";
 import { useUserContext } from "@/contexts/user";
-import { orgStore, isInvalidOrgId } from "@/hooks/store/org";
-import { violationStore } from "@/hooks/store/violation";
-import { VIOLATION_BLOCK_LEVEL } from "@/consts/violation";
+import { orgStore, isInvalidOrgId } from "@/stores/org";
+import { violationStore } from "@/stores/violation";
+import { VIOLATION_BLOCK_LEVEL } from "@/consts/domain/violation";
 import { cn } from "@/lib/utils";
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";

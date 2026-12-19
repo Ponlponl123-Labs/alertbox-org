@@ -2,14 +2,14 @@
 
 import React, { useState, useEffect } from "react";
 import clsx from "clsx";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import {
   CalendarHeartIcon,
   ChalkboardTeacherIcon,
   HandCoinsIcon,
   SealCheckIcon,
 } from "@phosphor-icons/react";
-import { type Language } from "@/lib/i18n";
+import { type Language } from "@/lib/domain/i18n";
 import { useStore } from "zustand";
 import { AnimatePresence, motion } from "motion/react";
 import { useViewportActive } from "@/hooks/use-viewport-active";

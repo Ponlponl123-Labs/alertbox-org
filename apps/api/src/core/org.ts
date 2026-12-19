@@ -2,7 +2,7 @@ import Elysia from "elysia";
 import { auth } from "./auth";
 import { db, OrgRole } from "@/db";
 import { redis } from "./redis";
-import { hasPermission, parseStreamerPermissions, hasStreamerPermission } from "@/utils/rbac";
+import { hasPermission, parseStreamerPermissions, hasStreamerPermission } from "@/utils/security/rbac";
 import { OrgPerm, StreamerPerm } from "@/consts/permission";
 import { VIOLATION_BLOCK_LEVEL } from "@/consts/violation";
 

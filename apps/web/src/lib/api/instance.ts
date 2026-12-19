@@ -1,4 +1,4 @@
-import { publicEden } from "@/lib/eden";
+import { publicEden } from "@/lib/api/eden";
 
 const SUCCESS_TTL_MS = 10 * 60 * 1000;
 const FAILURE_TTL_MS = 30 * 1000;

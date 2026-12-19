@@ -4,7 +4,7 @@ import { setConnection } from "@/classes/streamer";
 import { ConnectionProvider, integrationRedirectUri } from "@/consts/integration";
 import betterConsole, { tsflag, s } from "ts-better-console";
 import { TransactionStatus } from "@/db/enums";
-import { logDev } from "@/utils/log";
+import { logDev } from "@/utils/infra/log";
 
 /**
  * Formats and sanitizes a donor/supporter name to conform to Streamlabs API requirements.

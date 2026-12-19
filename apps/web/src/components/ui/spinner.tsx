@@ -1,7 +1,7 @@
 "use client";
 
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { cn } from "@/lib/utils";
 import { CircleNotchIcon } from "@phosphor-icons/react";
 

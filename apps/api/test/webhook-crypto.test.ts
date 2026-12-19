@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import crypto from "crypto";
-import { verifySignature } from "../src/utils/signature";
-import { webhookParser } from "../src/utils/webhook";
+import { verifySignature } from "../src/utils/security/signature";
+import { webhookParser } from "../src/utils/integrations/webhook";
 
 describe("Webhook Cryptography & Verification", () => {
   const secret = "test_super_secret_key_12345";

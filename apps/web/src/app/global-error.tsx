@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { readStoredLanguageKey } from "@/hooks/store/core";
-import lang, { formatI18n } from "@/lib/i18n";
+import { readStoredLanguageKey } from "@/stores/core";
+import lang, { formatI18n } from "@/lib/domain/i18n";
 import { Button } from "@/components/ui/button";
 
 const noopSubscribe = () => () => { };

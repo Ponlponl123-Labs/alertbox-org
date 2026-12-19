@@ -15,8 +15,8 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { coreStore } from "@/hooks/store/core";
-import { formatI18n } from "@/lib/i18n";
+import { coreStore } from "@/stores/core";
+import { formatI18n } from "@/lib/domain/i18n";
 import {
   BankIcon,
   CaretDownIcon,
@@ -31,8 +31,8 @@ import { Input } from "react-smooth-input";
 import { Connections } from "@/types/user.types";
 import { Spinner } from "@/components/ui/spinner";
 import Link from "next/link";
-import { eden } from "@/lib/eden";
-import { validateOAuthRedirectUrl } from "@/lib/security";
+import { eden } from "@/lib/api/eden";
+import { validateOAuthRedirectUrl } from "@/lib/security/security";
 import { toast } from "@/components/custom-ui/toast";
 import { useUserContext } from "@/contexts/user";
 import { cn } from "@/lib/utils";

@@ -3,7 +3,7 @@ import { db } from "@/db";
 import { redis } from "@/core/redis";
 import { orgContext, requireOrgPermission } from "@/core/org";
 import { OrgPerm } from "@/consts/permission";
-import { updateStreamerCache } from "@/utils/cache-sync";
+import { updateStreamerCache } from "@/utils/infra/cache-sync";
 
 /**
  * POST endpoint to publish/activate the streamer profile.

@@ -3,9 +3,9 @@ import { db } from "@/db";
 import { redis } from "@/core/redis";
 import { SocialOwnerType } from "@/consts/social";
 import { listSocialLinks } from "@/classes/social";
-import { extractLegacySocialFields } from "@/utils/social";
+import { extractLegacySocialFields } from "@/utils/data/social";
 import { Streamer } from "@/classes/streamer";
-import { isValidUri } from "@/utils/regex";
+import { isValidUri } from "@/utils/data/regex";
 
 /**
  * GET endpoint to retrieve the public profile details by URI.

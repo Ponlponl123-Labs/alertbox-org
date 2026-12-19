@@ -2,12 +2,12 @@
 import React, { useEffect, useState } from "react";
 import { useStore } from "zustand";
 import { useUserContext } from "@/contexts/user";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { getApiUrl } from "@/lib/api";
-import { eden, getEdenErrorMessage } from "@/lib/eden";
-import { isSafeIframeHandle, isSafePathSegment } from "@/lib/security";
+import { getApiUrl } from "@/lib/api/endpoint";
+import { eden, getEdenErrorMessage } from "@/lib/api/eden";
+import { isSafeIframeHandle, isSafePathSegment } from "@/lib/security/security";
 import { Input } from "react-smooth-input";
 import { toast } from "@/components/custom-ui/toast";
 import {
@@ -27,8 +27,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { KoFi } from "@thesvg/react";
 import { Connections } from "@/types/user.types";
-import { canAccessStreamer } from "@/lib/rbac";
-import { StreamerPerm, OrgPerm } from "@/consts/permission";
+import { canAccessStreamer } from "@/lib/security/rbac";
+import { StreamerPerm, OrgPerm } from "@/consts/domain/permission";
 import { motion } from "motion/react";
 import { AnimateIcon } from "@animate-ui/react/icons";
 import { Collapsible } from "@animate-ui/react/primitives/base-ui/collapsible";

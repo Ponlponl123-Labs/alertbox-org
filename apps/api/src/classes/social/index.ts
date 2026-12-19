@@ -10,7 +10,7 @@ import {
   serializeSocialLink,
   validateSocialValue,
   type SerializedSocialLink,
-} from "@/utils/social";
+} from "@/utils/data/social";
 
 export interface SocialLinkInput {
   platform: number | string;

@@ -1,7 +1,7 @@
 import Elysia from "elysia";
 import { auth } from "@/core/auth";
 import { ConnectionProvider, integrationRedirectUri } from "@/consts/integration";
-import { createOAuthState } from "@/utils/oauth-state";
+import { createOAuthState } from "@/utils/security/oauth-state";
 import { authorizeIntegrationManage, integrationParamsSchema } from "../common";
 import { standardErrors } from "../../schemas";
 import { t } from "elysia";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { getApiUrl } from "../api";
+import { getApiUrl } from "../api/endpoint";
 
 describe("API Endpoint Resolver", () => {
   it("should resolve endpoint correctly", () => {

@@ -2,13 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { useUserContext } from "@/contexts/user";
-import { eden, getEdenErrorMessage } from "@/lib/eden";
-import { orgStore } from "@/hooks/store/org";
+import { eden, getEdenErrorMessage } from "@/lib/api/eden";
+import { orgStore } from "@/stores/org";
 import { toast } from "@/components/custom-ui/toast";
 import { useRef, useEffect, useState } from "react";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
-import { formatI18n } from "@/lib/i18n";
+import { coreStore } from "@/stores/core";
+import { formatI18n } from "@/lib/domain/i18n";
 import SplitText from "@/components/SplitText";
 import { gsap } from "gsap";
 import { Button } from "@/components/ui/button";

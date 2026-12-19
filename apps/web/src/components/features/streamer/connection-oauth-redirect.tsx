@@ -3,9 +3,9 @@
 import { useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Spinner } from "@/components/ui/spinner";
-import { isSafePathSegment } from "@/lib/security";
+import { isSafePathSegment } from "@/lib/security/security";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { useUserContext } from "@/contexts/user";
 
 interface ConnectionOAuthRedirectProps {

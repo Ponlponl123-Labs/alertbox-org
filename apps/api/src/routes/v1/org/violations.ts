@@ -3,7 +3,7 @@ import { auth } from "@/core/auth";
 import { authorizeOrg } from "@/core/org";
 import { OrgPerm } from "@/consts/permission";
 import { ViolationTargetType } from "@/db/enums";
-import { getTargetViolations, violationResponseSchema } from "@/utils/violation";
+import { getTargetViolations, violationResponseSchema } from "@/utils/data/violation";
 import { orgParamsSchema, standardOrgErrors } from "./schemas";
 
 export const endpoint = new Elysia()

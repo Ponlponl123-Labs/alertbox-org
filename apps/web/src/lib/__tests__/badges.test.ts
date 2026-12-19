@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { getActiveBadges } from "../badges";
-import { ProfileBadges } from "@/consts/profile";
+import { getActiveBadges } from "../domain/badges";
+import { ProfileBadges } from "@/consts/domain/profile";
 
 describe("Profile Badges Bitmask Logic", () => {
   it("should have correct bit flags", () => {

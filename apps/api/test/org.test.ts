@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { hasPermission, hasAnyPermission, combinePermissions, removePermissions } from "../src/utils/rbac";
+import { hasPermission, hasAnyPermission, combinePermissions, removePermissions } from "../src/utils/security/rbac";
 import { OrgPerm, RolePresets } from "../src/consts/permission";
 if (!("toJSON" in BigInt.prototype)) {
   (BigInt.prototype as any).toJSON = function (): string {

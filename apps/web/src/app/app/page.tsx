@@ -3,7 +3,7 @@ import React, { Suspense, useEffect, useState } from "react";
 import { useStore } from "zustand";
 import { useUserContext } from "@/contexts/user";
 import { useRouter, useSearchParams } from "next/navigation";
-import { orgStore, selectActiveOrg, selectActiveStreamer } from "@/hooks/store/org";
+import { orgStore, selectActiveOrg, selectActiveStreamer } from "@/stores/org";
 import { Spinner } from "@/components/ui/spinner";
 import { motion } from "motion/react";
 import { PageTransition } from "@/components/animate-ui/components/page-transition";

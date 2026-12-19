@@ -1,10 +1,10 @@
 import { describe, expect, it } from "bun:test";
-import { isValidUri } from "../src/utils/regex";
+import { isValidUri } from "../src/utils/data/regex";
 import {
   hexColorToNumber,
   numberToHexColor,
   getAccentForeground,
-} from "../src/utils/color";
+} from "../src/utils/data/color";
 
 describe("Profile Validation & Color Utilities", () => {
   describe("URI Slug Validation", () => {
@@ -31,7 +31,7 @@ describe("Profile Validation & Color Utilities", () => {
   });
 
   describe("Social Handle Validation", () => {
-    const { isValidSocial } = require("../src/utils/regex");
+    const { isValidSocial } = require("../src/utils/data/regex");
 
     it("should accept valid social handles and usernames", () => {
       expect(isValidSocial("ponlponl123")).toBe(true);

@@ -1,4 +1,4 @@
-import type { SOCIAL_PLATFORMS } from "@/consts/social";
+import type { SOCIAL_PLATFORMS } from "@/consts/domain/social";
 import type { SocialLinkRecord } from "./api";
 
 export type SocialPlatformKey = (typeof SOCIAL_PLATFORMS)[number]["key"];

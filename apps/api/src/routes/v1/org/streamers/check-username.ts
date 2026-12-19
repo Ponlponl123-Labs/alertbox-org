@@ -1,6 +1,6 @@
 import Elysia, { t } from "elysia";
 import { ChannelNameRegistry } from "@/classes/streamer/channel-name";
-import { checkRateLimit } from "@/utils/rate-limit";
+import { checkRateLimit } from "@/utils/security/rate-limit";
 
 export const endpoint = new Elysia().get(
   "/streamers/check-username/:name",

@@ -2,7 +2,7 @@ import Elysia, { t } from "elysia";
 import { auth } from "@/core/auth";
 import { authorizeIntegrationManage, integrationParamsSchema } from "../common";
 import { ConnectionProvider, integrationRedirectUri } from "@/consts/integration";
-import { createOAuthState } from "@/utils/oauth-state";
+import { createOAuthState } from "@/utils/security/oauth-state";
 import { standardErrors } from "../../schemas";
 
 export const getOauthEndpoint = new Elysia()

@@ -5,7 +5,7 @@ import {
   updateStreamerCache,
   updateMemberCache,
   updateWidgetSettingsCache,
-} from "../src/utils/cache-sync";
+} from "../src/utils/infra/cache-sync";
 
 describe("Seamless Redis Write-Through & In-Place Cache Synchronization", () => {
   const mockStore = new Map<string, string>();

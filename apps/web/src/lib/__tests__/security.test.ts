@@ -11,7 +11,7 @@ import {
   isAllowedSocialHost,
   isSafeHref,
   constantTimeEqual,
-} from "../security";
+} from "../security/security";
 
 describe("Security Primitives", () => {
   describe("isSafePathSegment", () => {

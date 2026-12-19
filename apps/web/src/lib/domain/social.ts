@@ -1,4 +1,4 @@
-import { SOCIAL_PLATFORMS } from "@/consts/social";
+import { SOCIAL_PLATFORMS } from "@/consts/domain/social";
 import type { SocialItem, SocialLinkRecord, SocialsInput } from "@/types";
 import { getSocialUrl } from "@/lib/utils";
 

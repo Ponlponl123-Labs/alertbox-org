@@ -10,7 +10,7 @@ import {
 } from "react";
 import { useSound } from "@/lib/sound";
 import { tickSound } from "@/lib/sounds/tick";
-import { capturePointer, releasePointer } from "@/lib/touch";
+import { capturePointer, releasePointer } from "@/lib/ui/touch";
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 

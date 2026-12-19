@@ -11,7 +11,7 @@ import {
   useState,
 } from "react";
 import { setCookie, getCookie, deleteCookie } from "cookies-next/client";
-import { getDiscordRedirectUri } from "@/lib/api";
+import { getDiscordRedirectUri } from "@/lib/api/endpoint";
 import {
   abortInFlightOrgRequests,
   clearInFlightRequests,
@@ -20,13 +20,13 @@ import {
   edenFetch,
   publicEden,
   setOnUnauthorizedHandler,
-} from "@/lib/eden";
-import { checkIsAlertboxProduction, isSelfHosted } from "@/lib/instance";
-import { clearAllClientCaches } from "@/lib/lru-cache";
-import { isHttpsRuntime, safeDecodeBase64 } from "@/lib/security";
+} from "@/lib/api/eden";
+import { checkIsAlertboxProduction, isSelfHosted } from "@/lib/api/instance";
+import { clearAllClientCaches } from "@/lib/api/lru-cache";
+import { isHttpsRuntime, safeDecodeBase64 } from "@/lib/security/security";
 
 import { useStore } from "zustand";
-import { orgStore, selectActiveOrg, selectActiveStreamer } from "@/hooks/store/org";
+import { orgStore, selectActiveOrg, selectActiveStreamer } from "@/stores/org";
 
 export interface UserContext {
   userInfo: User | null;

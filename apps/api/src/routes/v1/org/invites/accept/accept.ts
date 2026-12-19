@@ -4,7 +4,7 @@ import { db } from "@/db";
 import { sql } from "kysely";
 import { redis } from "@/core/redis";
 import { orgInviteAcceptResponseSchema } from "../../schemas";
-import { checkRateLimit } from "@/utils/rate-limit";
+import { checkRateLimit } from "@/utils/security/rate-limit";
 
 export const endpoint = new Elysia()
   .use(auth)

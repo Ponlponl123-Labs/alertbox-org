@@ -1,7 +1,7 @@
 import Elysia from "elysia";
 import { auth } from "@/core/auth";
 import { db } from "@/db";
-import { hasAnyPermission } from "@/utils/rbac";
+import { hasAnyPermission } from "@/utils/security/rbac";
 import { OrgPerm } from "@/consts/permission";
 import { resolveOrgId } from "@/core/org";
 import {

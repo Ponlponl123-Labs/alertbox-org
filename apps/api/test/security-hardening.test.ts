@@ -5,12 +5,12 @@ import {
   extractCookieToken,
   extractRequestToken,
   extractRequestTokenWithSource,
-} from "../src/utils/bearer-token";
-import { createOAuthState, verifyOAuthState } from "../src/utils/oauth-state";
+} from "../src/utils/security/bearer-token";
+import { createOAuthState, verifyOAuthState } from "../src/utils/security/oauth-state";
 import { issueWsTicket, consumeWsTicket } from "../src/routes/v1/auth/ws-ticket";
 import { resolvePreservedSecret } from "../src/routes/v1/org/streamers/integration/common";
-import { formatKeysetCursor, parseKeysetCursor } from "../src/utils/pagination";
-import { checkRateLimit } from "../src/utils/rate-limit";
+import { formatKeysetCursor, parseKeysetCursor } from "../src/utils/data/pagination";
+import { checkRateLimit } from "../src/utils/security/rate-limit";
 import { endpoint as integrationEndpoint } from "../src/routes/v1/org/streamers/integration";
 import { endpoint as wsTicketEndpoint } from "../src/routes/v1/auth/ws-ticket";
 import { auth, UnauthorizedError, BadRequestError } from "../src/core/auth";

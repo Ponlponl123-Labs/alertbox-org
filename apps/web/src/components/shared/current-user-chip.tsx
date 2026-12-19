@@ -11,7 +11,7 @@ import { cn, getFallbackInitial } from "@/lib/utils";
 import { useStore } from "zustand";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import {
   ChartLineIcon,
   DoorOpenIcon,

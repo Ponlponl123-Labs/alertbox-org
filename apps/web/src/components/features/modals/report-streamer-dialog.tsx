@@ -11,10 +11,10 @@ import {
   MegaphoneSimpleIcon,
   DotsThreeCircleIcon,
 } from "@phosphor-icons/react";
-import { coreStore } from "@/hooks/store/core";
-import { getEdenErrorMessage, publicEden } from "@/lib/eden";
-import { formatI18n } from "@/lib/i18n";
-import { safeDecodeURIComponent } from "@/lib/security";
+import { coreStore } from "@/stores/core";
+import { getEdenErrorMessage, publicEden } from "@/lib/api/eden";
+import { formatI18n } from "@/lib/domain/i18n";
+import { safeDecodeURIComponent } from "@/lib/security/security";
 import HoldButton from "@/components/HoldButton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

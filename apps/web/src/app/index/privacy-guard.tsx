@@ -4,7 +4,7 @@ import React, { useState, useRef } from "react";
 import clsx from "clsx";
 import { motion, AnimatePresence, useInView } from "motion/react";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import {
   ShieldCheckIcon,
   EyeIcon,

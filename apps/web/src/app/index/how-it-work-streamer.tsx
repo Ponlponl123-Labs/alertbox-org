@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import clsx from "clsx";
-import { coreStore } from "@/hooks/store/core";
-import { type Language } from "@/lib/i18n";
+import { coreStore } from "@/stores/core";
+import { type Language } from "@/lib/domain/i18n";
 import {
   CodeBlockIcon,
   ConfettiIcon,
@@ -15,7 +15,7 @@ import {
 } from "@phosphor-icons/react";
 import Link from "next/link";
 import { useStore } from "zustand";
-import { PAYMENT_METHODS } from "@/consts/payment";
+import { PAYMENT_METHODS } from "@/consts/domain/payment";
 import { AnimatePresence, motion } from "motion/react";
 import { useViewportActive } from "@/hooks/use-viewport-active";
 

@@ -1,5 +1,5 @@
 import type { Treaty } from "@elysiajs/eden";
-import type { eden } from "@/lib/eden";
+import type { eden } from "@/lib/api/eden";
 
 export type JsonDates<T> = T extends Date
   ? string

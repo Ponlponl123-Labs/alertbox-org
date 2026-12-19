@@ -2,10 +2,10 @@ import Elysia, { t } from "elysia";
 
 import { Me } from "@/classes/me";
 import { ip } from "elysia-ip";
-import { exchange_code, get_me, revoke_access_token } from "@/utils/discord";
-import { isAllowedOrigin } from "@/utils/security";
-import { buildSessionCookieHeader } from "@/utils/bearer-token";
-import { checkRateLimit } from "@/utils/rate-limit";
+import { exchange_code, get_me, revoke_access_token } from "@/utils/integrations/discord";
+import { isAllowedOrigin } from "@/utils/security/security";
+import { buildSessionCookieHeader } from "@/utils/security/bearer-token";
+import { checkRateLimit } from "@/utils/security/rate-limit";
 
 const endpoint = new Elysia().use(ip({ headersFirst: true })).post(
   "/discord",

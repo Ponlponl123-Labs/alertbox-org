@@ -1,8 +1,8 @@
 import Elysia, { t } from "elysia";
-import { extractRequestToken } from "@/utils/bearer-token";
+import { extractRequestToken } from "@/utils/security/bearer-token";
 import { Me } from "@/classes/me";
 import { ip } from "elysia-ip";
-import { isAllowedOrigin } from "@/utils/security";
+import { isAllowedOrigin } from "@/utils/security/security";
 import { authorizeStreamer } from "@/core/org";
 import { OrgPerm, StreamerPerm } from "@/consts/permission";
 import { consumeWsTicket } from "@/routes/v1/auth/ws-ticket";

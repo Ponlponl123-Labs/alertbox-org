@@ -4,7 +4,7 @@ import { sql } from "kysely";
 import { redis } from "@/core/redis";
 import { nanoid } from "nanoid";
 import { UAParser } from "ua-parser-js";
-import { get_IPGeolocation } from "@/utils/ip";
+import { get_IPGeolocation } from "@/utils/infra/ip";
 import betterConsole, { tsflag } from "ts-better-console";
 import { SessionMetadata } from "@/types/me.types";
 

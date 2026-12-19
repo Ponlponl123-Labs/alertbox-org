@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { BoundedLruCache, clearAllClientCaches } from "../lru-cache";
+import { BoundedLruCache, clearAllClientCaches } from "../api/lru-cache";
 
 describe("BoundedLruCache", () => {
   it("evicts least-recently-used entries past maxEntries", () => {

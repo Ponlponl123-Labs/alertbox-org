@@ -1,4 +1,4 @@
-import type { coreStore } from "@/hooks/store/core";
+import type { coreStore } from "@/stores/core";
 
 export type CoreStoreState = ReturnType<typeof coreStore.getState>;
 export type IndexPageData = CoreStoreState["lang"]["data"]["pages"]["index"];

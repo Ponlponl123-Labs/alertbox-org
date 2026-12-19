@@ -1,6 +1,6 @@
 "use client";
 import { useEffect } from "react";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { useStore } from "zustand";
 import {
   Popover,
@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { langs } from "@/lib/i18n";
+import { langs } from "@/lib/domain/i18n";
 import { GlobeSimpleIcon } from "@phosphor-icons/react";
 import { usePathname } from "next/navigation";
 

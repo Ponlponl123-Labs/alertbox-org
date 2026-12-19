@@ -1,5 +1,5 @@
-import { OAUTH_STATE_KEY, OAUTH_STATE_TTL_MS } from "@/consts/oauth";
-import { generateOAuthState } from "@/lib/security";
+import { OAUTH_STATE_KEY, OAUTH_STATE_TTL_MS } from "@/consts/app/oauth";
+import { generateOAuthState } from "@/lib/security/security";
 
 export function getOrCreateOAuthState(): string {
   try {

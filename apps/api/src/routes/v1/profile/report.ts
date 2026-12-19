@@ -2,10 +2,10 @@ import Elysia, { t } from "elysia";
 import { ip } from "elysia-ip";
 import { db } from "@/db";
 import { Streamer } from "@/classes/streamer";
-import { isValidUri } from "@/utils/regex";
-import { checkRateLimit } from "@/utils/rate-limit";
-import { validateEmailWithMx } from "@/utils/email";
-import { sanitizeDiscordText, sendDiscordWebhook } from "@/utils/discord-webhook";
+import { isValidUri } from "@/utils/data/regex";
+import { checkRateLimit } from "@/utils/security/rate-limit";
+import { validateEmailWithMx } from "@/utils/data/email";
+import { sanitizeDiscordText, sendDiscordWebhook } from "@/utils/integrations/discord-webhook";
 
 export const REPORT_TOPICS = [
   "INAPPROPRIATE_CONTENT",

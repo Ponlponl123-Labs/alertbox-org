@@ -1,7 +1,7 @@
 import Elysia from "elysia";
 import { auth } from "@/core/auth";
 import { setConnection } from "@/classes/streamer";
-import { verifyOAuthState } from "@/utils/oauth-state";
+import { verifyOAuthState } from "@/utils/security/oauth-state";
 import {
   authorizeIntegrationManage,
   getExistingIntegrationSecret,
@@ -10,7 +10,7 @@ import {
   stripeConnectSchema,
 } from "../common";
 import { okResponseSchema, standardErrors } from "../../schemas";
-import { logger } from "@/utils/log";
+import { logger } from "@/utils/infra/log";
 
 export const connectEndpoint = new Elysia()
   .use(auth)

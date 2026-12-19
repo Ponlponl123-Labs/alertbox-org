@@ -12,9 +12,9 @@ import { cn, getFallbackInitial } from "@/lib/utils";
 import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { useParams, usePathname } from "next/navigation";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
-import { orgStore } from "@/hooks/store/org";
-import { formatI18n } from "@/lib/i18n";
+import { coreStore } from "@/stores/core";
+import { orgStore } from "@/stores/org";
+import { formatI18n } from "@/lib/domain/i18n";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : useEffect;
 

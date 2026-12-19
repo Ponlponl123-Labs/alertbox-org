@@ -3,7 +3,7 @@ import { auth } from "@/core/auth";
 import { db } from "@/db";
 import { OrgPerm, StreamerPerm } from "@/consts/permission";
 import { authorizeStreamer } from "@/core/org";
-import { hasPermission, hasStreamerPermission } from "@/utils/rbac";
+import { hasPermission, hasStreamerPermission } from "@/utils/security/rbac";
 import { integrationParamsSchema } from "./common";
 import { streamerIntegrationsResponseSchema, standardErrors } from "../schemas";
 

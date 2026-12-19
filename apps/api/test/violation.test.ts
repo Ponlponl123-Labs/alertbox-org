@@ -19,7 +19,7 @@ mock.module("@/db", () => ({
   },
 }));
 
-const { getTargetViolations } = await import("@/utils/violation");
+const { getTargetViolations } = await import("@/utils/data/violation");
 const { ViolationTargetType } = await import("@/db/enums");
 const { endpoint: MeViolationsEndpoint } = await import("@/routes/v1/me/violations");
 const { endpoint: OrgViolationsEndpoint } = await import("@/routes/v1/org/violations");

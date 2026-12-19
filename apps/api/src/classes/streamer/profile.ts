@@ -1,15 +1,15 @@
 import { db } from "@/db";
 import { redis } from "@/core/redis";
-import { isValidUri } from "@/utils/regex";
+import { isValidUri } from "@/utils/data/regex";
 import { allowed_social } from "@/consts/regex";
 import { week, weekMs } from "@/consts/time";
-import { processAvatar, processBanner } from "@/utils/image";
-import { saveProfileImage, deleteProfileImage } from "@/utils/storage";
+import { processAvatar, processBanner } from "@/utils/data/image";
+import { saveProfileImage, deleteProfileImage } from "@/utils/infra/storage";
 import { nanoid } from "nanoid";
 import betterConsole, { tsflag } from "ts-better-console";
 import { inflateSync } from "zlib";
-import { hexColorToNumber } from "@/utils/color";
-import { updateStreamerCache } from "@/utils/cache-sync";
+import { hexColorToNumber } from "@/utils/data/color";
+import { updateStreamerCache } from "@/utils/infra/cache-sync";
 
 /**
  * Update streamer profile data and/or media assets.

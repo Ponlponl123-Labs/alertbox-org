@@ -5,9 +5,9 @@ import { redis } from "@/core/redis";
 import { OrgPerm } from "@/consts/permission";
 import { authorizeOrg } from "@/core/org";
 import { logOrgAudit } from "@/core/audit";
-import { processAvatar, processBanner } from "@/utils/image";
-import { saveProfileImage, deleteProfileImage } from "@/utils/storage";
-import { updateOrgCache } from "@/utils/cache-sync";
+import { processAvatar, processBanner } from "@/utils/data/image";
+import { saveProfileImage, deleteProfileImage } from "@/utils/infra/storage";
+import { updateOrgCache } from "@/utils/infra/cache-sync";
 import { Moderation } from "@/classes/moderation";
 import { nanoid } from "nanoid";
 import {

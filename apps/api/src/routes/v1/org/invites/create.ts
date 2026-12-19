@@ -1,7 +1,7 @@
 import Elysia, { t } from "elysia";
 import { auth } from "@/core/auth";
 import { db, OrgRole } from "@/db";
-import { hasPermission } from "@/utils/rbac";
+import { hasPermission } from "@/utils/security/rbac";
 import { OrgPerm, RolePresets } from "@/consts/permission";
 import { customAlphabet } from "nanoid";
 import { resolveOrgId } from "@/core/org";

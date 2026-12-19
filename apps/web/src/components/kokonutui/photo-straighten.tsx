@@ -12,7 +12,7 @@
 
 import { RotateCcw, Wand2 } from "lucide-react";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import {
   type AnimationPlaybackControls,
   animate,

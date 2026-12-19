@@ -14,9 +14,9 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useUserContext } from "@/contexts/user";
-import { coreStore } from "@/hooks/store/core";
-import { violationStore } from "@/hooks/store/violation";
-import { VIOLATION_BLOCK_LEVEL } from "@/consts/violation";
+import { coreStore } from "@/stores/core";
+import { violationStore } from "@/stores/violation";
+import { VIOLATION_BLOCK_LEVEL } from "@/consts/domain/violation";
 import { cn } from "@/lib/utils";
 import { Device } from "@/types/user.types";
 import {
@@ -27,7 +27,7 @@ import {
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useStore } from "zustand";
-import { eden } from "@/lib/eden";
+import { eden } from "@/lib/api/eden";
 import { toast } from "@/components/custom-ui/toast";
 import { ShieldCheck } from "@/components/animate-ui/icons/hugeicons/shield-check";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";

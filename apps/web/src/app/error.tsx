@@ -2,8 +2,8 @@
 
 import { useEffect } from "react";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
-import { formatI18n } from "@/lib/i18n";
+import { coreStore } from "@/stores/core";
+import { formatI18n } from "@/lib/domain/i18n";
 import { Button } from "@/components/ui/button";
 
 export default function RouteError({

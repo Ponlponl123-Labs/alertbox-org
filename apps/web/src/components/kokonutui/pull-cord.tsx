@@ -19,7 +19,7 @@ import {
 } from "react";
 import { cn } from "@/lib/utils";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 
 const WIDTH = 288;
 const HEIGHT = 360;

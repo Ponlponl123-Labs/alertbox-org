@@ -8,8 +8,8 @@ import {
   canManageTargetMember,
   canAccessStreamer,
   resolveStreamerPermMask,
-} from "../rbac";
-import { OrgPerm, StreamerPerm, RolePresets } from "@/consts/permission";
+} from "../security/rbac";
+import { OrgPerm, StreamerPerm, RolePresets } from "@/consts/domain/permission";
 
 describe("RBAC & Privilege Boundary Controls", () => {
   describe("hasPermission & hasAnyPermission", () => {

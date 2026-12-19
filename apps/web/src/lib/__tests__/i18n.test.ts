@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import en from "../../data/langs/en.json";
 import th from "../../data/langs/th.json";
-import { formatCount, formatI18n, isValidLanguageKey } from "../i18n";
+import { formatCount, formatI18n, isValidLanguageKey } from "../domain/i18n";
 
 function extractPlaceholders(value: string): string[] {
   const matches = value.match(/\{([a-zA-Z0-9_]+)\}/g) ?? [];

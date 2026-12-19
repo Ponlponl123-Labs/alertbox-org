@@ -3,11 +3,11 @@
 import { useEffect, useState, useCallback, useRef, useMemo } from "react";
 import { useParams } from "next/navigation";
 import { useUserContext } from "@/contexts/user";
-import { eden } from "@/lib/eden";
-import { formatMoneyMinorUnits, getCachedDateFormat } from "@/lib/formatters";
-import { canAccessStreamer } from "@/lib/rbac";
-import { isSafePathSegment } from "@/lib/security";
-import { OrgPerm, StreamerPerm } from "@/consts/permission";
+import { eden } from "@/lib/api/eden";
+import { formatMoneyMinorUnits, getCachedDateFormat } from "@/lib/ui/formatters";
+import { canAccessStreamer } from "@/lib/security/rbac";
+import { isSafePathSegment } from "@/lib/security/security";
+import { OrgPerm, StreamerPerm } from "@/consts/domain/permission";
 import { useAuthenticatedWebSocket } from "@/hooks/use-authenticated-ws";
 import { Button } from "@/components/ui/button";
 import {
@@ -61,8 +61,8 @@ import {
   TableCell,
 } from "@/components/ui/table";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { formatTableDate } from "@/lib/audit-format";
-import { DEFAULT_TRANSACTION_PAGE_SIZE, GATEWAY_NAMES } from "@/consts/payment";
+import { formatTableDate } from "@/lib/domain/audit-format";
+import { DEFAULT_TRANSACTION_PAGE_SIZE, GATEWAY_NAMES } from "@/consts/domain/payment";
 import type { StreamerConnections, TransactionItem } from "@/types";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/custom-ui/select";
 import { Route } from "@/components/animate-ui/icons/hugeicons/route";
@@ -72,8 +72,8 @@ import { RefreshCcw } from "@/components/animate-ui/icons/hugeicons/refresh-ccw"
 import { Sparkles } from "@/components/animate-ui/icons/hugeicons/sparkles";
 import { Pagination, PaginationContent, PaginationItem, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
-import { formatI18n } from "@/lib/i18n";
+import { coreStore } from "@/stores/core";
+import { formatI18n } from "@/lib/domain/i18n";
 
 const PAGE_SIZE = DEFAULT_TRANSACTION_PAGE_SIZE;
 

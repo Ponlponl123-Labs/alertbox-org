@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import BorderGlow from "@/components/effects/border-glow";

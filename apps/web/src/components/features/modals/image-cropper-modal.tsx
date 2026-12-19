@@ -1,11 +1,11 @@
 "use client";
 import { useState, useCallback } from "react";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import Cropper, { Area, Point } from "react-easy-crop";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import getCroppedImg from "@/lib/crop";
+import getCroppedImg from "@/lib/ui/crop";
 import { cn } from "@/lib/utils";
 import { PhotoStraightenSlider } from "@/components/kokonutui/photo-straighten";
 import { Crop } from "@/components/animate-ui/icons/hugeicons/crop";

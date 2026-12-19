@@ -7,7 +7,7 @@ import {
   ChartLineUpIcon,
 } from "@phosphor-icons/react";
 import { OrgPerm, StreamerPerm } from "./permission";
-import lang from "@/lib/i18n";
+import lang from "@/lib/domain/i18n";
 import type {
   InviteRoleOption,
   LanguageData,

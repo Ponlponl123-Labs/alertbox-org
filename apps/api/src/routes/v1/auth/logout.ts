@@ -1,6 +1,6 @@
 import Elysia, { t } from "elysia";
 import { auth } from "@/core/auth";
-import { buildSessionCookieHeader } from "@/utils/bearer-token";
+import { buildSessionCookieHeader } from "@/utils/security/bearer-token";
 
 /**
  * Endpoint to handle user session destruction (logout).

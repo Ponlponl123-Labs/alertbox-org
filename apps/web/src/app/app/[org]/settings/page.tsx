@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useUserContext } from "@/contexts/user";
-import { eden, getEdenErrorMessage } from "@/lib/eden";
+import { eden, getEdenErrorMessage } from "@/lib/api/eden";
 import { Button } from "@/components/ui/button";
 import { Input } from "react-smooth-input";
 import {
@@ -46,13 +46,13 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { hasPermission, isOrgOwner, isOrgOwnerOrAdmin } from "@/lib/rbac";
-import { OrgPerm } from "@/consts/permission";
+import { hasPermission, isOrgOwner, isOrgOwnerOrAdmin } from "@/lib/security/rbac";
+import { OrgPerm } from "@/consts/domain/permission";
 import type { CropType, TransferStep, OrgMemberOption } from "@/types";
-import { TRANSFER_CONFIRM_PHRASE, getRoleLabel } from "@/consts/org";
+import { TRANSFER_CONFIRM_PHRASE, getRoleLabel } from "@/consts/domain/org";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
-import { formatCount, formatI18n } from "@/lib/i18n";
+import { coreStore } from "@/stores/core";
+import { formatCount, formatI18n } from "@/lib/domain/i18n";
 import { AnimatePresence, motion } from "motion/react";
 import { Field, FieldLabel, FieldDescription } from "@/components/ui/field";
 import { Label } from "@/components/ui/label";

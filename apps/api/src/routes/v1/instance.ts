@@ -1,5 +1,5 @@
 import Elysia, { t } from "elysia";
-import { isAlertboxProduction } from "@/utils/instance";
+import { isAlertboxProduction } from "@/utils/infra/instance";
 
 export const instanceEndpoint = new Elysia({ prefix: "/instance" })
   .get(

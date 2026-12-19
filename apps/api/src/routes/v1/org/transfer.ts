@@ -5,7 +5,7 @@ import { redis } from "@/core/redis";
 import { RolePresets } from "@/consts/permission";
 import { authorizeOrg, parseBigIntParam } from "@/core/org";
 import { logOrgAudit } from "@/core/audit";
-import { isSelfHosted } from "@/utils/instance";
+import { isSelfHosted } from "@/utils/infra/instance";
 import {
   orgParamsSchema,
   orgTransferResponseSchema,

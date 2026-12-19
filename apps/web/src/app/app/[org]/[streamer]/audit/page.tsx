@@ -2,7 +2,7 @@
 import React, { useEffect, useState, useMemo, useCallback } from "react";
 import { useParams } from "next/navigation";
 import { useUserContext } from "@/contexts/user";
-import { eden } from "@/lib/eden";
+import { eden } from "@/lib/api/eden";
 import { Button } from "@/components/ui/button";
 import {
   MagnifyingGlassIcon,
@@ -37,18 +37,18 @@ import {
   humanizeAuditAction,
   formatTableDate,
   AuditExpandedRowContent,
-} from "@/lib/audit-format";
+} from "@/lib/domain/audit-format";
 import {
   DEFAULT_AUDIT_PAGE_SIZE,
   AUDIT_CLIENT_CACHE_TTL,
   STREAMER_CATEGORY_ACTIONS,
-} from "@/consts/audit";
-import { useTinyUser, useTinyStreamer } from "@/lib/tiny-user-cache";
-import { BoundedLruCache } from "@/lib/lru-cache";
-import { isSafePathSegment } from "@/lib/security";
+} from "@/consts/domain/audit";
+import { useTinyUser, useTinyStreamer } from "@/lib/api/tiny-user-cache";
+import { BoundedLruCache } from "@/lib/api/lru-cache";
+import { isSafePathSegment } from "@/lib/security/security";
 import type { AuditLogItem } from "@/types";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import { AnimateIcon } from "@animate-ui/react/icons";
 import { RefreshCcw } from "@/components/animate-ui/icons/hugeicons/refresh-ccw";
 

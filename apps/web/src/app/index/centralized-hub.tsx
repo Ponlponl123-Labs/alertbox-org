@@ -20,7 +20,7 @@ import {
 import Link from "next/link";
 import Image from "next/image";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 
 export default function CentralizedHub() {
   const lang = useStore(coreStore, (state) => state.lang);

@@ -6,8 +6,8 @@ import { db } from "@/db";
 import { redis } from "@/core/redis";
 import { Me } from "@/classes/me";
 import { setCachedUser } from "@/classes/me/cache";
-import { processAvatar } from "@/utils/image";
-import { saveProfileImage, deleteProfileImage } from "@/utils/storage";
+import { processAvatar } from "@/utils/data/image";
+import { saveProfileImage, deleteProfileImage } from "@/utils/infra/storage";
 import { nanoid } from "nanoid";
 
 /**

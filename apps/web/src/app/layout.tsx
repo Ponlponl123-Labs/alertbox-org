@@ -11,7 +11,7 @@ import {
   Sarabun,
   Bai_Jamjuree,
 } from "next/font/google";
-import { preload } from "@/consts/theme";
+import { preload } from "@/consts/app/theme";
 import { cn } from "@/lib/utils";
 import "@/styles/globals.css";
 import { UserContextProvider } from "@/contexts/user";

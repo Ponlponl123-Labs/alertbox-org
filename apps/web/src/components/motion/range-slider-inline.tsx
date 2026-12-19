@@ -18,9 +18,9 @@ import {
   useState,
 } from "react";
 
-import { SPRING_GLIDE } from "@/lib/ease";
-import { type SliderOptions, snapSliderValue, useSlider } from "@/lib/hooks/use-slider";
-import { capturePointer, releasePointer, TOUCH_GESTURE_CLASS } from "@/lib/touch";
+import { SPRING_GLIDE } from "@/consts/app/ease";
+import { type SliderOptions, snapSliderValue, useSlider } from "@/hooks/use-slider";
+import { capturePointer, releasePointer, TOUCH_GESTURE_CLASS } from "@/lib/ui/touch";
 import { cn } from "@/lib/utils";
 
 const STOP_COUNT = 10;

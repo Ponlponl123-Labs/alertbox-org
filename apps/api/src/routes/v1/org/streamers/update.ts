@@ -3,17 +3,17 @@ import { auth } from "@/core/auth";
 import { db } from "@/db";
 import { redis } from "@/core/redis";
 import { OrgPerm, StreamerPerm } from "@/consts/permission";
-import { hexColorToNumber } from "@/utils/color";
-import { isValidUri } from "@/utils/regex";
+import { hexColorToNumber } from "@/utils/data/color";
+import { isValidUri } from "@/utils/data/regex";
 import { registerURI } from "@/classes/streamer";
 import { authorizeStreamer } from "@/core/org";
 import { Moderation } from "@/classes/moderation";
-import { processAvatar, processBanner } from "@/utils/image";
-import { saveProfileImage, deleteProfileImage } from "@/utils/storage";
+import { processAvatar, processBanner } from "@/utils/data/image";
+import { saveProfileImage, deleteProfileImage } from "@/utils/infra/storage";
 import { nanoid } from "nanoid";
 import { inflateSync } from "node:zlib";
 import { logOrgAudit } from "@/core/audit";
-import { updateStreamerCache } from "@/utils/cache-sync";
+import { updateStreamerCache } from "@/utils/infra/cache-sync";
 import { ChannelNameRegistry } from "@/classes/streamer/channel-name";
 import {
   streamerParamsSchema,

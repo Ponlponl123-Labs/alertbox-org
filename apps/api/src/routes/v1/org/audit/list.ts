@@ -2,11 +2,11 @@ import Elysia, { t } from "elysia";
 import { auth } from "@/core/auth";
 import { db } from "@/db";
 import { redis } from "@/core/redis";
-import { hasPermission } from "@/utils/rbac";
+import { hasPermission } from "@/utils/security/rbac";
 import { OrgPerm } from "@/consts/permission";
 import { AUDIT_CACHE_TTL, AUDIT_CATEGORY_ACTIONS } from "@/consts/audit";
 import { resolveOrgId } from "@/core/org";
-import { formatKeysetCursor, parseKeysetCursor } from "@/utils/pagination";
+import { formatKeysetCursor, parseKeysetCursor } from "@/utils/data/pagination";
 import { orgParamsSchema, orgAuditListResponseSchema, standardOrgErrors } from "../schemas";
 
 function safeJsonParse(val: string | null): unknown {

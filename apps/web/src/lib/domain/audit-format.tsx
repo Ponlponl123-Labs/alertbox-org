@@ -1,10 +1,10 @@
 "use client";
 import React, { useMemo, useState } from "react";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
-import lang, { formatCount, formatI18n } from "@/lib/i18n";
-import { formatMoneyMinorUnits, getCachedDateFormat } from "@/lib/formatters";
-import { safeParseBigInt } from "@/lib/security";
+import { coreStore } from "@/stores/core";
+import lang, { formatCount, formatI18n } from "@/lib/domain/i18n";
+import { formatMoneyMinorUnits, getCachedDateFormat } from "@/lib/ui/formatters";
+import { safeParseBigInt } from "@/lib/security/security";
 import type { LanguageData, LanguageKey } from "@/types";
 import {
   UserMentionChip,
@@ -14,7 +14,7 @@ import {
   MemberMentionChip,
   type TinyUser,
   type TinyStreamer,
-} from "./tiny-user-cache";
+} from "../api/tiny-user-cache";
 import {
   CrownIcon,
   UserPlusIcon,
@@ -36,14 +36,14 @@ import {
   ShieldIcon,
   CaretRightIcon,
 } from "@phosphor-icons/react";
-import { getOrgPermDefinitions, getRoleLabel } from "@/consts/org";
+import { getOrgPermDefinitions, getRoleLabel } from "@/consts/domain/org";
 import {
   type AuditCategory,
   AUDIT_ACTION_CATEGORY_MAP,
   getFieldFriendlyNames,
   getStreamerPermBits,
   getStreamerPermLabels,
-} from "@/consts/audit";
+} from "@/consts/domain/audit";
 
 export interface AuditActionInfo {
   title: string;

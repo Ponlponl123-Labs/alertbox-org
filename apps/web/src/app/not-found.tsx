@@ -1,7 +1,7 @@
 "use client";
 import { StarsBackground } from "@/components/animate-ui/components/backgrounds/stars";
 import { Button } from "@/components/ui/button";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 import Link from "next/link";
 import { useStore } from "zustand";
 

@@ -1,7 +1,7 @@
 import Elysia, { t } from "elysia";
 import { auth } from "@/core/auth";
 import { redis } from "@/core/redis";
-import { checkRateLimit } from "@/utils/rate-limit";
+import { checkRateLimit } from "@/utils/security/rate-limit";
 import { OrgPerm, StreamerPerm } from "@/consts/permission";
 import { SocialOwnerType } from "@/consts/social";
 import { authorizeStreamer, parseBigIntParam } from "@/core/org";

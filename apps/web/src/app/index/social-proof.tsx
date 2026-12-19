@@ -16,7 +16,7 @@ import {
 import { FeelFreePay } from "@/components/icons";
 import clsx from "clsx";
 import { useStore } from "zustand";
-import { coreStore } from "@/hooks/store/core";
+import { coreStore } from "@/stores/core";
 
 const default_class =
   "not-hover:grayscale not-hover:opacity-30 text-foreground fill-foreground";

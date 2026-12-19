@@ -1,5 +1,5 @@
 import { BuyMeACoffee, KoFi, Streamlabs, Stripe } from "@thesvg/react";
-import { StreamlabsOption } from "@/consts/streamlabs";
+import { StreamlabsOption } from "@/consts/domain/streamlabs";
 import { cn } from "@/lib/utils";
 
 export function countEnabledBits(mask: number): number {
