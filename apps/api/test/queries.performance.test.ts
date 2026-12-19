@@ -147,14 +147,16 @@ describe("MariaDB Galera Performance & Index Verification (All Prisma Queries)",
     {
       const res = await inspectQuery(
         "Session.byUser",
-        "SELECT id, createdAt, ipAddress, userAgent FROM `Session` " +
-        "WHERE userId = 1 AND disabledAt IS NULL AND expiresAt > NOW()"
+        "SELECT id, createdAt, lastUsedAt, ipAddress FROM `Session` " +
+        "WHERE userId = 1 AND disabledAt IS NULL AND expiresAt > NOW() " +
+        "ORDER BY expiresAt DESC LIMIT 25"
       );
       expect(res.scanCount).toBe(0);
-      expect(res.logicalReads).toBeLessThanOrEqual(10);
+      expect(res.logicalReads).toBeLessThanOrEqual(5);
       expect(res.physicalReads).toBeLessThanOrEqual(2);
       expect(res.hasFullTableScan).toBe(false);
       expect(res.explain.every((r) => r.type !== "ALL")).toBe(true);
+      expect(res.explain[0].Extra).toContain("Using index");
     }
 
     {

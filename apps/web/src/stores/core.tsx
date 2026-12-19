@@ -1,6 +1,7 @@
 "use client";
 
 import lang, { Language, isValidLanguageKey, languageKeys } from "@/lib/domain/i18n";
+import { flushSync } from "react-dom";
 import { createStore } from "zustand";
 
 export type SystemStatusLevel = "down" | "degraded" | "maintenance" | "operational";
@@ -57,7 +58,41 @@ export function readStoredLanguageKey(): languageKeys {
   return "en-US";
 }
 
-export const coreStore = createStore<CoreStore>()((set) => ({
+let activeThemeVt: { finished: Promise<void>; skipTransition?: () => void } | null = null;
+
+function applyThemeWithBlinds(nextDark: boolean, commit: () => void): void {
+  if (typeof window === "undefined") {
+    commit();
+    return;
+  }
+  const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const doc = document as Document & {
+    startViewTransition?: (cb: () => void) => {
+      finished: Promise<void>;
+      ready?: Promise<void>;
+      skipTransition?: () => void;
+    };
+  };
+  if (prefersReduced || typeof doc.startViewTransition !== "function") {
+    commit();
+    return;
+  }
+  activeThemeVt?.skipTransition?.();
+  const root = document.documentElement;
+  root.dataset.themeVt = nextDark ? "blinds-dark" : "blinds-light";
+  const vt = doc.startViewTransition(() => {
+    flushSync(commit);
+  });
+  activeThemeVt = vt;
+  vt.finished.finally(() => {
+    if (activeThemeVt === vt) {
+      activeThemeVt = null;
+      delete root.dataset.themeVt;
+    }
+  });
+}
+
+export const coreStore = createStore<CoreStore>()((set, get) => ({
   lang: lang("en-US"),
   isDark: typeof document !== "undefined" ? document.documentElement.classList.contains("dark") : true,
   isSidebarHiddenOnMobile: false,
@@ -71,21 +106,24 @@ export const coreStore = createStore<CoreStore>()((set) => ({
     settings: true,
   },
   toggleTheme: () => {
-    set((state) => {
-      const next = !state.isDark;
+    const next = !get().isDark;
+    applyThemeWithBlinds(next, () => {
       if (typeof window !== "undefined") {
         document.documentElement.classList.toggle("dark", next);
         localStorage.setItem("theme", next ? "dark" : "light");
       }
-      return { isDark: next };
+      set({ isDark: next });
     });
   },
   setTheme: (isDark) => {
-    if (typeof window !== "undefined") {
-      document.documentElement.classList.toggle("dark", isDark);
-      localStorage.setItem("theme", isDark ? "dark" : "light");
-    }
-    set({ isDark });
+    if (get().isDark === isDark) return;
+    applyThemeWithBlinds(isDark, () => {
+      if (typeof window !== "undefined") {
+        document.documentElement.classList.toggle("dark", isDark);
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+      }
+      set({ isDark });
+    });
   },
   hydrateTheme: () => {
     if (typeof window === "undefined") return;

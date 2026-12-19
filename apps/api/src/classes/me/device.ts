@@ -36,6 +36,8 @@ export async function listUserDevices(uid: string | bigint, currentAuthToken: st
       "longitude",
       "token",
     ])
+    .orderBy("expiresAt", "desc")
+    .limit(25)
     .execute();
 
   if (sessions.length === 0) return [];

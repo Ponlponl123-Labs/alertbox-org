@@ -51,6 +51,7 @@ const ApiReferenceReact = dynamic(
 const SCALAR_CUSTOM_CSS = `
   :root, .dark-mode, .scalar-app {
     --scalar-custom-header-height: calc(6rem + var(--status-banner-height, 0px));
+    --scalar-background-1: transparent;
   }
   [data-v-app] {
     padding-top: 3rem !important;
@@ -60,6 +61,17 @@ const SCALAR_CUSTOM_CSS = `
   .scalar-app .references-rendered,
   .scalar-app .references-editor {
     background: transparent !important;
+  }
+  .section-container.tag-section-container.tag-section-collapsed {
+    background: var(--card) !important;
+  }
+  .scalar-modal-body, .scalar-dialog, .agent-scalar, [id^="headlessui-popover-panel-scalar"],
+  .scalar-app > div > div, .download-container::before {
+    background: var(--popover) !important;
+  }
+  .badge {
+    background: var(--foreground) !important;
+    color: var(--background) !important;
   }
   .scalar-container.scalar-client--open {
     padding-top: var(--scalar-custom-header-height);
