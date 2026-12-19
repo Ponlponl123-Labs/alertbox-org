@@ -34,7 +34,7 @@ import { PageTransition } from "@/components/animate-ui/components/page-transiti
 import { Dialog, DialogContent, DialogTrigger } from "@/components/custom-ui/dialog";
 import HelpfulRating from "@/components/kokonutui/helpful-rating";
 import { LanguageSwitcher, ViolationAlertBanner } from "@/components/shared";
-import { getApiUrl } from "@/lib/api";
+import { eden, getEdenErrorMessage } from "@/lib/eden";
 import { toast } from "@/components/custom-ui/toast";
 
 export const AppFooter = React.memo(function AppFooter() {
@@ -87,7 +87,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
     scrollareaRef.current = node;
     setHasScrollarea(Boolean(node));
   }, []);
-  const { userInfo, isAuthLoading, authFetch } = useUserContext();
+  const { userInfo, isAuthLoading } = useUserContext();
   const lang = useStore(coreStore, (state) => state.lang);
   const switchingTo = useStore(orgStore, (state) => state.switchingTo);
   const organizations = useStore(orgStore, (state) => state.organizations);
@@ -151,27 +151,22 @@ function AppLayout({ children }: { children: React.ReactNode }) {
   const handleFeedbackSubmit = useCallback(
     async (feedback: { rating: number; reasons: string[]; note: string }) => {
       try {
-        const res = await authFetch(getApiUrl("/api/v1/me/feedback"), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            rating: feedback.rating,
-            reasons: feedback.reasons,
-            message: feedback.note,
-            pathname: pathname || "/app",
-          }),
+        const { error } = await eden.v1.me.feedback.post({
+          rating: feedback.rating,
+          reasons: feedback.reasons,
+          message: feedback.note,
+          pathname: pathname || "/app",
         });
-        if (res.ok) {
+        if (!error) {
           toast.success(lang.data.app.feedback_sent);
         } else {
-          const msg = await res.text();
-          toast.error(msg || lang.data.app.feedback_failed);
+          toast.error(getEdenErrorMessage(error, lang.data.app.feedback_failed));
         }
       } catch {
         toast.error(lang.data.app.feedback_failed);
       }
     },
-    [authFetch, pathname, lang.data.app.feedback_sent, lang.data.app.feedback_failed],
+    [pathname, lang.data.app.feedback_sent, lang.data.app.feedback_failed],
   );
 
   return (

@@ -27,7 +27,7 @@ import {
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useStore } from "zustand";
-import { getApiUrl } from "@/lib/api";
+import { eden } from "@/lib/eden";
 import { toast } from "@/components/custom-ui/toast";
 import { ShieldCheck } from "@/components/animate-ui/icons/hugeicons/shield-check";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -42,12 +42,12 @@ function Page() {
   const [selectedDevice, setSelectedDevice] = useState<Device | null>(null);
   const [isRevoking, setIsRevoking] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const { userInfo, logout, authFetch } = useUserContext();
+  const { userInfo, logout } = useUserContext();
 
   useEffect(() => {
     if (!userInfo) return;
-    void violationStore.getState().fetchUserViolations(authFetch);
-  }, [userInfo, authFetch]);
+    void violationStore.getState().fetchUserViolations();
+  }, [userInfo]);
 
   const hasViolations = Boolean(
     userViolation && (userViolation.level > 0 || userViolation.violate.length > 0),
@@ -58,15 +58,12 @@ function Page() {
     if (isRevoking || device.isThisDevice || device.isRevoked) return;
     setIsRevoking(true);
     try {
-      const r = await authFetch(
-        getApiUrl(`/api/v1/me/device/${encodeURIComponent(device.id)}`),
-        { method: "DELETE" },
-      );
-      if (r.status === 401) {
+      const { error, status } = await eden.v1.me.device({ id: device.id }).delete();
+      if (status === 401) {
         logout();
         return;
       }
-      if (!r.ok) {
+      if (error) {
         toast.error(lang.data.app.security.toasts.revoke_failed);
         return;
       }
@@ -87,18 +84,17 @@ function Page() {
     const controller = new AbortController();
     (async () => {
       try {
-        const r = await authFetch(getApiUrl("/api/v1/me/device"), {
-          signal: controller.signal,
+        const { data, error, status } = await eden.v1.me.device.get({
+          fetch: { signal: controller.signal },
         });
         if (controller.signal.aborted) return;
-        if (r.status === 401) {
+        if (status === 401) {
           logout();
           return;
         }
-        if (r.ok) {
-          const data = (await r.json()) as Device[];
+        if (!error && data) {
           if (!controller.signal.aborted) {
-            setDevices(Array.isArray(data) ? data : []);
+            setDevices(Array.isArray(data) ? (data as Device[]) : []);
           }
         }
       } catch (err) {
@@ -110,7 +106,7 @@ function Page() {
       }
     })();
     return () => controller.abort();
-  }, [logout, userInfo?.id, authFetch]);
+  }, [logout, userInfo?.id]);
 
   return (
     <motion.div

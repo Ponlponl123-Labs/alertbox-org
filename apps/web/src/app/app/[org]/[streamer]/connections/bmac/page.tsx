@@ -6,6 +6,7 @@ import { coreStore } from "@/hooks/store/core";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { getApiUrl } from "@/lib/api";
+import { eden, getEdenErrorMessage } from "@/lib/eden";
 import { isSafeIframeHandle } from "@/lib/security";
 import { Input } from "react-smooth-input";
 import { toast } from "@/components/custom-ui/toast";
@@ -45,7 +46,7 @@ import HoldButton from "@/components/HoldButton";
 
 function BmacPage() {
   const lang = useStore(coreStore, (state) => state.lang);
-  const { userInfo, logout, authFetch, activeOrg, activeStreamer } = useUserContext();
+  const { userInfo, logout, activeOrg, activeStreamer } = useUserContext();
   const routeParams = useParams();
   const targetOrg = String((routeParams?.org as string) || activeOrg?.id || activeOrg?.slug || "");
   const targetStreamer = String((routeParams?.streamer as string) || activeStreamer?.id || activeStreamer?.name || "");
@@ -80,18 +81,8 @@ function BmacPage() {
   const commonSetup = lang.data.app.connections.setup_common;
   const disconnectDialog = lang.data.app.connections.disconnect_dialog;
 
-  const encodedOrg = targetOrg ? encodeURIComponent(targetOrg) : "";
-  const encodedStreamer = targetStreamer ? encodeURIComponent(targetStreamer) : "";
-
-  const connectionsEndpoint = encodedOrg && encodedStreamer
-    ? getApiUrl(`/api/v1/org/${encodedOrg}/streamers/${encodedStreamer}/integration`)
-    : "";
-  const bmacEndpoint = encodedOrg && encodedStreamer
-    ? getApiUrl(`/api/v1/org/${encodedOrg}/streamers/${encodedStreamer}/integration/buymeacoffee`)
-    : "";
-
   useEffect(() => {
-    if (!userInfo || !connectionsEndpoint) return;
+    if (!userInfo || !targetOrg || !targetStreamer) return;
     const controller = new AbortController();
     queueMicrotask(() => {
       if (!controller.signal.aborted) {
@@ -104,17 +95,18 @@ function BmacPage() {
       }
     });
 
-    authFetch(connectionsEndpoint, { signal: controller.signal })
-      .then((res) => {
-        if (res.status === 401) {
+    eden.v1
+      .org({ orgId: targetOrg })
+      .streamers({ streamerId: targetStreamer })
+      .integration.get({ fetch: { signal: controller.signal } })
+      .then(({ data: rawData, error, status }) => {
+        if (controller.signal.aborted) return;
+        if (status === 401) {
           logout();
-          return null;
+          return;
         }
-        if (res.ok) return res.json();
-        throw new Error("Failed to fetch connections");
-      })
-      .then((data: Connections | null) => {
-        if (!data || controller.signal.aborted) return;
+        if (error || !rawData) return;
+        const data = rawData as unknown as Connections;
         setConnections(data);
         if (data.bmac) {
           setUsername(data.bmac.username || "");
@@ -130,11 +122,11 @@ function BmacPage() {
       });
 
     return () => controller.abort();
-  }, [logout, userInfo, authFetch, connectionsEndpoint]);
+  }, [logout, userInfo, targetOrg, targetStreamer]);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canManageIntegrations || isSaving || !bmacEndpoint) return;
+    if (!canManageIntegrations || isSaving || !targetOrg || !targetStreamer) return;
     if (!username.trim() || !secret.trim()) {
       toast.error(t.error_fields);
       return;
@@ -143,18 +135,16 @@ function BmacPage() {
     setIsSaving(true);
 
     try {
-      const res = await authFetch(bmacEndpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
+      const { error } = await eden.v1
+        .org({ orgId: targetOrg })
+        .streamers({ streamerId: targetStreamer })
+        .integration({ provider: "buymeacoffee" })
+        .post({
           username: username.trim(),
           secret: secret.trim(),
-        }),
-      });
+        });
 
-      if (res.ok) {
+      if (!error) {
         toast.success(t.success_save);
         setConnections((prev) => {
           if (!prev) return null;
@@ -164,8 +154,7 @@ function BmacPage() {
           };
         });
       } else {
-        const errorText = await res.text();
-        toast.error(errorText || t.error_save);
+        toast.error(getEdenErrorMessage(error, t.error_save));
       }
     } catch {
       toast.error(t.error_network);
@@ -175,15 +164,17 @@ function BmacPage() {
   };
 
   const handleDisconnect = async () => {
-    if (!canManageIntegrations || isSaving || !bmacEndpoint) return;
+    if (!canManageIntegrations || isSaving || !targetOrg || !targetStreamer) return;
     setIsSaving(true);
 
     try {
-      const res = await authFetch(bmacEndpoint, {
-        method: "DELETE",
-      });
+      const { error } = await eden.v1
+        .org({ orgId: targetOrg })
+        .streamers({ streamerId: targetStreamer })
+        .integration({ provider: "buymeacoffee" })
+        .delete();
 
-      if (res.ok) {
+      if (!error) {
         toast.success(t.success_disconnect);
         setConnections((prev) => {
           if (!prev) return null;

@@ -23,11 +23,11 @@ import { ShimmeringText } from "@animate-ui/react/primitives/texts/shimmering";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useUserContext } from "@/contexts/user";
-import { getApiUrl } from "@/lib/api";
+import { eden, getEdenErrorMessage } from "@/lib/eden";
 import { orgStore } from "@/hooks/store/org";
 import { toast } from "@/components/custom-ui/toast";
 import { Spinner } from "@/components/ui/spinner";
-import type { VerifiedOrgInfo } from "@/types/org.types";
+import type { VerifiedOrgInfo } from "@/types";
 
 interface CreateStepProps {
   onComplete?: () => void;
@@ -35,7 +35,7 @@ interface CreateStepProps {
 
 export default function CreateStep({ onComplete }: CreateStepProps) {
   const router = useRouter();
-  const { authFetch, patchUserInfo } = useUserContext();
+  const { patchUserInfo } = useUserContext();
   const lang = useStore(coreStore, (s) => s.lang);
   const jo = lang.data.app.onboarding.join_org;
   const isDark = useStore(coreStore, (s) => s.isDark);
@@ -98,21 +98,15 @@ export default function CreateStep({ onComplete }: CreateStepProps) {
     if (code.length !== 8 || isVerifying) return;
     setIsVerifying(true);
     try {
-      const res = await authFetch(getApiUrl("/api/v1/org/invites/verify"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code }),
-      });
+      const { data, error } = await eden.v1.org.invites.verify.post({ code });
 
-      if (!res.ok) {
-        const msg = await res.text();
-        toast.error(msg || jo.toasts.invalid_code);
+      if (error || !data) {
+        toast.error(getEdenErrorMessage(error, jo.toasts.invalid_code));
         setInvitationCode("");
         return;
       }
 
-      const data: VerifiedOrgInfo = await res.json();
-      setVerifiedInfo(data);
+      setVerifiedInfo(data as unknown as VerifiedOrgInfo);
       setIsMarkAsUsed(false);
       setStep(3);
     } catch {
@@ -127,28 +121,23 @@ export default function CreateStep({ onComplete }: CreateStepProps) {
     if (!verifiedInfo || isJoining) return;
     setIsJoining(true);
     try {
-      const res = await authFetch(getApiUrl("/api/v1/org/invites/accept"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code: verifiedInfo.code }),
+      const { data: joinResult, error } = await eden.v1.org.invites.accept.post({
+        code: verifiedInfo.code,
       });
 
-      if (!res.ok) {
-        const msg = await res.text();
-        toast.error(msg || jo.toasts.accept_failed);
+      if (error || !joinResult) {
+        toast.error(getEdenErrorMessage(error, jo.toasts.accept_failed));
         setIsJoining(false);
         setIsMarkAsUsed(false);
         return;
       }
 
-      const joinResult = await res.json();
       toast.success(formatI18n(jo.toasts.joined, { orgName: joinResult.orgName }));
 
-      const meRes = await authFetch(getApiUrl("/api/v1/me"));
-      if (meRes.ok) {
-        const freshUser = await meRes.json();
-        patchUserInfo(freshUser);
-        orgStore.getState().syncFromMemberships(freshUser.memberships);
+      const { data: freshUser } = await eden.v1.me.get({ fetch: { cache: "no-store" } });
+      if (freshUser) {
+        patchUserInfo(freshUser as unknown as Parameters<typeof patchUserInfo>[0]);
+        orgStore.getState().syncFromMemberships((freshUser as any).memberships);
         orgStore.getState().setActiveOrgId(joinResult.orgId);
         orgStore.getState().setActiveStreamerId("org");
       }

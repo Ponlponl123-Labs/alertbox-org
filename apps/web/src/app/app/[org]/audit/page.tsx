@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 import { useStore } from "zustand";
 import { coreStore } from "@/hooks/store/core";
 import { useUserContext } from "@/contexts/user";
-import { getApiUrl } from "@/lib/api";
+import { eden } from "@/lib/eden";
 import { Button } from "@/components/ui/button";
 import {
   ArrowsClockwiseIcon,
@@ -89,7 +89,7 @@ function AuditRow({
 
   const { user: targetUser, loading: targetUserLoading } = useTinyUser(
     authFetch,
-    getApiUrl(""),
+    "",
     orgTarget,
     targetUserId,
     isExpanded,
@@ -97,7 +97,7 @@ function AuditRow({
 
   const { streamer: targetStreamer, loading: targetStreamerLoading } = useTinyStreamer(
     authFetch,
-    getApiUrl(""),
+    "",
     orgTarget,
     targetStreamerId,
     isExpanded,
@@ -271,29 +271,25 @@ export default function OrgAuditPage() {
 
       setLoading(true);
       const offset = (page - 1) * PAGE_SIZE;
-      const params = new URLSearchParams({
-        limit: String(PAGE_SIZE),
-        offset: String(offset),
-      });
-      if (category !== "ALL") {
-        params.set("category", category);
-      }
-      if (cleanSearch) {
-        params.set("search", cleanSearch);
-      }
 
-      authFetch(
-        getApiUrl(`/api/v1/org/${encodeURIComponent(orgTarget)}/audit?${params.toString()}`),
-        { signal: controller.signal },
-      )
-        .then((r) => (r.ok ? r.json() : null))
-        .then((data) => {
-          if (controller.signal.aborted) return;
-          if (data && Array.isArray(data.logs)) {
+      eden.v1
+        .org({ orgId: orgTarget })
+        .audit.get({
+          query: {
+            limit: String(PAGE_SIZE),
+            offset: String(offset),
+            ...(category !== "ALL" ? { category } : {}),
+            ...(cleanSearch ? { search: cleanSearch } : {}),
+          },
+          fetch: { signal: controller.signal },
+        })
+        .then(({ data, error }) => {
+          if (controller.signal.aborted || error || !data) return;
+          if (Array.isArray(data.logs)) {
             const total = typeof data.total === "number" ? data.total : data.logs.length;
-            setLogs(data.logs);
+            setLogs(data.logs as unknown as AuditLogItem[]);
             setTotalCount(total);
-            auditPageCache.set(cacheKey, { logs: data.logs, total });
+            auditPageCache.set(cacheKey, { logs: data.logs as unknown as AuditLogItem[], total });
           }
         })
         .catch((err) => {
@@ -304,7 +300,7 @@ export default function OrgAuditPage() {
           if (!controller.signal.aborted) setLoading(false);
         });
     },
-    [orgTarget, authFetch, userInfo?.id, currentPage, categoryFilter, debouncedSearch],
+    [orgTarget, userInfo?.id, currentPage, categoryFilter, debouncedSearch],
   );
 
   useEffect(() => {

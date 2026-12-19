@@ -11,16 +11,22 @@ import {
   useState,
 } from "react";
 import { setCookie, getCookie, deleteCookie } from "cookies-next/client";
-import { getApiOrigin, getApiUrl, getDiscordRedirectUri } from "@/lib/api";
+import { getDiscordRedirectUri } from "@/lib/api";
+import {
+  abortInFlightOrgRequests,
+  clearInFlightRequests,
+  createApiClient,
+  eden,
+  edenFetch,
+  publicEden,
+  setOnUnauthorizedHandler,
+} from "@/lib/eden";
 import { checkIsAlertboxProduction, isSelfHosted } from "@/lib/instance";
 import { clearAllClientCaches } from "@/lib/lru-cache";
-import { isHttpsRuntime, isTrustedApiUrl, safeDecodeBase64 } from "@/lib/security";
+import { isHttpsRuntime, safeDecodeBase64 } from "@/lib/security";
 
 import { useStore } from "zustand";
 import { orgStore, selectActiveOrg, selectActiveStreamer } from "@/hooks/store/org";
-
-const FETCH_CREDENTIALS: RequestCredentials | undefined =
-  process.env.NEXT_PUBLIC_USE_COOKIE_AUTH === "true" ? "include" : undefined;
 
 export interface UserContext {
   userInfo: User | null;
@@ -68,37 +74,14 @@ const userContext = createContext<UserContext>({
   isSelfHosted: true,
 });
 
-interface BufferedResponse {
-  body: ArrayBuffer;
-  status: number;
-  statusText: string;
-  headers: Array<[string, string]>;
-}
-
-interface DedupEntry {
-  controller: AbortController;
-  refCount: number;
-  promise: Promise<BufferedResponse>;
-}
-
-function toResponse(buf: BufferedResponse): Response {
-  const isNullBodyStatus =
-    buf.status === 204 || buf.status === 205 || buf.status === 304;
-  return new Response(isNullBodyStatus ? null : buf.body.slice(0), {
-    status: buf.status,
-    statusText: buf.statusText,
-    headers: buf.headers,
-  });
-}
-
-function getAuthHeaderFromCookie(rawCookie: unknown): string | null {
+function getRawTokenFromCookie(rawCookie: unknown): string | null {
   if (!rawCookie) return null;
   const decoded = safeDecodeBase64(String(rawCookie));
   if (!decoded) {
     deleteCookie("USRSS", { path: "/" });
     return null;
   }
-  return `Bearer ${decoded}`;
+  return decoded;
 }
 
 export const UserContextProvider = ({ children }: { children: ReactNode }) => {
@@ -164,44 +147,40 @@ export const UserContextProvider = ({ children }: { children: ReactNode }) => {
     [],
   );
 
-  const inFlightGetRequests = useRef(new Map<string, DedupEntry>());
-  const orgAbortControllerRef = useRef(new AbortController());
   const activeOrgIdRef = useRef<string | null>(orgStore.getState().activeOrgId);
 
   useEffect(() => {
+    setOnUnauthorizedHandler(() => {
+      deleteCookie("USRSS", { path: "/" });
+    });
     const unsub = orgStore.subscribe((state) => {
       if (state.activeOrgId !== activeOrgIdRef.current) {
         activeOrgIdRef.current = state.activeOrgId;
-        orgAbortControllerRef.current.abort();
-        orgAbortControllerRef.current = new AbortController();
-        for (const entry of inFlightGetRequests.current.values()) {
-          entry.controller.abort();
-        }
-        inFlightGetRequests.current.clear();
+        abortInFlightOrgRequests();
       }
     });
-    return unsub;
+    return () => {
+      setOnUnauthorizedHandler(null);
+      unsub();
+    };
   }, []);
 
   const fetchMe = useCallback(
-    async (authHeader: string, signal?: AbortSignal): Promise<boolean> => {
+    async (token?: string, signal?: AbortSignal): Promise<boolean> => {
       try {
-        const r = await fetch(getApiUrl("/api/v1/me"), {
-          method: "GET",
-          cache: "no-store",
-          headers: { authorization: authHeader },
-          ...(FETCH_CREDENTIALS ? { credentials: FETCH_CREDENTIALS } : {}),
-          ...(signal ? { signal } : {}),
+        const client = token ? createApiClient(token) : eden;
+        const { data, status } = await client.v1.me.get({
+          fetch: { cache: "no-store", ...(signal ? { signal } : {}) },
         });
-        if (r.status === 401) {
+        if (status === 401) {
           deleteCookie("USRSS", { path: "/" });
           return false;
         }
-        if (r.ok) {
-          const d = (await r.json()) as User;
+        if (data) {
+          const user = data as unknown as User;
           if (!signal?.aborted) {
-            setUserInfo(d);
-            orgStore.getState().syncFromMemberships(d.memberships);
+            setUserInfo(user);
+            orgStore.getState().syncFromMemberships(user.memberships);
           }
           return true;
         }
@@ -214,140 +193,20 @@ export const UserContextProvider = ({ children }: { children: ReactNode }) => {
   );
 
   const authFetch = useCallback(
-    async (url: string, init?: RequestInit): Promise<Response> => {
-      const trustedOrigin = getApiOrigin();
-      if (!isTrustedApiUrl(url, trustedOrigin)) {
-        throw new Error("Refused credentialed request to untrusted origin");
-      }
-
-      const method = (init?.method || "GET").toUpperCase();
-      const authCookie = await getCookie("USRSS");
-      const headers = new Headers(init?.headers);
-      const authHeader = getAuthHeaderFromCookie(authCookie);
-      if (authHeader) {
-        headers.set("authorization", authHeader);
-      }
-
-      const storeState = orgStore.getState();
-      const activeOrgNow = selectActiveOrg(storeState);
-      const activeStreamerNow = selectActiveStreamer(storeState);
-      if (activeOrgNow) {
-        headers.set("x-org-id", activeOrgNow.id);
-      }
-      if (activeStreamerNow) {
-        headers.set("x-streamer-id", activeStreamerNow.id);
-      }
-
-      if (method === "GET") {
-        const callerSignal = init?.signal;
-        if (callerSignal?.aborted) {
-          throw new DOMException("Aborted", "AbortError");
-        }
-
-        const key = `${url}::${activeOrgNow?.id || ""}::${activeStreamerNow?.id || ""}`;
-        let entry = inFlightGetRequests.current.get(key);
-        if (entry?.controller.signal.aborted) {
-          entry = undefined;
-        }
-
-        if (!entry) {
-          const controller = new AbortController();
-          const fetchPromise = fetch(url, {
-            ...init,
-            headers,
-            ...(FETCH_CREDENTIALS ? { credentials: FETCH_CREDENTIALS } : {}),
-            signal: controller.signal,
-          })
-            .then(async (res): Promise<BufferedResponse> => {
-              const body = await res.arrayBuffer();
-              return {
-                body,
-                status: res.status,
-                statusText: res.statusText,
-                headers: Array.from(res.headers.entries()),
-              };
-            })
-            .finally(() => {
-              if (inFlightGetRequests.current.get(key)?.controller === controller) {
-                inFlightGetRequests.current.delete(key);
-              }
-            });
-
-          entry = { controller, refCount: 0, promise: fetchPromise };
-          inFlightGetRequests.current.set(key, entry);
-        }
-
-        entry.refCount += 1;
-        const activeEntry = entry;
-
-        return await new Promise<Response>((resolve, reject) => {
-          let settled = false;
-
-          const cleanup = () => {
-            callerSignal?.removeEventListener("abort", onCallerAbort);
-          };
-
-          const onCallerAbort = () => {
-            if (settled) return;
-            settled = true;
-            cleanup();
-            activeEntry.refCount -= 1;
-            if (activeEntry.refCount <= 0) {
-              if (inFlightGetRequests.current.get(key) === activeEntry) {
-                inFlightGetRequests.current.delete(key);
-              }
-              activeEntry.controller.abort();
-            }
-            reject(new DOMException("Aborted", "AbortError"));
-          };
-
-          if (callerSignal) {
-            callerSignal.addEventListener("abort", onCallerAbort, { once: true });
-          }
-
-          activeEntry.promise.then(
-            (buffered) => {
-              if (settled) return;
-              settled = true;
-              cleanup();
-              resolve(toResponse(buffered));
-            },
-            (err) => {
-              if (settled) return;
-              settled = true;
-              cleanup();
-              reject(err);
-            },
-          );
-        });
-      }
-
-      return fetch(url, {
-        ...init,
-        headers,
-        ...(FETCH_CREDENTIALS ? { credentials: FETCH_CREDENTIALS } : {}),
-      });
-    },
+    (url: string, init?: RequestInit): Promise<Response> => edenFetch(url, init),
     [],
   );
 
   const login = useCallback(
     async (code: string): Promise<boolean> => {
       try {
-        const params = new URLSearchParams({
+        const { data, error } = await publicEden.v1.auth.discord.post({
           code,
           redirect_uri: getDiscordRedirectUri(),
         });
 
-        const r = await fetch(getApiUrl("/api/v1/auth/discord"), {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: params.toString(),
-          ...(FETCH_CREDENTIALS ? { credentials: FETCH_CREDENTIALS } : {}),
-        });
-
-        if (r.ok) {
-          const token = (await r.text()).trim();
+        if (!error && typeof data === "string") {
+          const token = data.trim();
           if (token) {
             setCookie("USRSS", btoa(token), {
               maxAge: 2 * 60 * 60 * 24,
@@ -355,12 +214,13 @@ export const UserContextProvider = ({ children }: { children: ReactNode }) => {
               sameSite: "lax",
               secure: isHttpsRuntime(),
             });
-            await fetchMe(`Bearer ${token}`);
+            await fetchMe(token);
             setIsAuthLoading(false);
+            return true;
           }
         }
 
-        return r.ok;
+        return false;
       } catch {
         return false;
       }
@@ -371,20 +231,17 @@ export const UserContextProvider = ({ children }: { children: ReactNode }) => {
   const logout = useCallback(async () => {
     let ok = false;
     try {
-      const authCookie = await getCookie("USRSS");
-      const authHeader = getAuthHeaderFromCookie(authCookie);
-      if (authHeader) {
-        const r = await fetch(getApiUrl("/api/v1/auth"), {
-          method: "DELETE",
-          headers: { authorization: authHeader },
-          ...(FETCH_CREDENTIALS ? { credentials: FETCH_CREDENTIALS } : {}),
-          signal: AbortSignal.timeout(5000),
+      const token = getRawTokenFromCookie(getCookie("USRSS"));
+      if (token) {
+        const { error } = await createApiClient(token).v1.auth.delete(undefined, {
+          fetch: { signal: AbortSignal.timeout(5000) },
         });
-        ok = r.ok;
+        ok = !error;
       }
     } catch {
       ok = false;
     } finally {
+      clearInFlightRequests();
       deleteCookie("USRSS", { path: "/" });
       deleteCookie("ab_org_id", { path: "/" });
       deleteCookie("ab_streamer_id", { path: "/" });
@@ -406,10 +263,9 @@ export const UserContextProvider = ({ children }: { children: ReactNode }) => {
 
     (async () => {
       try {
-        const authCookie = getCookie("USRSS");
-        const authHeader = getAuthHeaderFromCookie(authCookie);
-        if (!authHeader) return;
-        await fetchMe(authHeader, controller.signal);
+        const token = getRawTokenFromCookie(getCookie("USRSS"));
+        if (!token) return;
+        await fetchMe(token, controller.signal);
       } finally {
         if (!controller.signal.aborted) {
           setIsAuthLoading(false);
@@ -428,10 +284,9 @@ export const UserContextProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const refreshUserInfo = useCallback(async () => {
-    const authCookie = await getCookie("USRSS");
-    const authHeader = getAuthHeaderFromCookie(authCookie);
-    if (!authHeader) return;
-    await fetchMe(authHeader);
+    const token = getRawTokenFromCookie(getCookie("USRSS"));
+    if (!token) return;
+    await fetchMe(token);
   }, [fetchMe]);
 
   const removeStreamer = useCallback((streamerId: string) => {

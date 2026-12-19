@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useUserContext } from "@/contexts/user";
-import { getApiUrl } from "@/lib/api";
+import { eden, getEdenErrorMessage } from "@/lib/eden";
 import { orgStore } from "@/hooks/store/org";
 import { toast } from "@/components/custom-ui/toast";
 import { useRef, useEffect, useState } from "react";
@@ -28,7 +28,7 @@ interface CreateStepProps {
 
 export default function CreateStep({ onComplete }: CreateStepProps) {
   const router = useRouter();
-  const { authFetch, patchUserInfo } = useUserContext();
+  const { patchUserInfo } = useUserContext();
   const lang = useStore(coreStore, (s) => s.lang);
   const co = lang.data.app.onboarding.create_org;
   const isDark = useStore(coreStore, (s) => s.isDark);
@@ -97,14 +97,12 @@ export default function CreateStep({ onComplete }: CreateStepProps) {
     setIsBuildingOrgState1(true);
 
     try {
-      const createPromise: Promise<Response | Error> = authFetch(getApiUrl("/api/v1/org"), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const createPromise = eden.v1.org
+        .post({
           name: orgName.trim(),
           type: "COMMUNITY",
-        }),
-      }).catch((err) => (err instanceof Error ? err : new Error("Network error")));
+        })
+        .catch((err) => (err instanceof Error ? err : new Error("Network error")));
 
       await new Promise((r) => setTimeout(r, 1000));
       if (!isMountedRef.current) return;
@@ -116,25 +114,23 @@ export default function CreateStep({ onComplete }: CreateStepProps) {
       ]);
       if (!isMountedRef.current) return;
       if (resOrErr instanceof Error) throw resOrErr;
-      const res = resOrErr;
 
-      if (!res.ok) {
-        const msg = await res.text();
-        toast.error(msg || co.toast_failed);
+      if (resOrErr.error || !resOrErr.data) {
+        toast.error(getEdenErrorMessage(resOrErr.error, co.toast_failed));
         setIsBuildingOrg(false);
         setIsBuildingOrgState1(false);
         setIsBuildingOrgState2(false);
         return;
       }
 
-      const created = await res.json();
+      const created = resOrErr.data;
       toast.success(formatI18n(co.toast_created, { name: created.name }));
 
-      const meRes = await authFetch(getApiUrl("/api/v1/me"));
-      if (meRes.ok) {
-        const freshUser = await meRes.json();
-        patchUserInfo(freshUser);
-        orgStore.getState().syncFromMemberships(freshUser.memberships);
+      const { data: freshUser } = await eden.v1.me.get({ fetch: { cache: "no-store" } });
+      if (freshUser) {
+        const userRecord = freshUser as unknown as Parameters<typeof patchUserInfo>[0];
+        patchUserInfo(userRecord);
+        orgStore.getState().syncFromMemberships((freshUser as any).memberships);
         orgStore.getState().setActiveOrgId(String(created.id));
         orgStore.getState().setActiveStreamerId("org");
       }

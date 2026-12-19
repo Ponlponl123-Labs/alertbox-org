@@ -6,6 +6,7 @@ import { coreStore } from "@/hooks/store/core";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { getApiUrl } from "@/lib/api";
+import { eden, getEdenErrorMessage } from "@/lib/eden";
 import { isSafeIframeHandle, isSafePathSegment } from "@/lib/security";
 import { Input } from "react-smooth-input";
 import { toast } from "@/components/custom-ui/toast";
@@ -44,7 +45,7 @@ import HoldButton from "@/components/HoldButton";
 
 function KofiPage() {
   const lang = useStore(coreStore, (state) => state.lang);
-  const { userInfo, logout, authFetch, activeOrg, activeStreamer } = useUserContext();
+  const { userInfo, logout, activeOrg, activeStreamer } = useUserContext();
   const routeParams = useParams();
   const rawOrg = String((routeParams?.org as string) || activeOrg?.id || activeOrg?.slug || "");
   const rawStreamer = String((routeParams?.streamer as string) || activeStreamer?.id || activeStreamer?.name || "");
@@ -81,21 +82,8 @@ function KofiPage() {
   const commonSetup = lang.data.app.connections.setup_common;
   const disconnectDialog = lang.data.app.connections.disconnect_dialog;
 
-  const connectionsEndpoint =
-    targetOrg && targetStreamer
-      ? getApiUrl(
-          `/api/v1/org/${encodeURIComponent(targetOrg)}/streamers/${encodeURIComponent(targetStreamer)}/integration`,
-        )
-      : "";
-  const kofiEndpoint =
-    targetOrg && targetStreamer
-      ? getApiUrl(
-          `/api/v1/org/${encodeURIComponent(targetOrg)}/streamers/${encodeURIComponent(targetStreamer)}/integration/kofi`,
-        )
-      : "";
-
   useEffect(() => {
-    if (!userInfo || !connectionsEndpoint) return;
+    if (!userInfo || !targetOrg || !targetStreamer) return;
     const controller = new AbortController();
 
     queueMicrotask(() => {
@@ -108,17 +96,18 @@ function KofiPage() {
       }
     });
 
-    authFetch(connectionsEndpoint, { signal: controller.signal })
-      .then((res) => {
-        if (res.status === 401) {
+    eden.v1
+      .org({ orgId: targetOrg })
+      .streamers({ streamerId: targetStreamer })
+      .integration.get({ fetch: { signal: controller.signal } })
+      .then(({ data: rawData, error, status }) => {
+        if (controller.signal.aborted) return;
+        if (status === 401) {
           logout();
-          return null;
+          return;
         }
-        if (res.ok) return res.json() as Promise<Connections>;
-        throw new Error("Failed to fetch connections");
-      })
-      .then((data) => {
-        if (controller.signal.aborted || !data) return;
+        if (error || !rawData) return;
+        const data = rawData as unknown as Connections;
         setConnections(data);
         if (data.kofi) {
           setUsername(data.kofi.username || "");
@@ -133,11 +122,11 @@ function KofiPage() {
       });
 
     return () => controller.abort();
-  }, [logout, userInfo, authFetch, connectionsEndpoint]);
+  }, [logout, userInfo, targetOrg, targetStreamer]);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canManageIntegrations || !kofiEndpoint || isSaving) return;
+    if (!canManageIntegrations || !targetOrg || !targetStreamer || isSaving) return;
     const cleanUser = username.trim();
     const cleanSecret = secret.trim();
     if (!cleanUser || !cleanSecret) {
@@ -152,20 +141,19 @@ function KofiPage() {
     setIsSaving(true);
 
     try {
-      const res = await authFetch(kofiEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username: cleanUser, secret: cleanSecret }),
-      });
+      const { error } = await eden.v1
+        .org({ orgId: targetOrg })
+        .streamers({ streamerId: targetStreamer })
+        .integration({ provider: "kofi" })
+        .post({ username: cleanUser, secret: cleanSecret });
 
-      if (res.ok) {
+      if (!error) {
         toast.success(t.success_save);
         setConnections((prev) =>
           prev ? { ...prev, kofi: { username: cleanUser, secret: cleanSecret } } : null,
         );
       } else {
-        const errorText = await res.text();
-        toast.error(errorText || t.error_save);
+        toast.error(getEdenErrorMessage(error, t.error_save));
       }
     } catch {
       toast.error(t.error_network);
@@ -175,15 +163,17 @@ function KofiPage() {
   };
 
   const handleDisconnect = async () => {
-    if (!canManageIntegrations || !kofiEndpoint || isSaving) return;
+    if (!canManageIntegrations || !targetOrg || !targetStreamer || isSaving) return;
     setIsSaving(true);
 
     try {
-      const res = await authFetch(kofiEndpoint, {
-        method: "DELETE",
-      });
+      const { error } = await eden.v1
+        .org({ orgId: targetOrg })
+        .streamers({ streamerId: targetStreamer })
+        .integration({ provider: "kofi" })
+        .delete();
 
-      if (res.ok) {
+      if (!error) {
         toast.success(t.success_disconnect);
         setConnections((prev) => {
           if (!prev) return null;

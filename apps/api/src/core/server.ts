@@ -73,6 +73,7 @@ class Server {
       set.headers["Cross-Origin-Resource-Policy"] = "cross-origin";
       set.headers["Cross-Origin-Opener-Policy"] = "same-origin";
       set.headers["X-Permitted-Cross-Domain-Policies"] = "none";
+      set.headers["cache-control"] = "private, no-store";
       if (!isDev) {
         set.headers["Strict-Transport-Security"] =
           "max-age=31536000; includeSubDomains; preload";
@@ -184,7 +185,10 @@ class Server {
       smallerBannerAsciiArt,
     ].join("\n");
 
-    this.app.get("/", () => welcomeMessage, {
+    this.app.get("/", ({ set }) => {
+      set.headers["cache-control"] = "public, max-age=300, s-maxage=3600";
+      return welcomeMessage;
+    }, {
       detail: {
         tags: ["System"],
         summary: "API Welcome & Status banner",
@@ -194,26 +198,6 @@ class Server {
         200: t.String({ description: "ASCII welcome banner and documentation metadata" }),
       },
     });
-
-    this.app.get(
-      "/health",
-      ({ set }) => {
-        set.headers["cache-control"] = "public, max-age=5, s-maxage=10, stale-while-revalidate=5";
-        return { status: "ok" };
-      },
-      {
-        detail: {
-          tags: ["System"],
-          summary: "System health check",
-          description: "Returns 200 OK status for load balancers and orchestrator liveness probes.",
-        },
-        response: {
-          200: t.Object({
-            status: t.String({ description: "Liveness status", examples: ["ok"] }),
-          }, { description: "Service health status" }),
-        },
-      },
-    );
 
     this.app.get(
       "/ready",
@@ -244,6 +228,7 @@ class Server {
     this.app.get(
       "/instance",
       ({ set }) => {
+        set.headers["cache-control"] = "public, max-age=300, s-maxage=3600";
         if (isAlertboxProduction()) {
           set.status = 200;
           return "OK";

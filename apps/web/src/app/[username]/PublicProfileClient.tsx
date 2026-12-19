@@ -5,7 +5,7 @@ import { notFound, useParams } from "next/navigation";
 import Image from "next/image";
 import { useStore } from "zustand";
 import { coreStore } from "@/hooks/store/core";
-import { getApiUrl } from "@/lib/api";
+import { eden, getEdenErrorMessage, publicEden } from "@/lib/eden";
 import { formatI18n } from "@/lib/i18n";
 import { isSafeIframeHandle, safeDecodeURIComponent } from "@/lib/security";
 import { getActiveBadges } from "@/lib/badges";
@@ -60,7 +60,7 @@ import {
 
 import { MAX_UPLOAD_BYTES } from "@/consts/profile";
 import type { PaymentMethodType, PublicProfileData } from "@/types/profile.types";
-import type { SocialLinkRecord } from "@/types/social.types";
+import type { SocialLinkRecord } from "@/types";
 
 export type { PublicProfileData } from "@/types/profile.types";
 
@@ -190,20 +190,19 @@ export default function PublicProfileClient({
 
     async function fetchProfile() {
       try {
-        const res = await fetch(
-          getApiUrl(`/api/v1/profile/${encodeURIComponent(uri)}/details`),
-          { signal: controller.signal },
-        );
+        const { data: rawData, error, status } = await publicEden.v1
+          .profile({ uri })
+          .details.get({ fetch: { signal: controller.signal } });
         if (controller.signal.aborted) return;
-        if (res.status === 404) {
+        if (status === 404) {
           setError("not_found");
           return;
         }
-        if (!res.ok) {
+        if (error || !rawData) {
           setError("error");
           return;
         }
-        const data: PublicProfileData = await res.json();
+        const data = rawData as unknown as PublicProfileData;
         if (controller.signal.aborted) return;
         setFetchedProfile(data);
 
@@ -294,10 +293,6 @@ export default function PublicProfileClient({
   });
 
   const targetStreamer = activeStreamer?.name || (routeParams?.streamer as string);
-  const streamerPatchEndpoint =
-    targetOrg && targetStreamer
-      ? getApiUrl(`/api/v1/org/${encodeURIComponent(targetOrg)}/streamers/${encodeURIComponent(targetStreamer)}`)
-      : "";
 
   const closeCropper = () => {
     setCropperOpen(false);
@@ -331,17 +326,16 @@ export default function PublicProfileClient({
   };
 
   const handleRemoveMedia = async (type: "avatar" | "banner") => {
-    if (!canEditProfile || !streamerPatchEndpoint || !activeStreamer || isRemovingMedia) return;
+    if (!canEditProfile || !targetOrg || !targetStreamer || !activeStreamer || isRemovingMedia) return;
     setIsRemovingMedia(true);
     const mediaLabel = type === "avatar" ? lang.data.common.avatar : lang.data.common.banner;
     try {
-      const res = await authFetch(streamerPatchEndpoint, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ [type]: null }),
-      });
+      const { error } = await eden.v1
+        .org({ orgId: targetOrg })
+        .streamers({ streamerId: targetStreamer })
+        .patch(type === "avatar" ? { avatar: null } : { banner: null });
 
-      if (res.ok) {
+      if (!error) {
         patchStreamer(activeStreamer.id, { [type]: null });
         toast.success(formatI18n(pp.removed, { type: mediaLabel }));
       } else {
@@ -355,24 +349,24 @@ export default function PublicProfileClient({
   };
 
   const onCropComplete = async (croppedImage: Blob): Promise<void> => {
-    if (!canEditProfile || !streamerPatchEndpoint || !activeStreamer) return;
+    if (!canEditProfile || !targetOrg || !targetStreamer || !activeStreamer) return;
     try {
-      const formData = new FormData();
-      formData.append(cropType, croppedImage, `${cropType}.webp`);
-
-      const res = await authFetch(streamerPatchEndpoint, {
-        method: "PATCH",
-        body: formData,
-        signal: AbortSignal.timeout(30_000),
+      const file = new File([croppedImage], `${cropType}.webp`, {
+        type: croppedImage.type || "image/webp",
       });
 
-      if (res.ok) {
-        const updated = await res.json();
-        patchStreamer(activeStreamer.id, { [cropType]: updated[cropType] });
+      const { data: updated, error, status } = await eden.v1
+        .org({ orgId: targetOrg })
+        .streamers({ streamerId: targetStreamer })
+        .patch(cropType === "avatar" ? { avatar: file } : { banner: file }, {
+          fetch: { signal: AbortSignal.timeout(30_000) },
+        });
+
+      if (!error && updated) {
+        patchStreamer(activeStreamer.id, { [cropType]: (updated as any)[cropType] });
         toast.success(lang.data.app.account.success);
-      } else if (res.status === 451) {
-        const detail = await res.text().catch(() => "");
-        toast.error(detail || lang.data.app.account.illegal_content);
+      } else if (status === 451) {
+        toast.error(getEdenErrorMessage(error, lang.data.app.account.illegal_content));
       } else {
         toast.error(lang.data.app.account.error);
       }
@@ -382,21 +376,20 @@ export default function PublicProfileClient({
   };
 
   const handleSaveBasic = async () => {
-    if (!canEditProfile || !streamerPatchEndpoint || !activeStreamer || isSaving) return;
+    if (!canEditProfile || !targetOrg || !targetStreamer || !activeStreamer || isSaving) return;
     setIsSaving(true);
     try {
       const trimmedName = displayName.trim();
       const trimmedBio = bio.trim() || null;
-      const res = await authFetch(streamerPatchEndpoint, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const { error, status } = await eden.v1
+        .org({ orgId: targetOrg })
+        .streamers({ streamerId: targetStreamer })
+        .patch({
           displayName: trimmedName || undefined,
           bio: trimmedBio,
-        }),
-      });
+        });
 
-      if (res.ok) {
+      if (!error) {
         patchStreamer(activeStreamer.id, {
           displayName: trimmedName || activeStreamer.displayName,
           bio: trimmedBio,
@@ -414,9 +407,8 @@ export default function PublicProfileClient({
         setIsEditingBio(false);
         setIsAnythingChanged(false);
         toast.success(lang.data.app.account.success);
-      } else if (res.status === 451) {
-        const detail = await res.text().catch(() => "");
-        toast.error(detail || lang.data.app.account.illegal_content);
+      } else if (status === 451) {
+        toast.error(getEdenErrorMessage(error, lang.data.app.account.illegal_content));
       } else {
         toast.error(lang.data.app.account.error);
       }

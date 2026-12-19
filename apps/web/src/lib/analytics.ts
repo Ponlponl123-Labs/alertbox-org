@@ -1,4 +1,4 @@
-import type { OrgAnalyticsData, Timeframe } from "@/types/analytics.types";
+import type { OrgAnalyticsData, Timeframe } from "@/types";
 
 export const generateMockAnalytics = (timeframe: Timeframe): OrgAnalyticsData => {
   const days = timeframe === "7d" ? 7 : timeframe === "90d" ? 90 : timeframe === "1y" ? 365 : 30;
@@ -54,6 +54,7 @@ export const generateMockAnalytics = (timeframe: Timeframe): OrgAnalyticsData =>
       { provider: "STRIPE", amount: Math.round(totalRevenue * 0.22), count: Math.round(totalTx * 0.2), currency: "USD", percentage: 22 },
       { provider: "KOFI", amount: Math.round(totalRevenue * 0.1), count: Math.round(totalTx * 0.1), currency: "USD", percentage: 10 },
     ],
+    streamers: [],
     timeline,
   };
 };

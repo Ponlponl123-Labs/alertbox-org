@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import { Input } from "react-smooth-input";
 import { toast } from "@/components/custom-ui/toast";
 import { useStore } from "zustand";
-import { getApiUrl } from "@/lib/api";
+import { eden, getEdenErrorMessage } from "@/lib/eden";
 import { ImageCropperModal } from "@/components/features/modals/image-cropper-modal";
 import {
   Dialog,
@@ -31,7 +31,7 @@ import { Badge } from "@/components/ui/badge";
 
 function Page() {
   const lang = useStore(coreStore, (state) => state.lang);
-  const { userInfo, patchUserInfo, authFetch } = useUserContext();
+  const { userInfo, patchUserInfo } = useUserContext();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isNameDialogOpen, setIsNameDialogOpen] = useState(false);
@@ -96,20 +96,19 @@ function Page() {
 
   const onCropComplete = async (croppedImage: Blob) => {
     try {
-      const formData = new FormData();
-      formData.append("avatar", croppedImage, "avatar.webp");
-
-      const res = await authFetch(getApiUrl("/api/v1/me"), {
-        method: "PATCH",
-        body: formData,
+      const avatarFile = new File([croppedImage], "avatar.webp", {
+        type: croppedImage.type || "image/webp",
       });
 
-      if (res.ok) {
-        const updatedUser = await res.json();
-        patchUserInfo(updatedUser);
+      const { data, error, status } = await eden.v1.me.patch({
+        avatar: avatarFile,
+      });
+
+      if (!error && data) {
+        patchUserInfo(data);
         toast.success(lang.data.app.account.success);
-      } else if (res.status === 451) {
-        const detail = await res.text().catch(() => "");
+      } else if (status === 451) {
+        const detail = getEdenErrorMessage(error, "");
         toast.error(
           detail
             ? `${detail}. ${lang.data.app.account.illegal_content}`
@@ -128,21 +127,16 @@ function Page() {
     if (!newName.trim()) return;
     setIsSubmitting(true);
     try {
-      const formData = new FormData();
-      formData.append("displayName", newName.trim());
-
-      const res = await authFetch(getApiUrl("/api/v1/me"), {
-        method: "PATCH",
-        body: formData,
+      const { data, error, status } = await eden.v1.me.patch({
+        displayName: newName.trim(),
       });
 
-      if (res.ok) {
-        const updatedUser = await res.json();
-        patchUserInfo(updatedUser);
+      if (!error && data) {
+        patchUserInfo(data);
         toast.success(lang.data.app.account.success);
         setIsNameDialogOpen(false);
-      } else if (res.status === 451) {
-        const detail = await res.text().catch(() => "");
+      } else if (status === 451) {
+        const detail = getEdenErrorMessage(error, "");
         toast.error(
           detail
             ? `${detail}. ${lang.data.app.account.illegal_content}`

@@ -16,7 +16,7 @@ import { useUserContext } from "@/contexts/user";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckmarkCircle02 } from "@/components/animate-ui/icons/hugeicons/checkmark-circle-02";
 import { CircleX } from "@/components/animate-ui/icons/hugeicons/circle-x";
-import { getApiUrl } from "@/lib/api";
+import { eden, getEdenErrorMessage, publicEden } from "@/lib/eden";
 import { Loading03 } from "@/components/animate-ui/icons/hugeicons/loading-03";
 import { cn } from "@/lib/utils";
 import { AutoHeight } from "@/components/animate-ui/primitives/effects/auto-height";
@@ -44,7 +44,7 @@ const to = {
 
 export default function CreateStep({ onComplete }: CreateStepProps) {
   const router = useRouter();
-  const { authFetch, activeOrg, userInfo, addStreamer } = useUserContext();
+  const { activeOrg, userInfo, addStreamer } = useUserContext();
   const lang = useStore(coreStore, (s) => s.lang);
   const cc = lang.data.app.onboarding.create_channel;
   const isDark = useStore(coreStore, (s) => s.isDark);
@@ -73,10 +73,12 @@ export default function CreateStep({ onComplete }: CreateStepProps) {
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch(getApiUrl(`/api/v1/org/streamers/check-username/${encodeURIComponent(channelHandle)}`), {
-          signal: controller.signal,
+        const { error } = await publicEden.v1.org.streamers["check-username"]({
+          name: channelHandle,
+        }).get({
+          fetch: { signal: controller.signal },
         });
-        const status = res.ok ? "available" : "taken";
+        const status = !error ? "available" : "taken";
         availabilityCache.set(channelHandle, status);
         setQueriedResult({ handle: channelHandle, status });
       } catch (err: unknown) {
@@ -301,7 +303,7 @@ export default function CreateStep({ onComplete }: CreateStepProps) {
   }, [step, isChannelCreated, serverResChannel, activeOrg, router]);
 
   const createChannelHandle = async () => {
-    if (!authFetch || !activeOrg?.id || isSubmitting || step !== 0 || handleStatus !== "available") return;
+    if (!activeOrg?.id || isSubmitting || step !== 0 || handleStatus !== "available") return;
     setIsSubmitting(true);
     if (step1TimerRef.current !== null) {
       window.clearTimeout(step1TimerRef.current);
@@ -312,18 +314,15 @@ export default function CreateStep({ onComplete }: CreateStepProps) {
     }, 320);
 
     try {
-      const res = await authFetch(getApiUrl(`/api/v1/org/${activeOrg.id}/streamers`), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const { data: created, error } = await eden.v1
+        .org({ orgId: activeOrg.id })
+        .streamers.post({
           name: channelHandle,
           displayName: channelDisplayName.trim() || undefined,
-        }),
-      });
+        });
 
-      if (!res.ok) {
-        const msg = await res.text();
-        toast.error(msg || cc.toast_failed);
+      if (error || !created) {
+        toast.error(getEdenErrorMessage(error, cc.toast_failed));
         if (step1TimerRef.current !== null) {
           window.clearTimeout(step1TimerRef.current);
           step1TimerRef.current = null;
@@ -333,7 +332,6 @@ export default function CreateStep({ onComplete }: CreateStepProps) {
         return;
       }
 
-      const created = await res.json();
       addStreamer(created as unknown as Streamer);
       setServerResChannel(created as unknown as Streamer);
       setIsChannelCreated(true);

@@ -1,4 +1,4 @@
-import type { RelayLog } from "@/types/connections.types";
+import type { RelayLog } from "@/types";
 
 export const MAX_RELAY_LOGS = 200;
 

@@ -12,7 +12,7 @@ import {
   DotsThreeCircleIcon,
 } from "@phosphor-icons/react";
 import { coreStore } from "@/hooks/store/core";
-import { getApiUrl } from "@/lib/api";
+import { getEdenErrorMessage, publicEden } from "@/lib/eden";
 import { formatI18n } from "@/lib/i18n";
 import { safeDecodeURIComponent } from "@/lib/security";
 import HoldButton from "@/components/HoldButton";
@@ -86,15 +86,16 @@ export function ReportStreamerDialog({
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch(
-          getApiUrl(`/api/v1/profile/${encodeURIComponent(uri)}/report/check-email?email=${encodeURIComponent(trimmed)}`),
-          { signal: controller.signal },
-        );
-        if (!res.ok) {
+        const { data, error } = await publicEden.v1
+          .profile({ uri })
+          .report["check-email"].get({
+            query: { email: trimmed },
+            fetch: { signal: controller.signal },
+          });
+        if (error || !data) {
           setMxStatus("invalid");
           return;
         }
-        const data = (await res.json()) as { valid?: boolean };
         setMxStatus(data.valid ? "valid" : "invalid");
       } catch {
         if (!controller.signal.aborted) {
@@ -133,30 +134,25 @@ export function ReportStreamerDialog({
 
     setIsSubmitting(true);
     try {
-      const res = await fetch(getApiUrl(`/api/v1/profile/${encodeURIComponent(uri)}/report`), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          topic,
-          message: trimmedMessage,
-          email: trimmedEmail,
-        }),
+      const { error, status } = await publicEden.v1.profile({ uri }).report.post({
+        topic,
+        message: trimmedMessage,
+        email: trimmedEmail,
       });
 
-      if (res.ok) {
+      if (!error) {
         toast.success(rp.submitted);
         setOpen(false);
         resetForm();
         return;
       }
 
-      if (res.status === 429) {
+      if (status === 429) {
         toast.error(rp.rate_limited);
         return;
       }
 
-      const errText = await res.text();
-      toast.error(errText || rp.submit_failed);
+      toast.error(getEdenErrorMessage(error, rp.submit_failed));
     } catch {
       toast.error(rp.network_error);
     } finally {

@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { useUserContext } from "@/contexts/user";
-import { getApiUrl } from "@/lib/api";
+import { eden, getEdenErrorMessage } from "@/lib/eden";
 import { Button } from "@/components/ui/button";
 import { Input } from "react-smooth-input";
 import {
@@ -66,7 +66,7 @@ export default function OrgSettingsPage() {
   const os = lang.data.app.org.settings;
   const routeParams = useParams();
   const router = useRouter();
-  const { activeOrg, authFetch, patchOrg, removeOrganization, refreshUserInfo } = useUserContext();
+  const { activeOrg, patchOrg, removeOrganization, refreshUserInfo } = useUserContext();
   const orgTarget = activeOrg?.id || activeOrg?.slug || (routeParams?.org as string);
 
   const [name, setName] = useState(activeOrg?.name || "");
@@ -156,21 +156,21 @@ export default function OrgSettingsPage() {
   };
 
   const onCropComplete = async (croppedBlob: Blob) => {
-    if (!canManageSettings || !encodedOrgTarget || isMediaBusy) return;
+    if (!canManageSettings || !orgTarget || isMediaBusy) return;
     setIsMediaBusy(true);
     const mediaLabel = cropType === "avatar" ? lang.data.common.logo : lang.data.common.banner;
     try {
-      const formData = new FormData();
-      formData.append(cropType, croppedBlob, `${cropType}.webp`);
-
-      const res = await authFetch(getApiUrl(`/api/v1/org/${encodedOrgTarget}`), {
-        method: "PATCH",
-        body: formData,
-        signal: AbortSignal.timeout(30_000),
+      const file = new File([croppedBlob], `${cropType}.webp`, {
+        type: croppedBlob.type || "image/webp",
       });
 
-      if (res.ok) {
-        const updated = await res.json();
+      const { data: updated, error, status } = await eden.v1
+        .org({ orgId: orgTarget })
+        .patch(cropType === "avatar" ? { avatar: file } : { banner: file }, {
+          fetch: { signal: AbortSignal.timeout(30_000) },
+        });
+
+      if (!error && updated) {
         if (cropType === "avatar") {
           setAvatar(updated.avatar || "");
           patchOrg({ avatar: updated.avatar });
@@ -179,12 +179,12 @@ export default function OrgSettingsPage() {
           patchOrg({ banner: updated.banner });
         }
         toast.success(formatI18n(os.toasts.media_updated, { type: mediaLabel }));
-      } else if (res.status === 451) {
-        const msg = await res.text();
-        toast.error(msg || lang.data.common.inappropriate_content);
+      } else if (status === 451) {
+        toast.error(getEdenErrorMessage(error, lang.data.common.inappropriate_content));
       } else {
-        const msg = await res.text();
-        toast.error(msg || formatI18n(os.toasts.media_update_failed, { type: mediaLabel }));
+        toast.error(
+          getEdenErrorMessage(error, formatI18n(os.toasts.media_update_failed, { type: mediaLabel })),
+        );
       }
     } catch {
       toast.error(formatI18n(os.toasts.media_update_network, { type: mediaLabel }));
@@ -194,17 +194,15 @@ export default function OrgSettingsPage() {
   };
 
   const handleRemoveMedia = async (type: "avatar" | "banner") => {
-    if (!canManageSettings || !encodedOrgTarget || isMediaBusy) return;
+    if (!canManageSettings || !orgTarget || isMediaBusy) return;
     setIsMediaBusy(true);
     const mediaLabel = type === "avatar" ? lang.data.common.logo : lang.data.common.banner;
     try {
-      const res = await authFetch(getApiUrl(`/api/v1/org/${encodedOrgTarget}`), {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ [type]: null }),
-      });
+      const { error } = await eden.v1
+        .org({ orgId: orgTarget })
+        .patch(type === "avatar" ? { avatar: null } : { banner: null });
 
-      if (res.ok) {
+      if (!error) {
         if (type === "avatar") {
           setAvatar("");
           patchOrg({ avatar: null });
@@ -225,25 +223,19 @@ export default function OrgSettingsPage() {
 
   const handleSaveGeneral = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!canManageSettings || !encodedOrgTarget || !name.trim() || isSaving) return;
+    if (!canManageSettings || !orgTarget || !name.trim() || isSaving) return;
     setIsSaving(true);
 
     try {
-      const res = await authFetch(getApiUrl(`/api/v1/org/${encodedOrgTarget}`), {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: name.trim(),
-        }),
-      });
+      const { data, error } = await eden.v1
+        .org({ orgId: orgTarget })
+        .patch({ name: name.trim() });
 
-      if (res.ok) {
-        const data = await res.json();
+      if (!error && data) {
         patchOrg({ name: data.name });
         toast.success(os.toasts.name_updated);
       } else {
-        const msg = await res.text();
-        toast.error(msg || os.toasts.update_failed);
+        toast.error(getEdenErrorMessage(error, os.toasts.update_failed));
       }
     } catch {
       toast.error(os.toasts.update_network);
@@ -253,22 +245,19 @@ export default function OrgSettingsPage() {
   };
 
   const handleDeleteOrg = async () => {
-    if (!isOwner || !encodedOrgTarget || isDeleting || !deleteConfirmExpected || confirmSlug !== deleteConfirmExpected) return;
+    if (!isOwner || !orgTarget || isDeleting || !deleteConfirmExpected || confirmSlug !== deleteConfirmExpected) return;
     setIsDeleting(true);
 
     try {
-      const res = await authFetch(getApiUrl(`/api/v1/org/${encodedOrgTarget}`), {
-        method: "DELETE",
-      });
+      const { error } = await eden.v1.org({ orgId: orgTarget }).delete();
 
-      if (res.ok) {
+      if (!error) {
         if (activeOrg) removeOrganization(activeOrg.id);
         toast.success(os.toasts.deleted);
         setIsDeleteOpen(false);
         router.push("/app");
       } else {
-        const msg = await res.text();
-        toast.error(msg || os.toasts.delete_failed);
+        toast.error(getEdenErrorMessage(error, os.toasts.delete_failed));
       }
     } catch {
       toast.error(os.toasts.delete_network);
@@ -278,22 +267,19 @@ export default function OrgSettingsPage() {
   };
 
   const handleLeaveOrg = async () => {
-    if (isOwner || !encodedOrgTarget || isLeaving) return;
+    if (isOwner || !orgTarget || isLeaving) return;
     setIsLeaving(true);
     try {
-      const res = await authFetch(getApiUrl(`/api/v1/org/${encodedOrgTarget}/leave`), {
-        method: "POST",
-      });
+      const { error } = await eden.v1.org({ orgId: orgTarget }).leave.post();
 
-      if (res.ok) {
+      if (!error) {
         if (activeOrg) removeOrganization(activeOrg.id);
         toast.success(formatI18n(os.toasts.left_org, { org: activeOrg?.name || lang.data.common.organization }));
         setIsLeaveOpen(false);
         await refreshUserInfo();
         router.push("/app");
       } else {
-        const msg = await res.text();
-        toast.error(msg || os.toasts.leave_failed);
+        toast.error(getEdenErrorMessage(error, os.toasts.leave_failed));
       }
     } catch {
       toast.error(os.toasts.leave_network);
@@ -303,7 +289,7 @@ export default function OrgSettingsPage() {
   };
 
   const openTransferDialog = async () => {
-    if (!isOwner || !encodedOrgTarget) return;
+    if (!isOwner || !orgTarget) return;
     membersAbortRef.current?.abort();
     const controller = new AbortController();
     membersAbortRef.current = controller;
@@ -317,15 +303,14 @@ export default function OrgSettingsPage() {
     setMemberSearchQuery("");
     setLoadingMembers(true);
     try {
-      const res = await authFetch(getApiUrl(`/api/v1/org/${encodedOrgTarget}/members`), {
-        signal: controller.signal,
-      });
+      const { data, error } = await eden.v1
+        .org({ orgId: orgTarget })
+        .members.get({ fetch: { signal: controller.signal } });
       if (controller.signal.aborted) return;
-      if (res.ok) {
-        const data = await res.json();
+      if (!error && data) {
         const nonOwners = (Array.isArray(data) ? data : []).filter(
           (m: { role: string }) => !isOrgOwner(m),
-        );
+        ) as unknown as OrgMemberOption[];
         setMembers(nonOwners);
         if (nonOwners.length > 0) {
           setSelectedMemberId(nonOwners[0].id);
@@ -340,18 +325,15 @@ export default function OrgSettingsPage() {
   };
 
   const handleTransferOwnership = async () => {
-    if (!isOwner || !encodedOrgTarget || !selectedMemberId || isTransferring || confirmPhrase !== TRANSFER_CONFIRM_PHRASE || !transferAck) return;
+    if (!isOwner || !orgTarget || !selectedMemberId || isTransferring || confirmPhrase !== TRANSFER_CONFIRM_PHRASE || !transferAck) return;
     setIsTransferring(true);
     try {
-      const res = await authFetch(getApiUrl(`/api/v1/org/${encodedOrgTarget}/transfer`), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ targetMemberId: selectedMemberId }),
-      });
+      const { error } = await eden.v1
+        .org({ orgId: orgTarget })
+        .transfer.post({ targetMemberId: selectedMemberId });
 
-      if (!res.ok) {
-        const msg = await res.text();
-        toast.error(msg || os.toasts.transfer_failed);
+      if (error) {
+        toast.error(getEdenErrorMessage(error, os.toasts.transfer_failed));
         return;
       }
 

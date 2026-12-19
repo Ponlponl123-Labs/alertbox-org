@@ -23,7 +23,7 @@ import { AutoHeight } from "@/components/animate-ui/primitives/effects/auto-heig
 import { useUserContext } from "@/contexts/user";
 import { coreStore } from "@/hooks/store/core";
 import { useAuthenticatedWebSocket } from "@/hooks/use-authenticated-ws";
-import { getApiUrl } from "@/lib/api";
+import { eden } from "@/lib/eden";
 import { formatMoneyMinorUnits, getCachedDateFormat } from "@/lib/formatters";
 import { formatI18n } from "@/lib/i18n";
 import { canAccessStreamer } from "@/lib/rbac";
@@ -38,7 +38,7 @@ import {
   TOTAL_RULES,
 } from "@/consts/streamlabs";
 import { countEnabledBits, renderProviderIcon } from "@/lib/streamlabs";
-import type { LogStatusFilter, RelayLog } from "@/types/connections.types";
+import type { LogStatusFilter, RelayLog } from "@/types";
 import type { Connections } from "@/types/user.types";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -62,7 +62,7 @@ import HoldButton from "@/components/HoldButton";
 
 function StreamlabsPageContent() {
   const lang = useStore(coreStore, (state) => state.lang);
-  const { userInfo, logout, authFetch, activeOrg, activeStreamer } = useUserContext();
+  const { userInfo, logout, activeOrg, activeStreamer } = useUserContext();
   const router = useRouter();
   const params = useSearchParams();
   const code = params.get("code");
@@ -88,17 +88,6 @@ function StreamlabsPageContent() {
       ? `/app/${encodeURIComponent(targetOrg)}/${encodeURIComponent(targetStreamer)}/connections`
       : "/app/connections";
   const backHref = `${baseConnectionsHref}?t=trigger`;
-
-  const integrationBaseEndpoint =
-    targetOrg && targetStreamer
-      ? getApiUrl(
-        `/api/v1/org/${encodeURIComponent(targetOrg)}/streamers/${encodeURIComponent(targetStreamer)}/integration`,
-      )
-      : "";
-  const streamlabsEndpoint = integrationBaseEndpoint
-    ? `${integrationBaseEndpoint}/streamlabs`
-    : "";
-  const streamlabsLogsEndpoint = streamlabsEndpoint ? `${streamlabsEndpoint}/logs` : "";
 
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshingLogs, setIsRefreshingLogs] = useState(false);
@@ -152,14 +141,12 @@ function StreamlabsPageContent() {
       };
     }
 
-    const targetEndpoint = `/api/v1/org/${encodeURIComponent(parsedOrg)}/streamers/${encodeURIComponent(parsedStreamer)}/integration/streamlabs`;
-
-    authFetch(getApiUrl(targetEndpoint), {
-      method: "POST",
-      body: code,
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to connect");
+    eden.v1
+      .org({ orgId: String(parsedOrg) })
+      .streamers({ streamerId: String(parsedStreamer) })
+      .integration.streamlabs.post(code)
+      .then(({ error }) => {
+        if (error) throw new Error("Failed to connect");
         setOauthStatus("success");
         timer = setTimeout(() => router.push(backHref), 2400);
       })
@@ -176,7 +163,6 @@ function StreamlabsPageContent() {
     state,
     router,
     userInfo,
-    authFetch,
     backHref,
     activeOrg?.id,
     activeStreamer?.id,
@@ -185,13 +171,7 @@ function StreamlabsPageContent() {
   ]);
 
   useEffect(() => {
-    if (
-      (code && state) ||
-      !userInfo ||
-      !streamlabsEndpoint ||
-      !streamlabsLogsEndpoint ||
-      !integrationBaseEndpoint
-    ) {
+    if ((code && state) || !userInfo || !targetOrg || !targetStreamer) {
       return;
     }
 
@@ -205,10 +185,13 @@ function StreamlabsPageContent() {
 
     (async () => {
       try {
+        const streamerApi = eden.v1
+          .org({ orgId: targetOrg })
+          .streamers({ streamerId: targetStreamer }).integration;
         const [settingsRes, logsRes, integrationsRes] = await Promise.all([
-          authFetch(streamlabsEndpoint, { signal: controller.signal }),
-          authFetch(streamlabsLogsEndpoint, { signal: controller.signal }),
-          authFetch(integrationBaseEndpoint, { signal: controller.signal }),
+          streamerApi.streamlabs.get({ fetch: { signal: controller.signal } }),
+          streamerApi.streamlabs.logs.get({ fetch: { signal: controller.signal } }),
+          streamerApi.get({ fetch: { signal: controller.signal } }),
         ]);
 
         if (controller.signal.aborted) return;
@@ -222,11 +205,11 @@ function StreamlabsPageContent() {
           return;
         }
 
-        if (settingsRes.ok) {
-          const settings = await settingsRes.json();
+        if (!settingsRes.error && settingsRes.data) {
+          const settings = settingsRes.data;
           if (controller.signal.aborted) return;
           setIsConnected(Boolean(settings.isConnected));
-          const optionsVal = settings.options;
+          const optionsVal = settings.options as number | null | undefined;
           if (optionsVal === null || optionsVal === undefined || optionsVal === 0) {
             setOptionsMask(ALL_RELAY_BITS);
           } else {
@@ -234,17 +217,15 @@ function StreamlabsPageContent() {
           }
         }
 
-        if (logsRes.ok) {
-          const logsData = (await logsRes.json()) as RelayLog[];
-          if (!controller.signal.aborted && Array.isArray(logsData)) {
-            setLogs(logsData.slice(0, MAX_RELAY_LOGS));
+        if (!logsRes.error && Array.isArray(logsRes.data)) {
+          if (!controller.signal.aborted) {
+            setLogs((logsRes.data as unknown as RelayLog[]).slice(0, MAX_RELAY_LOGS));
           }
         }
 
-        if (integrationsRes.ok) {
-          const connData = (await integrationsRes.json()) as Connections;
-          if (!controller.signal.aborted && connData) {
-            setConnections(connData);
+        if (!integrationsRes.error && integrationsRes.data) {
+          if (!controller.signal.aborted) {
+            setConnections(integrationsRes.data as unknown as Connections);
           }
         }
       } catch (err) {
@@ -261,10 +242,8 @@ function StreamlabsPageContent() {
     code,
     state,
     userInfo,
-    streamlabsEndpoint,
-    streamlabsLogsEndpoint,
-    integrationBaseEndpoint,
-    authFetch,
+    targetOrg,
+    targetStreamer,
     logout,
   ]);
 
@@ -302,24 +281,23 @@ function StreamlabsPageContent() {
 
   const persistOptionsMask = useCallback(
     async (nextMask: number, previousMask: number) => {
-      if (!canManageIntegrations || !streamlabsEndpoint) return;
+      if (!canManageIntegrations || !targetOrg || !targetStreamer) return;
       const seq = ++saveSeqRef.current;
       setOptionsMask(nextMask);
       setSaveState("saving");
       if (savedTimerRef.current) clearTimeout(savedTimerRef.current);
 
       try {
-        const res = await authFetch(streamlabsEndpoint, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
+        const { error } = await eden.v1
+          .org({ orgId: targetOrg })
+          .streamers({ streamerId: targetStreamer })
+          .integration.streamlabs.patch({
             options: nextMask | StreamlabsOption.CONFIGURED_FLAG,
-          }),
-        });
+          });
 
         if (seq !== saveSeqRef.current) return;
 
-        if (res.ok) {
+        if (!error) {
           setSaveState("saved");
           savedTimerRef.current = setTimeout(() => setSaveState("idle"), 2000);
         } else {
@@ -334,7 +312,7 @@ function StreamlabsPageContent() {
         toast.error(coreStore.getState().lang.data.app.connections.streamlabs_setup.error_network);
       }
     },
-    [canManageIntegrations, streamlabsEndpoint, authFetch],
+    [canManageIntegrations, targetOrg, targetStreamer],
   );
 
   const handleToggleBit = (bit: number) => {
@@ -351,19 +329,19 @@ function StreamlabsPageContent() {
   };
 
   const handleRefreshLogs = async () => {
-    if (!streamlabsLogsEndpoint || isRefreshingLogs) return;
+    if (!targetOrg || !targetStreamer || isRefreshingLogs) return;
     setIsRefreshingLogs(true);
     try {
-      const res = await authFetch(streamlabsLogsEndpoint);
-      if (res.status === 401) {
+      const { data: logsData, error, status } = await eden.v1
+        .org({ orgId: targetOrg })
+        .streamers({ streamerId: targetStreamer })
+        .integration.streamlabs.logs.get();
+      if (status === 401) {
         logout();
         return;
       }
-      if (res.ok) {
-        const logsData = (await res.json()) as RelayLog[];
-        if (Array.isArray(logsData)) {
-          setLogs(logsData.slice(0, MAX_RELAY_LOGS));
-        }
+      if (!error && Array.isArray(logsData)) {
+        setLogs((logsData as unknown as RelayLog[]).slice(0, MAX_RELAY_LOGS));
       }
     } catch {
       toast.error(setupLang.error_load);
@@ -373,16 +351,18 @@ function StreamlabsPageContent() {
   };
 
   const handleConnectOAuth = async () => {
-    if (!canManageIntegrations || !streamlabsEndpoint || isConnectingOAuth) return;
+    if (!canManageIntegrations || !targetOrg || !targetStreamer || isConnectingOAuth) return;
     setIsConnectingOAuth(true);
     try {
-      const res = await authFetch(`${streamlabsEndpoint}/oauth2`, { method: "GET" });
-      if (!res.ok) {
+      const { data: oauth2Link, error } = await eden.v1
+        .org({ orgId: targetOrg })
+        .streamers({ streamerId: targetStreamer })
+        .integration.streamlabs.oauth2.get();
+      if (error || typeof oauth2Link !== "string") {
         toast.error(lang.data.app.connections.toasts.oauth_init_failed);
         setIsConnectingOAuth(false);
         return;
       }
-      const oauth2Link = await res.text();
       const safeUrl = validateOAuthRedirectUrl(oauth2Link);
       if (!safeUrl) {
         toast.error(lang.data.app.connections.toasts.oauth_untrusted_url);
@@ -397,11 +377,15 @@ function StreamlabsPageContent() {
   };
 
   const handleDisconnect = async () => {
-    if (!canManageIntegrations || !streamlabsEndpoint || isDisconnecting) return;
+    if (!canManageIntegrations || !targetOrg || !targetStreamer || isDisconnecting) return;
     setIsDisconnecting(true);
     try {
-      const res = await authFetch(streamlabsEndpoint, { method: "DELETE" });
-      if (res.ok) {
+      const { error } = await eden.v1
+        .org({ orgId: targetOrg })
+        .streamers({ streamerId: targetStreamer })
+        .integration({ provider: "streamlabs" })
+        .delete();
+      if (!error) {
         toast.success(setupLang.success_disconnect);
         setIsConnected(false);
         setLogs([]);

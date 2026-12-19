@@ -3,7 +3,7 @@ import Connection from "@/components/features/streamer/connection";
 import { Spinner } from "@/components/ui/spinner";
 import { Badge } from "@/components/ui/badge";
 import { useUserContext } from "@/contexts/user";
-import { getApiUrl } from "@/lib/api";
+import { eden } from "@/lib/eden";
 import { coreStore } from "@/hooks/store/core";
 import { Connections } from "@/types/user.types";
 import { Suspense, useCallback, useEffect, useState } from "react";
@@ -106,7 +106,7 @@ function ConnectionsContent() {
   }>({ key: "", data: null, error: false });
   const [retryTick, setRetryTick] = useState(0);
   const lang = useStore(coreStore, (state) => state.lang);
-  const { userInfo, logout, authFetch, activeOrg, activeStreamer } =
+  const { userInfo, logout, activeOrg, activeStreamer } =
     useUserContext();
   const searchParams = useSearchParams();
   const routeParams = useParams();
@@ -154,31 +154,24 @@ function ConnectionsContent() {
   }, [encodedOrg, encodedStreamer]);
 
   useEffect(() => {
-    if (!userInfo || !requestKey) return;
+    if (!userInfo || !requestKey || !targetOrg || !targetStreamer) return;
     const controller = new AbortController();
 
-    const endpoint = getApiUrl(
-      `/api/v1/org/${encodedOrg}/streamers/${encodedStreamer}/integration`
-    );
-
-    authFetch(endpoint, { signal: controller.signal })
-      .then((res) => {
-        if (res.status === 401) {
+    eden.v1
+      .org({ orgId: targetOrg })
+      .streamers({ streamerId: targetStreamer })
+      .integration.get({ fetch: { signal: controller.signal } })
+      .then(({ data, error, status }) => {
+        if (controller.signal.aborted) return;
+        if (status === 401) {
           logout();
-          return null;
+          return;
         }
-        if (!res.ok) {
-          if (!controller.signal.aborted) {
-            setFetchState({ key: requestKey, data: null, error: true });
-          }
-          return null;
+        if (error || !data) {
+          setFetchState({ key: requestKey, data: null, error: true });
+          return;
         }
-        return res.json();
-      })
-      .then((data) => {
-        if (data && !controller.signal.aborted) {
-          setFetchState({ key: requestKey, data, error: false });
-        }
+        setFetchState({ key: requestKey, data: data as unknown as Connections, error: false });
       })
       .catch((err) => {
         if ((err as Error)?.name !== "AbortError" && !controller.signal.aborted) {
@@ -187,7 +180,7 @@ function ConnectionsContent() {
       });
 
     return () => controller.abort();
-  }, [logout, userInfo, authFetch, encodedOrg, encodedStreamer, requestKey]);
+  }, [logout, userInfo, targetOrg, targetStreamer, requestKey]);
 
   const paymentProviders: ProviderItem[] = [
     {

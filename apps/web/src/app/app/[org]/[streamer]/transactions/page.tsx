@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback, useRef, useMemo } from "react";
 import { useParams } from "next/navigation";
 import { useUserContext } from "@/contexts/user";
-import { getApiUrl } from "@/lib/api";
+import { eden } from "@/lib/eden";
 import { formatMoneyMinorUnits, getCachedDateFormat } from "@/lib/formatters";
 import { canAccessStreamer } from "@/lib/rbac";
 import { isSafePathSegment } from "@/lib/security";
@@ -63,7 +63,7 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { formatTableDate } from "@/lib/audit-format";
 import { DEFAULT_TRANSACTION_PAGE_SIZE, GATEWAY_NAMES } from "@/consts/payment";
-import type { StreamerConnections, TransactionItem } from "@/types/transaction.types";
+import type { StreamerConnections, TransactionItem } from "@/types";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/custom-ui/select";
 import { Route } from "@/components/animate-ui/icons/hugeicons/route";
 import { ArrowUpDown } from "@/components/animate-ui/icons/hugeicons/arrow-up-down";
@@ -223,28 +223,25 @@ export default function StreamerTransactionsPage() {
 
     setLoading(true);
 
-    const queryParams = new URLSearchParams({
-      limit: String(PAGE_SIZE),
-      offset: String((currentPage - 1) * PAGE_SIZE),
-      sortBy,
-      sortOrder,
-    });
-
-    if (selectedProvider !== "ALL") queryParams.set("provider", selectedProvider);
-    if (selectedStatus !== "ALL") queryParams.set("status", selectedStatus);
-    if (debouncedSearch) queryParams.set("search", debouncedSearch);
-
-    authFetch(
-      getApiUrl(
-        `/api/v1/org/${encodeURIComponent(orgTarget)}/streamers/${encodeURIComponent(streamerTarget)}/transactions?${queryParams.toString()}`,
-      ),
-      { signal: controller.signal },
-    )
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (controller.signal.aborted) return;
-        if (data && Array.isArray(data.transactions)) {
-          setTransactions(data.transactions);
+    eden.v1
+      .org({ orgId: orgTarget })
+      .streamers({ streamerId: streamerTarget })
+      .transactions.get({
+        query: {
+          limit: String(PAGE_SIZE),
+          offset: String((currentPage - 1) * PAGE_SIZE),
+          sortBy,
+          sortOrder,
+          ...(selectedProvider !== "ALL" ? { provider: selectedProvider } : {}),
+          ...(selectedStatus !== "ALL" ? { status: selectedStatus } : {}),
+          ...(debouncedSearch ? { search: debouncedSearch } : {}),
+        },
+        fetch: { signal: controller.signal },
+      })
+      .then(({ data, error }) => {
+        if (controller.signal.aborted || error || !data) return;
+        if (Array.isArray(data.transactions)) {
+          setTransactions(data.transactions as unknown as TransactionItem[]);
           setTotalCount(typeof data.total === "number" ? data.total : data.transactions.length);
         }
       })
@@ -264,7 +261,6 @@ export default function StreamerTransactionsPage() {
     selectedProvider,
     selectedStatus,
     debouncedSearch,
-    authFetch,
   ]);
 
   const refetchTransactions = fetchTransactions;
@@ -375,15 +371,13 @@ export default function StreamerTransactionsPage() {
     if (!isTestDialogOpen || !orgTarget || !streamerTarget) return;
     const controller = new AbortController();
 
-    authFetch(
-      getApiUrl(
-        `/api/v1/org/${encodeURIComponent(orgTarget)}/streamers/${encodeURIComponent(streamerTarget)}/integration`,
-      ),
-      { signal: controller.signal },
-    )
-      .then((r) => (r.ok ? r.json() : null))
-      .then((conns: StreamerConnections | null) => {
+    eden.v1
+      .org({ orgId: orgTarget })
+      .streamers({ streamerId: streamerTarget })
+      .integration.get({ fetch: { signal: controller.signal } })
+      .then(({ data: rawConns, error }) => {
         if (controller.signal.aborted) return;
+        const conns = !error ? (rawConns as unknown as StreamerConnections | null) : null;
         const list: string[] = [];
         if (conns?.bmac) list.push("BMAC");
         if (conns?.kofi) list.push("KOFI");
@@ -399,7 +393,7 @@ export default function StreamerTransactionsPage() {
       });
 
     return () => controller.abort();
-  }, [isTestDialogOpen, orgTarget, streamerTarget, authFetch]);
+  }, [isTestDialogOpen, orgTarget, streamerTarget]);
 
   const handleSendTest = async () => {
     if (!orgTarget || !streamerTarget || sendingTest || !canManageWidgets) return;
@@ -411,24 +405,18 @@ export default function StreamerTransactionsPage() {
     setSendingTest(true);
 
     try {
-      const res = await authFetch(
-        getApiUrl(
-          `/api/v1/org/${encodeURIComponent(orgTarget)}/streamers/${encodeURIComponent(streamerTarget)}/transactions/test`,
-        ),
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            provider: testProvider,
-            amount: parsedAmount,
-            currency: testCurrency,
-            senderName: testDonorName.trim().slice(0, 64) || st.simulate_dialog.donor_default_name,
-            message: testMessage.trim().slice(0, 280),
-          }),
-        },
-      );
+      const { error } = await eden.v1
+        .org({ orgId: orgTarget })
+        .streamers({ streamerId: streamerTarget })
+        .transactions.test.post({
+          provider: testProvider,
+          amount: parsedAmount,
+          currency: testCurrency,
+          senderName: testDonorName.trim().slice(0, 64) || st.simulate_dialog.donor_default_name,
+          message: testMessage.trim().slice(0, 280),
+        });
 
-      if (!res.ok) throw new Error("Failed to send test alert");
+      if (error) throw new Error("Failed to send test alert");
 
       toast.success(formatI18n(st.toasts.test_dispatched, { provider: testProvider }));
       setIsTestDialogOpen(false);
@@ -444,15 +432,13 @@ export default function StreamerTransactionsPage() {
     setBusyTxIds((prev) => ({ ...prev, [txId]: true }));
 
     try {
-      const res = await authFetch(
-        getApiUrl(
-          `/api/v1/org/${encodeURIComponent(orgTarget)}/streamers/${encodeURIComponent(streamerTarget)}/transactions/${encodeURIComponent(txId)}/soft-delete`,
-        ),
-        { method: "PATCH" },
-      );
+      const { data, error } = await eden.v1
+        .org({ orgId: orgTarget })
+        .streamers({ streamerId: streamerTarget })
+        .transactions({ txId })
+        ["soft-delete"].patch();
 
-      if (!res.ok) throw new Error("Soft delete failed");
-      const data = await res.json();
+      if (error || !data) throw new Error("Soft delete failed");
 
       setTransactions((prev) =>
         prev.map((t) => (t.id === txId ? { ...t, isDeleted: data.isDeleted } : t)),
@@ -477,14 +463,13 @@ export default function StreamerTransactionsPage() {
     setBusyTxIds((prev) => ({ ...prev, [tx.id]: true }));
 
     try {
-      const res = await authFetch(
-        getApiUrl(
-          `/api/v1/org/${encodeURIComponent(orgTarget)}/streamers/${encodeURIComponent(streamerTarget)}/transactions/${encodeURIComponent(tx.id)}/resend`,
-        ),
-        { method: "POST" },
-      );
+      const { error } = await eden.v1
+        .org({ orgId: orgTarget })
+        .streamers({ streamerId: streamerTarget })
+        .transactions({ txId: tx.id })
+        .resend.post();
 
-      if (!res.ok) throw new Error("Replay failed");
+      if (error) throw new Error("Replay failed");
 
       toast.success(
         formatI18n(st.toasts.replayed, {
@@ -920,7 +905,7 @@ export default function StreamerTransactionsPage() {
                           <div className="flex items-start gap-2.5">
                             <Avatar className="size-7 rounded-full border border-border/60 shrink-0 mt-0.5">
                               <AvatarFallback className="text-[10px] font-medium bg-muted text-foreground">
-                                {getFallbackInitial(tx.senderName)}
+                                {getFallbackInitial(tx.senderName || "")}
                               </AvatarFallback>
                             </Avatar>
                             <div className="grid leading-tight">

@@ -1,4 +1,4 @@
-import { getApiUrl } from "@/lib/api";
+import { publicEden } from "@/lib/eden";
 
 const SUCCESS_TTL_MS = 10 * 60 * 1000;
 const FAILURE_TTL_MS = 30 * 1000;
@@ -16,13 +16,12 @@ export const checkIsAlertboxProduction = async (): Promise<boolean> => {
 
   pendingCheck = (async () => {
     try {
-      const res = await fetch(getApiUrl("/api/v1/instance"), {
-        method: "GET",
-        signal: AbortSignal.timeout(5000),
+      const { status } = await publicEden.v1.instance.get({
+        fetch: { signal: AbortSignal.timeout(5000) },
       });
-      const isProd = res.status === 200;
+      const isProd = status === 200;
       isProductionCached = isProd;
-      cacheExpiresAt = Date.now() + (isProd || res.status === 404 ? SUCCESS_TTL_MS : FAILURE_TTL_MS);
+      cacheExpiresAt = Date.now() + (isProd || status === 404 ? SUCCESS_TTL_MS : FAILURE_TTL_MS);
       return isProd;
     } catch {
       isProductionCached = false;

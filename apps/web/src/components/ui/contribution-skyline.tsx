@@ -6,9 +6,8 @@ import { LayoutGrid, Box } from "lucide-react"
 import { useStore } from "zustand"
 import { coreStore } from "@/hooks/store/core"
 import { formatCount, formatI18n } from "@/lib/i18n"
-import { useUserContext } from "@/contexts/user"
 import { useSkylineStore } from "@/hooks/store/skyline"
-import { getApiUrl } from "@/lib/api"
+import { eden } from "@/lib/eden"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
 
@@ -509,8 +508,6 @@ const ContributionSkyline = React.memo(function ContributionSkyline({
   const cs = lang.data.components.contribution_skyline
   const locale = localeProp ?? lang.key
   const unit = unitProp ?? cs.unit_one
-  const userCtx = useUserContext()
-  const authFetch = userCtx.authFetch
 
   const storeView = useSkylineStore((s) => s.view)
   const setStoreView = useSkylineStore((s) => s.setView)
@@ -540,11 +537,12 @@ const ContributionSkyline = React.memo(function ContributionSkyline({
 
     let req = inFlightActivity.get(orgId)
     if (!req) {
-      req = authFetch(getApiUrl(`/api/v1/org/${encodeURIComponent(orgId)}/transactions/activity`))
-        .then((r) => (r.ok ? r.json() : null))
-        .then((res: { days?: ContributionDay[] } | null) => {
+      req = eden.v1
+        .org({ orgId })
+        .transactions.activity.get()
+        .then(({ data: res, error }) => {
           inFlightActivity.delete(orgId)
-          return res && Array.isArray(res.days) ? res.days : null
+          return !error && res && Array.isArray(res.days) ? (res.days as ContributionDay[]) : null
         })
         .catch(() => {
           inFlightActivity.delete(orgId)
@@ -562,7 +560,7 @@ const ContributionSkyline = React.memo(function ContributionSkyline({
     return () => {
       active = false
     }
-  }, [orgId, dataProp, authFetch, cachedEntry, setCachedActivity])
+  }, [orgId, dataProp, cachedEntry, setCachedActivity])
 
   const endKey = endDate == null ? null : dayMs(endDate)
   const model = React.useMemo(() => {

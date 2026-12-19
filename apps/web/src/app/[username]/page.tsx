@@ -1,6 +1,6 @@
 import React, { cache } from "react";
 import { Metadata } from "next";
-import { getApiUrl } from "@/lib/api";
+import { publicEden } from "@/lib/eden";
 import { allowed_uri } from "@/consts/regex";
 import { safeDecodeURIComponent } from "@/lib/security";
 import PublicProfileClient, { PublicProfileData } from "./PublicProfileClient";
@@ -21,15 +21,14 @@ const fetchProfileData = cache(
       return null;
     }
     try {
-      const res = await fetch(
-        getApiUrl(`/api/v1/profile/${encodeURIComponent(uri)}/details`),
-        {
+      const { data, error } = await publicEden.v1.profile({ uri }).details.get({
+        fetch: {
           cache: "no-store",
           signal: AbortSignal.timeout(4000),
         },
-      );
-      if (!res.ok) return null;
-      return (await res.json()) as PublicProfileData;
+      });
+      if (error || !data) return null;
+      return data as unknown as PublicProfileData;
     } catch {
       return null;
     }

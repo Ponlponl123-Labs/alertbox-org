@@ -163,7 +163,14 @@ export const endpoint = new Elysia()
         }),
       }),
       body: t.Object({
-        topic: t.Union(REPORT_TOPICS.map((topic) => t.Literal(topic))),
+        topic: t.Union([
+          t.Literal("INAPPROPRIATE_CONTENT"),
+          t.Literal("IMPERSONATION"),
+          t.Literal("FRAUD_SCAM"),
+          t.Literal("HARASSMENT"),
+          t.Literal("SPAM"),
+          t.Literal("OTHER"),
+        ]),
         message: t.String({ minLength: 10, maxLength: 2000 }),
         email: t.String({ format: "email", maxLength: 320 }),
       }),

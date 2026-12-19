@@ -1,7 +1,7 @@
 "use client";
 
 import { createStore } from "zustand";
-import { getApiUrl } from "@/lib/api";
+import { eden } from "@/lib/eden";
 import {
   VIOLATION_CACHE_TTL_MS,
   SAMPLE_VIOLATIONS_BY_SCOPE,
@@ -20,20 +20,19 @@ export interface ViolationStoreState {
   cache: Record<string, CacheEntry>;
   fetchScope: (
     key: string,
-    path: string,
-    authFetch: AuthFetch,
+    fetcher: () => Promise<{ data: unknown; error: unknown }>,
     force?: boolean,
   ) => Promise<ViolationResponse | null>;
-  fetchUserViolations: (authFetch: AuthFetch, force?: boolean) => Promise<ViolationResponse | null>;
+  fetchUserViolations: (authFetch?: AuthFetch, force?: boolean) => Promise<ViolationResponse | null>;
   fetchOrgViolations: (
     orgId: string,
-    authFetch: AuthFetch,
+    authFetch?: AuthFetch,
     force?: boolean,
   ) => Promise<ViolationResponse | null>;
   fetchStreamerViolations: (
     orgId: string,
     streamerId: string,
-    authFetch: AuthFetch,
+    authFetch?: AuthFetch,
     force?: boolean,
   ) => Promise<ViolationResponse | null>;
   clear: () => void;
@@ -50,7 +49,7 @@ function resolveScopeFromKey(key: string): ViolationScope {
 export const violationStore = createStore<ViolationStoreState>()((set, get) => ({
   cache: {},
 
-  fetchScope: async (key, path, authFetch, force = false) => {
+  fetchScope: async (key, fetcher, force = false) => {
     if (isSampleViolationsEnabled()) {
       const data = SAMPLE_VIOLATIONS_BY_SCOPE[resolveScopeFromKey(key)];
       set((state) => ({
@@ -72,17 +71,17 @@ export const violationStore = createStore<ViolationStoreState>()((set, get) => (
 
     const req = (async () => {
       try {
-        const res = await authFetch(getApiUrl(path));
-        if (!res.ok) return null;
-        const data = (await res.json()) as ViolationResponse;
-        if (!data || !Array.isArray(data.violate)) return null;
+        const { data, error } = await fetcher();
+        if (error || !data) return null;
+        const parsed = data as ViolationResponse;
+        if (!Array.isArray(parsed.violate)) return null;
         set((state) => ({
           cache: {
             ...state.cache,
-            [key]: { data, fetchedAt: Date.now() },
+            [key]: { data: parsed, fetchedAt: Date.now() },
           },
         }));
-        return data;
+        return parsed;
       } catch {
         return null;
       } finally {
@@ -94,17 +93,16 @@ export const violationStore = createStore<ViolationStoreState>()((set, get) => (
     return req;
   },
 
-  fetchUserViolations: (authFetch, force) =>
-    get().fetchScope("user", "/api/v1/me/violations", authFetch, force),
+  fetchUserViolations: (_authFetch, force) =>
+    get().fetchScope("user", () => eden.v1.me.violations.get(), force),
 
-  fetchOrgViolations: (orgId, authFetch, force) =>
-    get().fetchScope(`org:${orgId}`, `/api/v1/org/${orgId}/violations`, authFetch, force),
+  fetchOrgViolations: (orgId, _authFetch, force) =>
+    get().fetchScope(`org:${orgId}`, () => eden.v1.org({ orgId }).violations.get(), force),
 
-  fetchStreamerViolations: (orgId, streamerId, authFetch, force) =>
+  fetchStreamerViolations: (orgId, streamerId, _authFetch, force) =>
     get().fetchScope(
       `streamer:${orgId}:${streamerId}`,
-      `/api/v1/org/${orgId}/streamers/${streamerId}/violations`,
-      authFetch,
+      () => eden.v1.org({ orgId }).streamers({ streamerId }).violations.get(),
       force,
     ),
 

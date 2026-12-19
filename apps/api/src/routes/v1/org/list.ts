@@ -60,6 +60,7 @@ export const listOrgsEndpoint = new Elysia()
         streamersByOrg.set(key, list);
       }
 
+      const pipe = redis.redis.pipeline();
       const result = memberships.map((m) => {
         const orgInfo = {
           id: String(m.orgId),
@@ -72,7 +73,7 @@ export const listOrgsEndpoint = new Elysia()
           createBy: String(m.createBy),
           createdAt: m.orgCreatedAt,
         };
-        void redis.redis.setex(`org:${String(m.orgId)}:info`, day, JSON.stringify(orgInfo)).catch(() => {});
+        pipe.setex(`org:${String(m.orgId)}:info`, day, JSON.stringify(orgInfo));
 
         return {
           id: String(m.orgId),
@@ -89,7 +90,8 @@ export const listOrgsEndpoint = new Elysia()
         };
       });
 
-      await redis.redis.setex(cacheKey, 3600, JSON.stringify(result));
+      pipe.setex(cacheKey, 3600, JSON.stringify(result));
+      await pipe.exec().catch(() => {});
       return result;
     },
     {

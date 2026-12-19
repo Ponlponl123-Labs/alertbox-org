@@ -4,24 +4,13 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { getFallbackInitial } from "./utils";
 import { BroadcastIcon } from "@phosphor-icons/react";
-import { getApiUrl } from "./api";
+import { eden } from "./eden";
 import { useUserContext } from "@/contexts/user";
 import { BoundedLruCache } from "@/lib/lru-cache";
 import { isSafePathSegment } from "@/lib/security";
+import type { TinyStreamer, TinyUser } from "@/types";
 
-export interface TinyUser {
-  id: string;
-  name: string | null;
-  email: string;
-  avatar: string | null;
-}
-
-export interface TinyStreamer {
-  id: string;
-  name: string;
-  displayName: string | null;
-  avatar: string | null;
-}
+export type { TinyUser, TinyStreamer };
 
 const POSITIVE_TTL_MS = 5 * 60 * 1000;
 const NEGATIVE_TTL_MS = 15 * 1000;
@@ -56,7 +45,7 @@ export function getCachedTinyUser(userId?: string | null, orgTarget?: string): T
 }
 
 export async function fetchTinyUser(
-  authFetch: (url: string, init?: RequestInit) => Promise<Response>,
+  _authFetch: ((url: string, init?: RequestInit) => Promise<Response>) | undefined,
   _apiUrl: string,
   orgTarget: string,
   userId: string,
@@ -70,17 +59,15 @@ export async function fetchTinyUser(
 
   const reqPromise = (async () => {
     try {
-      const res = await authFetch(
-        getApiUrl(`/api/v1/org/${encodeURIComponent(orgTarget)}/users/${encodeURIComponent(userId)}/tiny`),
-      );
-      if (res.ok) {
-        const data = (await res.json()) as TinyUser;
-        if (data?.id) {
-          userCache.set(key, data, POSITIVE_TTL_MS);
-          return data;
-        }
+      const { data, error, status } = await eden.v1
+        .org({ orgId: orgTarget })
+        .users({ userId })
+        .tiny.get();
+      if (!error && data?.id) {
+        userCache.set(key, data, POSITIVE_TTL_MS);
+        return data;
       }
-      if (res.status === 404) {
+      if (status === 404) {
         userCache.set(key, null, NEGATIVE_TTL_MS);
       }
       return null;
@@ -202,7 +189,7 @@ export function getCachedTinyStreamer(
 }
 
 export async function fetchTinyStreamer(
-  authFetch: (url: string, init?: RequestInit) => Promise<Response>,
+  _authFetch: ((url: string, init?: RequestInit) => Promise<Response>) | undefined,
   _apiUrl: string,
   orgTarget: string,
   streamerId: string,
@@ -216,19 +203,15 @@ export async function fetchTinyStreamer(
 
   const reqPromise = (async () => {
     try {
-      const res = await authFetch(
-        getApiUrl(
-          `/api/v1/org/${encodeURIComponent(orgTarget)}/streamers/${encodeURIComponent(streamerId)}/tiny`,
-        ),
-      );
-      if (res.ok) {
-        const data = (await res.json()) as TinyStreamer;
-        if (data?.id) {
-          streamerCache.set(key, data, POSITIVE_TTL_MS);
-          return data;
-        }
+      const { data, error, status } = await eden.v1
+        .org({ orgId: orgTarget })
+        .streamers({ streamerId })
+        .tiny.get();
+      if (!error && data?.id) {
+        streamerCache.set(key, data, POSITIVE_TTL_MS);
+        return data;
       }
-      if (res.status === 404) {
+      if (status === 404) {
         streamerCache.set(key, null, NEGATIVE_TTL_MS);
       }
       return null;

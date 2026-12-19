@@ -1,9 +1,19 @@
 import Elysia, { t } from "elysia";
 import { ChannelNameRegistry } from "@/classes/streamer/channel-name";
+import { checkRateLimit } from "@/utils/rate-limit";
 
 export const endpoint = new Elysia().get(
   "/streamers/check-username/:name",
-  async ({ params, set }) => {
+  async ({ params, set, request }) => {
+    const ip = (request as any)._clientIp || "unknown";
+    const rl = await checkRateLimit(`username-check:${ip}`, 60, 60);
+    if (!rl.allowed) {
+      set.status = 429;
+      set.headers["retry-after"] = String(rl.retryAfterSec);
+      return { available: false, reason: "rate_limited" as const };
+    }
+
+    set.headers["cache-control"] = "public, max-age=15, s-maxage=30";
     const result = await ChannelNameRegistry.checkAvailability(params.name);
     if (!result.available) {
       if (result.status === "invalid") {
@@ -48,6 +58,10 @@ export const endpoint = new Elysia().get(
         available: t.Boolean({ examples: [false] }),
         reason: t.String({ description: "Failure reason code", examples: ["taken"] }),
       }, { description: "Conflict: Username is already taken" }),
+      429: t.Object({
+        available: t.Boolean({ examples: [false] }),
+        reason: t.String({ description: "Failure reason code", examples: ["rate_limited"] }),
+      }, { description: "Too Many Requests" }),
     },
   },
 );

@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { Input } from "react-smooth-input";
 import { useStore } from "zustand";
 import { toast } from "@/components/custom-ui/toast";
-import { getApiUrl } from "@/lib/api";
+import { eden, getEdenErrorMessage, publicEden } from "@/lib/eden";
 import { AnimatePresence, motion } from "motion/react";
 
 import { useUserContext } from "@/contexts/user";
@@ -22,7 +22,7 @@ import { useUriCooldown } from "@/hooks/use-uri-cooldown";
 
 function RegisURIPage() {
   const lang = useStore(coreStore, (state) => state.lang);
-  const { authFetch, activeOrg, activeStreamer, patchStreamer } = useUserContext();
+  const { activeOrg, activeStreamer, patchStreamer } = useUserContext();
   const router = useRouter();
   const isUriCooldown = useUriCooldown(activeStreamer?.uriCooldownEnd);
   const [isRegistrable, setIsRegistrable] = useState(false);
@@ -39,17 +39,15 @@ function RegisURIPage() {
 
     setIsSubmitting(true);
     try {
-      const uriEndpoint = activeOrg && activeStreamer
-        ? getApiUrl(`/api/v1/org/${activeOrg.id}/streamers/${activeStreamer.id}/uri`)
-        : getApiUrl("/api/v1/me/profile");
+      const newUri = currentUriInputValue.trim().toLowerCase();
+      const { error, status } = activeOrg && activeStreamer
+        ? await eden.v1
+            .org({ orgId: activeOrg.id })
+            .streamers({ streamerId: activeStreamer.id })
+            .uri.patch(newUri)
+        : await eden.v1.me.profile.patch(newUri);
 
-      const res = await authFetch(uriEndpoint, {
-        method: "PATCH",
-        body: currentUriInputValue.trim().toLowerCase(),
-      });
-
-      if (res.ok) {
-        const newUri = currentUriInputValue.trim().toLowerCase();
+      if (!error) {
         const nextCooldown = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
         if (activeStreamer) {
           patchStreamer(activeStreamer.id, {
@@ -59,8 +57,8 @@ function RegisURIPage() {
         }
         router.push(orgKey && streamerKey ? `/app/${orgKey}/${streamerKey}/profile` : "/app");
       } else {
-        const errorText = await res.text();
-        if (res.status === 429) {
+        const errorText = getEdenErrorMessage(error, "");
+        if (status === 429) {
           toast.warning(
             lang.data.app.profile.get_started.reset_in.replace("{time}", ``),
             {
@@ -100,14 +98,13 @@ function RegisURIPage() {
           return;
         }
 
-        const res = await fetch(
-          getApiUrl(`/api/v1/profile/${encodeURIComponent(currentUriInputValue)}`),
-          { signal: controller.signal },
-        );
+        const { status } = await publicEden.v1
+          .profile({ uri: currentUriInputValue })
+          .get({ fetch: { signal: controller.signal } });
 
         if (!active) return;
 
-        if (res.status === 404) {
+        if (status === 404) {
           setIsRegistrable(true);
         } else {
           setIsRegistrable(false);

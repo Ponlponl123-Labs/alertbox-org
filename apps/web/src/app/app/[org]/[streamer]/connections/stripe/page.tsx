@@ -5,7 +5,7 @@ import { useUserContext } from "@/contexts/user";
 import { coreStore } from "@/hooks/store/core";
 import { Spinner } from "@/components/ui/spinner";
 import { Button } from "@/components/ui/button";
-import { getApiUrl } from "@/lib/api";
+import { eden } from "@/lib/eden";
 import { toast } from "@/components/custom-ui/toast";
 import { XIcon, CheckIcon, LinkBreakIcon } from "@phosphor-icons/react";
 import { Stripe } from "@thesvg/react";
@@ -19,7 +19,7 @@ import Image from "next/image";
 
 function StripePageContent() {
   const lang = useStore(coreStore, (state) => state.lang);
-  const { userInfo, logout, authFetch, activeOrg, activeStreamer } = useUserContext();
+  const { userInfo, logout, activeOrg, activeStreamer } = useUserContext();
   const router = useRouter();
   const routeParams = useParams();
   const params = useSearchParams();
@@ -52,18 +52,6 @@ function StripePageContent() {
   const safeOrg = isSafePathSegment(targetOrg) ? targetOrg : null;
   const safeStreamer = isSafePathSegment(targetStreamer) ? targetStreamer : null;
 
-  const connectionsEndpoint =
-    safeOrg && safeStreamer
-      ? getApiUrl(
-        `/api/v1/org/${encodeURIComponent(safeOrg)}/streamers/${encodeURIComponent(safeStreamer)}/integration`,
-      )
-      : "";
-  const stripeEndpoint =
-    safeOrg && safeStreamer
-      ? getApiUrl(
-        `/api/v1/org/${encodeURIComponent(safeOrg)}/streamers/${encodeURIComponent(safeStreamer)}/integration/stripe`,
-      )
-      : "";
   const backHref =
     safeOrg && safeStreamer
       ? `/app/${encodeURIComponent(safeOrg)}/${encodeURIComponent(safeStreamer)}/connections`
@@ -86,23 +74,18 @@ function StripePageContent() {
       };
     }
 
-    const targetEndpoint = `/api/v1/org/${encodeURIComponent(rawOrgId)}/streamers/${encodeURIComponent(rawStreamerId)}/connections/stripe`;
-
-    authFetch(getApiUrl(targetEndpoint), {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
+    eden.v1
+      .org({ orgId: String(rawOrgId) })
+      .streamers({ streamerId: String(rawStreamerId) })
+      .integration.stripe.post({
         code,
         state,
-        user_id,
-        account_id,
-        stripe_user_id,
-      }),
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to connect");
+        ...(user_id ? { user_id } : {}),
+        ...(account_id ? { account_id } : {}),
+        ...(stripe_user_id ? { stripe_user_id } : {}),
+      } as any)
+      .then(({ error }) => {
+        if (error) throw new Error("Failed to connect");
         setOauthStatus("success");
         timer = setTimeout(() => router.push(backHref), 2400);
       })
@@ -114,11 +97,11 @@ function StripePageContent() {
     return () => {
       if (timer) clearTimeout(timer);
     };
-  }, [code, state, router, userInfo, authFetch, backHref, activeOrg?.id, activeStreamer?.id, user_id, account_id, stripe_user_id]);
+  }, [code, state, router, userInfo, backHref, activeOrg?.id, activeStreamer?.id, user_id, account_id, stripe_user_id]);
 
   useEffect(() => {
-    if ((code && state) || !userInfo || !connectionsEndpoint) {
-      if (!code && !state && !connectionsEndpoint) {
+    if ((code && state) || !userInfo || !safeOrg || !safeStreamer) {
+      if (!code && !state && (!safeOrg || !safeStreamer)) {
         queueMicrotask(() => setIsLoading(false));
       }
       return;
@@ -129,18 +112,18 @@ function StripePageContent() {
       if (!controller.signal.aborted) setIsLoading(true);
     });
 
-    authFetch(connectionsEndpoint, { signal: controller.signal })
-      .then((res) => {
-        if (res.status === 401) {
+    eden.v1
+      .org({ orgId: safeOrg })
+      .streamers({ streamerId: safeStreamer })
+      .integration.get({ fetch: { signal: controller.signal } })
+      .then(({ data, error, status }) => {
+        if (controller.signal.aborted) return;
+        if (status === 401) {
           logout();
-          return null;
+          return;
         }
-        if (res.ok) return res.json() as Promise<Connections>;
-        throw new Error("Failed to fetch connections");
-      })
-      .then((data) => {
-        if (!controller.signal.aborted && data) {
-          setConnections(data);
+        if (!error && data) {
+          setConnections(data as unknown as Connections);
         }
       })
       .catch(() => { })
@@ -149,14 +132,18 @@ function StripePageContent() {
       });
 
     return () => controller.abort();
-  }, [code, state, logout, userInfo, authFetch, connectionsEndpoint]);
+  }, [code, state, logout, userInfo, safeOrg, safeStreamer]);
 
   const handleDisconnect = async () => {
-    if (!canManageIntegrations || !stripeEndpoint || isSaving) return;
+    if (!canManageIntegrations || !safeOrg || !safeStreamer || isSaving) return;
     setIsSaving(true);
     try {
-      const res = await authFetch(stripeEndpoint, { method: "DELETE" });
-      if (res.ok) {
+      const { error } = await eden.v1
+        .org({ orgId: safeOrg })
+        .streamers({ streamerId: safeStreamer })
+        .integration({ provider: "stripe" })
+        .delete();
+      if (!error) {
         toast.success(lang.data.app.connections.streamlabs_setup.success_disconnect);
         setConnections((prev) => (prev ? { ...prev, stripe: null } : null));
       } else {

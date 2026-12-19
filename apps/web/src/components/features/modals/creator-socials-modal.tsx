@@ -7,9 +7,9 @@ import { useStore } from "zustand";
 import { coreStore } from "@/hooks/store/core";
 import { formatI18n } from "@/lib/i18n";
 import { SOCIAL_PLATFORMS } from "@/consts/social";
-import { getApiUrl } from "@/lib/api";
+import { eden, getEdenErrorMessage } from "@/lib/eden";
 import { cn, getSocialUrl } from "@/lib/utils";
-import type { SocialLinkRecord, SocialPlatformKey } from "@/types/social.types";
+import type { SocialLinkRecord, SocialPlatformKey } from "@/types";
 import {
   SortableStack,
   SortableListGroup,
@@ -106,15 +106,8 @@ export function CreatorSocialsModal({
   const [newValue, setNewValue] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
 
-  const endpointUrl =
-    orgSegment && streamerSegment
-      ? getApiUrl(
-          `/api/v1/org/${encodeURIComponent(orgSegment)}/streamers/${encodeURIComponent(streamerSegment)}/socials`,
-        )
-      : "";
-
   useEffect(() => {
-    if (!open || !endpointUrl) return;
+    if (!open || !orgSegment || !streamerSegment) return;
     const controller = new AbortController();
 
     void (async () => {
@@ -124,11 +117,13 @@ export function CreatorSocialsModal({
         setItems(initialSocials.map(recordToDraft));
       }
       try {
-        const res = await authFetch(endpointUrl, { signal: controller.signal });
-        if (!res.ok || controller.signal.aborted) return;
-        const rows: SocialLinkRecord[] = await res.json();
+        const { data: rows, error } = await eden.v1
+          .org({ orgId: orgSegment })
+          .streamers({ streamerId: streamerSegment })
+          .socials.get({ fetch: { signal: controller.signal } });
+        if (error || controller.signal.aborted) return;
         if (!controller.signal.aborted && Array.isArray(rows)) {
-          setItems(rows.map(recordToDraft));
+          setItems((rows as unknown as SocialLinkRecord[]).map(recordToDraft));
         }
       } catch {
         // keep initialSocials state
@@ -138,7 +133,7 @@ export function CreatorSocialsModal({
     })();
 
     return () => controller.abort();
-  }, [open, endpointUrl, authFetch, initialSocials]);
+  }, [open, orgSegment, streamerSegment, initialSocials]);
 
   const getPlatformLabel = (key: SocialPlatformKey, fallback: string): string =>
     (sm as Record<string, string>)[key] || fallback;
@@ -202,7 +197,7 @@ export function CreatorSocialsModal({
   };
 
   const handleSave = async () => {
-    if (!endpointUrl || saving) return;
+    if (!orgSegment || !streamerSegment || saving) return;
     setSaving(true);
     setFormError(null);
     try {
@@ -216,21 +211,19 @@ export function CreatorSocialsModal({
         })),
       };
 
-      const res = await authFetch(endpointUrl, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      const { data: saved, error } = await eden.v1
+        .org({ orgId: orgSegment })
+        .streamers({ streamerId: streamerSegment })
+        .socials.put(payload as any);
 
-      if (!res.ok) {
-        const msg = await res.text().catch(() => "");
-        setFormError(msg || sm.save_failed);
-        toast.error(msg || sm.save_failed);
+      if (error || !saved) {
+        const msg = getEdenErrorMessage(error, sm.save_failed);
+        setFormError(msg);
+        toast.error(msg);
         return;
       }
 
-      const saved: SocialLinkRecord[] = await res.json();
-      onSaved(saved);
+      onSaved(saved as unknown as SocialLinkRecord[]);
       toast.success(sm.saved_toast);
       onOpenChange(false);
     } catch {

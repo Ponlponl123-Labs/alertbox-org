@@ -17,9 +17,9 @@ import {
 } from "@/consts/analytics";
 import { generateMockAnalytics } from "@/lib/analytics";
 import { formatCurrency } from "@/lib/formatters";
-import type { OrgAnalyticsData, Timeframe } from "@/types/analytics.types";
+import type { OrgAnalyticsData, Timeframe } from "@/types";
 
-export type { OrgAnalyticsData, Timeframe } from "@/types/analytics.types";
+export type { OrgAnalyticsData, Timeframe } from "@/types";
 export { formatCurrency } from "@/lib/formatters";
 
 const GlobeBars = dynamic(
@@ -43,8 +43,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import { useUserContext } from "@/contexts/user";
-import { getApiUrl } from "@/lib/api";
+import { eden } from "@/lib/eden";
 import {
   TrendUpIcon,
   SparkleIcon,
@@ -118,7 +117,6 @@ function OrgAnalyticsSkeleton() {
 }
 
 const OrgAnalytics = React.memo(function OrgAnalytics({ orgId }: { orgId?: string }) {
-  const { authFetch } = useUserContext();
   const lang = useStore(coreStore, (s) => s.lang);
   const oa = lang.data.components.org_analytics;
   const isDark = useStore(coreStore, (s) => s.isDark);
@@ -169,14 +167,15 @@ const OrgAnalytics = React.memo(function OrgAnalytics({ orgId }: { orgId?: strin
     if (!orgId || !requestKey) return;
     const controller = new AbortController();
 
-    authFetch(
-      getApiUrl(`/api/v1/org/${encodeURIComponent(orgId)}/transactions/analytics?timeframe=${encodeURIComponent(timeframe)}`),
-      { signal: controller.signal },
-    )
-      .then((res) => (res.ok ? res.json() : null))
-      .then((res: OrgAnalyticsData | null) => {
+    eden.v1
+      .org({ orgId })
+      .transactions.analytics.get({
+        query: { timeframe },
+        fetch: { signal: controller.signal },
+      })
+      .then(({ data: res, error }) => {
         if (controller.signal.aborted) return;
-        setData(res);
+        setData(!error && res ? (res as unknown as OrgAnalyticsData) : null);
       })
       .catch((err) => {
         if ((err as Error)?.name === "AbortError") return;
@@ -189,7 +188,7 @@ const OrgAnalytics = React.memo(function OrgAnalytics({ orgId }: { orgId?: strin
     return () => {
       controller.abort();
     };
-  }, [orgId, timeframe, requestKey, authFetch]);
+  }, [orgId, timeframe, requestKey]);
 
   const displayData = React.useMemo(() => {
     if (!data || data.totals.transactions === 0) {

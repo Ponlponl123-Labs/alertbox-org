@@ -2,7 +2,7 @@
 import React, { useEffect, useState, useMemo, useCallback } from "react";
 import { useParams } from "next/navigation";
 import { useUserContext } from "@/contexts/user";
-import { getApiUrl } from "@/lib/api";
+import { eden } from "@/lib/eden";
 import { Button } from "@/components/ui/button";
 import {
   MagnifyingGlassIcon,
@@ -104,7 +104,7 @@ function StreamerAuditRow({
 
   const { user: targetUser, loading: targetUserLoading } = useTinyUser(
     authFetch,
-    getApiUrl(""),
+    "",
     orgTarget,
     targetUserId,
     isExpanded,
@@ -112,7 +112,7 @@ function StreamerAuditRow({
 
   const { streamer: targetStreamer, loading: targetStreamerLoading } = useTinyStreamer(
     authFetch,
-    getApiUrl(""),
+    "",
     orgTarget,
     targetStreamerId,
     isExpanded,
@@ -280,18 +280,15 @@ export default function StreamerAuditPage() {
 
       setLoading(true);
 
-      authFetch(
-        getApiUrl(
-          `/api/v1/org/${encodeURIComponent(orgTarget)}/streamers/${encodeURIComponent(streamerTarget)}/audit`,
-        ),
-        { signal: controller.signal },
-      )
-        .then((r) => (r.ok ? r.json() : null))
-        .then((data) => {
-          if (controller.signal.aborted) return;
-          if (data && Array.isArray(data.logs)) {
-            setLogs(data.logs);
-            streamerAuditCache.set(cacheKey, data.logs);
+      eden.v1
+        .org({ orgId: orgTarget })
+        .streamers({ streamerId: streamerTarget })
+        .audit.get({ fetch: { signal: controller.signal } })
+        .then(({ data, error }) => {
+          if (controller.signal.aborted || error || !data) return;
+          if (Array.isArray(data.logs)) {
+            setLogs(data.logs as unknown as AuditLogItem[]);
+            streamerAuditCache.set(cacheKey, data.logs as unknown as AuditLogItem[]);
           }
         })
         .catch((err) => {
@@ -302,7 +299,7 @@ export default function StreamerAuditPage() {
           if (!controller.signal.aborted) setLoading(false);
         });
     },
-    [orgTarget, streamerTarget, authFetch, userInfo?.id],
+    [orgTarget, streamerTarget, userInfo?.id],
   );
 
   useEffect(() => {

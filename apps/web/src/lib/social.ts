@@ -1,5 +1,5 @@
 import { SOCIAL_PLATFORMS } from "@/consts/social";
-import type { SocialItem, SocialLinkRecord, SocialsInput } from "@/types/social.types";
+import type { SocialItem, SocialLinkRecord, SocialsInput } from "@/types";
 import { getSocialUrl } from "@/lib/utils";
 
 const PLATFORM_BY_KEY = new Map(SOCIAL_PLATFORMS.map((p) => [p.key as string, p]));

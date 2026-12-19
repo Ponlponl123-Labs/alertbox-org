@@ -2,7 +2,7 @@
 import React, { useEffect, useState, useMemo, useCallback } from "react";
 import { useParams } from "next/navigation";
 import { useUserContext } from "@/contexts/user";
-import { getApiUrl } from "@/lib/api";
+import { eden, getEdenErrorMessage } from "@/lib/eden";
 import { Button } from "@/components/ui/button";
 import { Input } from "react-smooth-input";
 import {
@@ -140,13 +140,12 @@ export default function OrgMembersPage() {
     const controller = new AbortController();
     membersAbortRef.current = controller;
 
-    authFetch(getApiUrl(`/api/v1/org/${encodeURIComponent(orgTarget)}/members`), {
-      signal: controller.signal,
-    })
-      .then((r) => (r.ok ? r.json() : []))
-      .then((data) => {
-        if (!controller.signal.aborted && Array.isArray(data)) {
-          setMembers(data);
+    eden.v1
+      .org({ orgId: orgTarget })
+      .members.get({ fetch: { signal: controller.signal } })
+      .then(({ data, error }) => {
+        if (!controller.signal.aborted && !error && Array.isArray(data)) {
+          setMembers(data as unknown as OrgMemberData[]);
         }
       })
       .catch((err) => {
@@ -156,7 +155,7 @@ export default function OrgMembersPage() {
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
       });
-  }, [orgTarget, authFetch]);
+  }, [orgTarget]);
 
   useEffect(() => {
     fetchMembers();
@@ -319,16 +318,12 @@ export default function OrgMembersPage() {
         streamerAssignments: finalAssignments,
       };
 
-      const res = await authFetch(
-        getApiUrl(`/api/v1/org/${orgTarget}/members/${managingMember.id}`),
-        {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        },
-      );
+      const { error } = await eden.v1
+        .org({ orgId: orgTarget })
+        .members({ memberId: managingMember.id })
+        .patch(payload as any);
 
-      if (res.ok) {
+      if (!error) {
         setMembers((prev) =>
           prev.map((m) =>
             m.id === managingMember.id
@@ -349,8 +344,7 @@ export default function OrgMembersPage() {
         toast.success(om.toasts.saved);
         setManagingMember(null);
       } else {
-        const msg = await res.text();
-        toast.error(msg || om.toasts.update_failed);
+        toast.error(getEdenErrorMessage(error, om.toasts.update_failed));
       }
     } catch {
       toast.error(om.toasts.update_network);
@@ -366,20 +360,16 @@ export default function OrgMembersPage() {
 
     setIsCheckingEmail(true);
     try {
-      const res = await authFetch(getApiUrl(`/api/v1/org/${orgTarget}/invites/lookup`), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: cleanEmail }),
-      });
+      const { data, error } = await eden.v1
+        .org({ orgId: orgTarget })
+        .invites.lookup.post({ email: cleanEmail });
 
-      if (res.ok) {
-        const data = await res.json();
-        setVerifiedTargetUser(data);
+      if (!error && data) {
+        setVerifiedTargetUser(data as unknown as VerifiedTargetUser);
         setInviteDirection(1);
         setInviteStep(2);
       } else {
-        const msg = await res.text();
-        toast.error(msg || om.toasts.user_not_found);
+        toast.error(getEdenErrorMessage(error, om.toasts.user_not_found));
       }
     } catch {
       toast.error(om.toasts.verify_network);
@@ -398,24 +388,20 @@ export default function OrgMembersPage() {
     setIsInviting(true);
 
     try {
-      const res = await authFetch(getApiUrl(`/api/v1/org/${orgTarget}/invites`), {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: inviteEmail.trim(), role: inviteRole }),
-      });
-      if (res.ok) {
-        const data = await res.json();
+      const { data, error } = await eden.v1
+        .org({ orgId: orgTarget })
+        .invites.post({ email: inviteEmail.trim(), role: inviteRole as any });
+      if (!error && data) {
         setInviteDirection(1);
         setCreatedInviteCode({
           code: data.code,
           email: data.email,
           role: data.role,
-          expiresAt: data.expiresAt,
+          expiresAt: String(data.expiresAt),
         });
         toast.success(om.toasts.invite_created);
       } else {
-        const msg = await res.text();
-        toast.error(msg || om.toasts.invite_failed);
+        toast.error(getEdenErrorMessage(error, om.toasts.invite_failed));
       }
     } catch {
       toast.error(om.toasts.invite_network);
@@ -454,11 +440,11 @@ export default function OrgMembersPage() {
     }
     setIsDeleting(true);
     try {
-      const res = await authFetch(
-        getApiUrl(`/api/v1/org/${orgTarget}/members/${deletingMember.id}`),
-        { method: "DELETE" },
-      );
-      if (res.ok) {
+      const { error } = await eden.v1
+        .org({ orgId: orgTarget })
+        .members({ memberId: deletingMember.id })
+        .delete();
+      if (!error) {
         setMembers((prev) => prev.filter((m) => m.id !== deletingMember.id));
         toast.success(om.toasts.removed);
         setDeletingMember(null);

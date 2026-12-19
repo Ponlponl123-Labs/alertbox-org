@@ -1,16 +1,7 @@
 import type { SOCIAL_PLATFORMS } from "@/consts/social";
+import type { SocialLinkRecord } from "./api";
 
 export type SocialPlatformKey = (typeof SOCIAL_PLATFORMS)[number]["key"];
-
-export interface SocialLinkRecord {
-  id: string;
-  platform: number;
-  platformName: string;
-  label: string | null;
-  value: string;
-  sortOrder: number;
-  disabledAt?: string | null;
-}
 
 export interface SocialItem {
   id?: string;

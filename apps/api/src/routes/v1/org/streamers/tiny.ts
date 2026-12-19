@@ -89,14 +89,6 @@ export async function getTinyStreamer(streamerIdStr: string, orgId: bigint): Pro
     };
 
     await redis.redis.setex(cacheKey, 86400, JSON.stringify(result));
-    try {
-      await redis.redis.hset(orgStreamersKey, numericId.toString(), JSON.stringify(result));
-    } catch (err: any) {
-      if (err?.message?.includes("WRONGTYPE")) {
-        await redis.redis.del(orgStreamersKey).catch(() => { });
-        await redis.redis.hset(orgStreamersKey, numericId.toString(), JSON.stringify(result)).catch(() => { });
-      }
-    }
     return result;
   } catch {
     return null;
@@ -119,6 +111,7 @@ export const endpoint = new Elysia()
         return "Streamer channel not found";
       }
 
+      set.headers["cache-control"] = "private, max-age=60";
       return tiny;
     },
     {

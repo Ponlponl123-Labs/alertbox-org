@@ -37,7 +37,7 @@ import { EyeOff } from "@/components/animate-ui/icons/hugeicons/eye-off";
 import { toast } from "@/components/custom-ui/toast";
 import PublicProfileClient from "@/app/[username]/PublicProfileClient";
 import HoldButton from "@/components/HoldButton";
-import { getApiUrl } from "@/lib/api";
+import { eden, getEdenErrorMessage } from "@/lib/eden";
 import { hexColorToNumber, numberToHexColor } from "@/lib/color";
 import { formatI18n } from "@/lib/i18n";
 import { hasPermission, canAccessStreamer, isOrgOwnerOrAdmin } from "@/lib/rbac";
@@ -64,7 +64,7 @@ function Page() {
   const router = useRouter();
   const lang = useStore(coreStore, (state) => state.lang);
   const routeParams = useParams();
-  const { patchStreamer, authFetch, activeOrg, activeStreamer, removeStreamer } = useUserContext();
+  const { patchStreamer, activeOrg, activeStreamer, removeStreamer } = useUserContext();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSavingColor, setIsSavingColor] = useState(false);
@@ -100,34 +100,22 @@ function Page() {
   const canDeleteStreamer =
     isOwnerOrAdmin || hasPermission(activeOrg?.permissions, OrgPerm.STREAMER_DELETE);
 
-  const encodedOrg = targetOrg ? encodeURIComponent(targetOrg) : "";
-  const encodedStreamerName = currentStreamer?.name ? encodeURIComponent(currentStreamer.name) : "";
-
-  const streamerPatchEndpoint =
-    encodedOrg && encodedStreamerName
-      ? getApiUrl(`/api/v1/org/${encodedOrg}/streamers/${encodedStreamerName}`)
-      : "";
-
-  const streamerPublishEndpoint =
-    encodedOrg && encodedStreamerName
-      ? getApiUrl(`/api/v1/org/${encodedOrg}/streamers/${encodedStreamerName}/publish`)
-      : "";
+  const streamerName = currentStreamer?.name || "";
 
   const handleCommitAccentColor = useCallback(
     async (nextHex: string) => {
-      if (!canEditProfile || !streamerPatchEndpoint || !currentStreamer) return;
+      if (!canEditProfile || !targetOrg || !streamerName || !currentStreamer) return;
       const numericColor = hexColorToNumber(nextHex);
       if (numericColor === currentStreamer.accentColor) return;
 
       setIsSavingColor(true);
       try {
-        const res = await authFetch(streamerPatchEndpoint, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ accentColor: nextHex }),
-        });
+        const { error } = await eden.v1
+          .org({ orgId: targetOrg })
+          .streamers({ streamerId: streamerName })
+          .patch({ accentColor: nextHex });
 
-        if (res.ok) {
+        if (!error) {
           patchStreamer(currentStreamer.id, { accentColor: numericColor });
         } else {
           toast.error(lang.data.app.account.error);
@@ -138,17 +126,20 @@ function Page() {
         setIsSavingColor(false);
       }
     },
-    [authFetch, canEditProfile, currentStreamer, lang.data.app.account, patchStreamer, streamerPatchEndpoint],
+    [canEditProfile, currentStreamer, lang.data.app.account, patchStreamer, streamerName, targetOrg],
   );
 
   const isUriCooldown = useUriCooldown(currentStreamer?.uriCooldownEnd);
 
   const handlePublish = async () => {
-    if (!canEditProfile || !streamerPublishEndpoint || !currentStreamer || isSubmitting) return;
+    if (!canEditProfile || !targetOrg || !streamerName || !currentStreamer || isSubmitting) return;
     setIsSubmitting(true);
     try {
-      const res = await authFetch(streamerPublishEndpoint, { method: "POST" });
-      if (res.ok) {
+      const { error } = await eden.v1
+        .org({ orgId: targetOrg })
+        .streamers({ streamerId: streamerName })
+        .publish.post();
+      if (!error) {
         patchStreamer(currentStreamer.id, { publishedAt: new Date().toISOString() });
         toast.success(lang.data.app.profile.toasts.published);
       }
@@ -160,11 +151,14 @@ function Page() {
   };
 
   const handleUnpublish = async () => {
-    if (!canEditProfile || !streamerPublishEndpoint || !currentStreamer || isSubmitting) return;
+    if (!canEditProfile || !targetOrg || !streamerName || !currentStreamer || isSubmitting) return;
     setIsSubmitting(true);
     try {
-      const res = await authFetch(streamerPublishEndpoint, { method: "DELETE" });
-      if (res.ok) {
+      const { error } = await eden.v1
+        .org({ orgId: targetOrg })
+        .streamers({ streamerId: streamerName })
+        .publish.delete();
+      if (!error) {
         patchStreamer(currentStreamer.id, { publishedAt: null });
         toast.success(lang.data.app.profile.toasts.unpublished);
       }
@@ -178,7 +172,8 @@ function Page() {
   const handleDeleteStreamer = async () => {
     if (
       !canDeleteStreamer ||
-      !encodedOrg ||
+      !targetOrg ||
+      !streamerName ||
       !currentStreamer ||
       isDeleting ||
       confirmHandle !== currentStreamer.name
@@ -187,11 +182,11 @@ function Page() {
     }
     setIsDeleting(true);
     try {
-      const res = await authFetch(
-        getApiUrl(`/api/v1/org/${encodedOrg}/streamers/${encodedStreamerName}`),
-        { method: "DELETE" },
-      );
-      if (res.ok) {
+      const { error } = await eden.v1
+        .org({ orgId: targetOrg })
+        .streamers({ streamerId: streamerName })
+        .delete();
+      if (!error) {
         removeStreamer(currentStreamer.id);
         toast.success(
           formatI18n(lang.data.app.profile.toasts.deleted, {
@@ -201,8 +196,7 @@ function Page() {
         setIsDeleteOpen(false);
         router.push(`/app/${targetOrg}/streamers`);
       } else {
-        const msg = await res.text();
-        toast.error(msg || lang.data.app.profile.toasts.delete_failed);
+        toast.error(getEdenErrorMessage(error, lang.data.app.profile.toasts.delete_failed));
       }
     } catch {
       toast.error(lang.data.app.profile.toasts.delete_network);

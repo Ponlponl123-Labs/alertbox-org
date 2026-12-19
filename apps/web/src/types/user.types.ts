@@ -1,4 +1,4 @@
-import type { SocialLinkRecord } from "@/types/social.types";
+import type { SocialLinkRecord } from "./api";
 
 export interface Organization {
   id: string;

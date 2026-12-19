@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { sql } from "kysely";
 import { redis } from "@/core/redis";
 import { orgInviteAcceptResponseSchema } from "../../schemas";
+import { checkRateLimit } from "@/utils/rate-limit";
 
 export const endpoint = new Elysia()
   .use(auth)
@@ -11,6 +12,12 @@ export const endpoint = new Elysia()
     "/accept",
     async ({ getAuthenticatedUser, body, set }) => {
       const user = await getAuthenticatedUser({ id: true, email: true });
+      const rl = await checkRateLimit(`invite-accept:${String(user.data.id)}`, 10, 60);
+      if (!rl.allowed) {
+        set.status = 429;
+        set.headers["retry-after"] = String(rl.retryAfterSec);
+        return "Too many attempts. Please wait a minute.";
+      }
       const code = String(body.code ?? "").trim();
       if (!code) {
         set.status = "Bad Request";
@@ -130,6 +137,7 @@ export const endpoint = new Elysia()
         400: t.String({ description: "Bad Request: Invalid, expired, or superseded invitation code" }),
         401: t.String({ description: "Unauthorized: Missing authentication token" }),
         403: t.String({ description: "Forbidden: Code was issued to a different email address" }),
+        429: t.String({ description: "Too Many Requests" }),
       },
     },
   )

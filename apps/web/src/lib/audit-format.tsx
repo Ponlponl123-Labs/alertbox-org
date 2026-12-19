@@ -1322,7 +1322,7 @@ export function AuditExpandedRowContent({
   targetId: string | null;
   payload?: unknown;
   createdAt: string;
-  ipAddress?: string;
+  ipAddress?: string | null;
   targetUser?: TinyUser | null;
   targetUserLoading?: boolean;
   targetStreamer?: TinyStreamer | null;

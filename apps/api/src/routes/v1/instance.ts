@@ -5,6 +5,7 @@ export const instanceEndpoint = new Elysia({ prefix: "/instance" })
   .get(
     "/",
     ({ set }) => {
+      set.headers["cache-control"] = "public, max-age=300, s-maxage=3600";
       if (isAlertboxProduction()) {
         set.status = 200;
         return "OK";

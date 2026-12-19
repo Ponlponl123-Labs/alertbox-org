@@ -18,24 +18,22 @@ import { coreStore } from "@/hooks/store/core";
 import { TrashIcon, WarningOctagonIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { useStore } from "zustand";
-import { getApiUrl } from "@/lib/api";
+import { eden } from "@/lib/eden";
 import { toast } from "@/components/custom-ui/toast";
 import { motion } from "motion/react";
 import HoldButton from "@/components/HoldButton";
 
 function Page() {
   const lang = useStore(coreStore, (state) => state.lang);
-  const { userInfo, logout, authFetch } = useUserContext();
+  const { userInfo, logout } = useUserContext();
   const [isDeleting, setIsDeleting] = useState(false);
 
   const handleDelete = async () => {
     if (!userInfo || !userInfo.id || isDeleting) return;
     setIsDeleting(true);
     try {
-      const r = await authFetch(getApiUrl("/api/v1/me"), {
-        method: "DELETE",
-      });
-      if (r.status === 401 || r.ok) {
+      const { error, status } = await eden.v1.me.delete();
+      if (status === 401 || !error) {
         logout();
         return;
       }

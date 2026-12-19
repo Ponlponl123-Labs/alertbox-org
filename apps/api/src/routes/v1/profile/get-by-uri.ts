@@ -1,13 +1,22 @@
 import Elysia, { t } from "elysia";
 import { Streamer } from "@/classes/streamer";
 import { isValidUri } from "@/utils/regex";
+import { checkRateLimit } from "@/utils/rate-limit";
 
 /**
  * GET endpoint to check if a specific URI exists/has an owner.
  */
 export const endpoint = new Elysia().get(
   "/:uri",
-  async ({ params, set }) => {
+  async ({ params, set, request }) => {
+    const ip = (request as any)._clientIp || "unknown";
+    const rl = await checkRateLimit(`uri-check:${ip}`, 60, 60);
+    if (!rl.allowed) {
+      set.status = 429;
+      set.headers["retry-after"] = String(rl.retryAfterSec);
+      return "Too Many Requests";
+    }
+
     const parsedUri = String(params.uri ?? "")
       .trim()
       .toLowerCase();
@@ -15,6 +24,7 @@ export const endpoint = new Elysia().get(
       set.status = "Bad Request";
       return "Bad Request";
     }
+    set.headers["cache-control"] = "public, max-age=15, s-maxage=30";
     if (await Streamer.getURIOwner(parsedUri)) return "OK";
     set.status = "Not Found";
     return "Not Found";
@@ -40,9 +50,17 @@ export const endpoint = new Elysia().get(
         description: "Handle exists and is owned by a creator.",
         examples: ["OK"],
       }),
+      400: t.String({
+        description: "Malformed URI parameter.",
+        examples: ["Bad Request"],
+      }),
       404: t.String({
         description: "Handle does not exist or is unclaimed.",
         examples: ["Not Found"],
+      }),
+      429: t.String({
+        description: "Rate limit exceeded.",
+        examples: ["Too Many Requests"],
       }),
     },
   },

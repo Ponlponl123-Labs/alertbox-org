@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { getCookie } from "cookies-next/client";
 import { getApiUrl } from "@/lib/api";
-import { safeDecodeBase64 } from "@/lib/security";
+import { eden } from "@/lib/eden";
 
 export type WsStatus = "connected" | "connecting" | "disconnected";
 
@@ -55,12 +54,10 @@ export function useAuthenticatedWebSocket({
       return;
     }
 
-    const rawCookie = getCookie("USRSS");
-    const decodedToken = safeDecodeBase64(rawCookie ? String(rawCookie) : null);
-
     let ws: WebSocket | null = null;
     let pingInterval: ReturnType<typeof setInterval> | null = null;
     let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+    let ticketController: AbortController | null = null;
     let disposed = false;
     let attempts = 0;
 
@@ -73,9 +70,23 @@ export function useAuthenticatedWebSocket({
         clearTimeout(reconnectTimer);
         reconnectTimer = null;
       }
+      if (ticketController) {
+        ticketController.abort();
+        ticketController = null;
+      }
     };
 
-    const connect = () => {
+    const scheduleReconnect = () => {
+      if (disposed || attempts >= maxRetries) return;
+      const baseDelay = Math.min(30000, 1000 * 2 ** attempts);
+      const jitter = Math.random() * 500;
+      attempts += 1;
+      reconnectTimer = setTimeout(() => {
+        void connect();
+      }, baseDelay + jitter);
+    };
+
+    const connect = async () => {
       if (disposed) return;
       if (typeof document !== "undefined" && document.hidden) return;
       if (typeof navigator !== "undefined" && !navigator.onLine) {
@@ -84,9 +95,35 @@ export function useAuthenticatedWebSocket({
       }
 
       setStatus("connecting");
+
+      ticketController?.abort();
+      ticketController = new AbortController();
+      let ticket = "";
+      try {
+        const { data, error, status: httpStatus } = await eden.v1.auth["ws-ticket"].post(undefined, {
+          fetch: { signal: ticketController.signal },
+        });
+        if (disposed) return;
+        if (httpStatus === 401 || httpStatus === 403) {
+          setStatus("disconnected");
+          return;
+        }
+        if (error || !data?.ticket) {
+          setStatus("disconnected");
+          scheduleReconnect();
+          return;
+        }
+        ticket = data.ticket;
+      } catch {
+        if (disposed) return;
+        setStatus("disconnected");
+        scheduleReconnect();
+        return;
+      }
+
+      if (disposed) return;
       const { protocol, host } = buildWsBaseUrl();
-      const query = decodedToken ? `?token=${encodeURIComponent(decodedToken)}` : "";
-      const wsUrl = `${protocol}//${host}${wsPath}${query}`;
+      const wsUrl = `${protocol}//${host}${wsPath}?ticket=${encodeURIComponent(ticket)}`;
 
       try {
         ws = new WebSocket(wsUrl);
@@ -128,11 +165,7 @@ export function useAuthenticatedWebSocket({
         if (disposed) return;
         setStatus("disconnected");
         if (AUTH_CLOSE_CODES.has(event.code)) return;
-        if (attempts >= maxRetries) return;
-        const baseDelay = Math.min(30000, 1000 * 2 ** attempts);
-        const jitter = Math.random() * 500;
-        attempts += 1;
-        reconnectTimer = setTimeout(connect, baseDelay + jitter);
+        scheduleReconnect();
       };
     };
 

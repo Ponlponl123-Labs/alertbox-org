@@ -31,7 +31,7 @@ import { Input } from "react-smooth-input";
 import { Connections } from "@/types/user.types";
 import { Spinner } from "@/components/ui/spinner";
 import Link from "next/link";
-import { getApiUrl } from "@/lib/api";
+import { eden } from "@/lib/eden";
 import { validateOAuthRedirectUrl } from "@/lib/security";
 import { toast } from "@/components/custom-ui/toast";
 import { useUserContext } from "@/contexts/user";
@@ -75,7 +75,7 @@ export default function Connection({
   setConnections,
 }: ConnectionProps) {
   const lang = useStore(coreStore, (state) => state.lang);
-  const { authFetch, activeOrg, activeStreamer } = useUserContext();
+  const { activeOrg, activeStreamer } = useUserContext();
   const [isLoading, setIsLoading] = useState(false);
   const [isReadMoreOpen, setIsReadMoreOpen] = useState(false);
   const [showDisconnectDialog, setShowDisconnectDialog] = useState(false);
@@ -108,7 +108,19 @@ export default function Connection({
   const [username, setUsername] = useState(initialUsername);
   const [currentSecret, setCurrentSecret] = useState(initialSecret);
 
+  const parseEndpoint = (endpoint: string) => {
+    const match = /\/org\/([^/]+)\/streamers\/([^/]+)\/integration\/([^/?]+)/.exec(endpoint);
+    if (!match) return null;
+    return {
+      orgId: decodeURIComponent(match[1]),
+      streamerId: decodeURIComponent(match[2]),
+      provider: decodeURIComponent(match[3]),
+    };
+  };
+
   const toggleDisabled = async (nextDisabled: boolean) => {
+    const parsed = parseEndpoint(api_endpoint);
+    if (!parsed) return;
     setIsLoading(true);
     setConnections((prev) => {
       if (!prev) return prev;
@@ -122,12 +134,12 @@ export default function Connection({
     });
 
     try {
-      const r = await authFetch(getApiUrl(api_endpoint), {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ disabled: nextDisabled }),
-      });
-      if (!r.ok) {
+      const { error } = await eden.v1
+        .org({ orgId: parsed.orgId })
+        .streamers({ streamerId: parsed.streamerId })
+        .integration({ provider: parsed.provider })
+        .patch({ disabled: nextDisabled });
+      if (error) {
         setConnections((prev) => {
           if (!prev) return prev;
           return {
@@ -156,24 +168,20 @@ export default function Connection({
   };
 
   const update = async (endpoint: string, key: string) => {
-    if (readOnly || isLoading) return;
+    const parsed = parseEndpoint(endpoint);
+    if (readOnly || isLoading || !parsed) return;
     setIsLoading(true);
     try {
-      const headers: Record<string, string> = {};
-      let body: string;
-      if (isUserSecretFlow) {
-        headers["Content-Type"] = "application/json";
-        body = JSON.stringify({ username, secret: currentSecret });
-      } else {
-        body = currentSecret || "";
-      }
+      const body = isUserSecretFlow
+        ? { username, secret: currentSecret }
+        : (currentSecret || "");
 
-      const r = await authFetch(getApiUrl(endpoint), {
-        method: "POST",
-        headers,
-        body,
-      });
-      if (r.ok) {
+      const { error } = await eden.v1
+        .org({ orgId: parsed.orgId })
+        .streamers({ streamerId: parsed.streamerId })
+        .integration({ provider: parsed.provider })
+        .post(body as any);
+      if (!error) {
         setConnections((prev) => {
           if (!prev) return prev;
           const newSecretVal = isUserSecretFlow
@@ -199,13 +207,16 @@ export default function Connection({
   };
 
   const disconnect = async (endpoint: string, key: string) => {
-    if (readOnly || isLoading) return;
+    const parsed = parseEndpoint(endpoint);
+    if (readOnly || isLoading || !parsed) return;
     setIsLoading(true);
     try {
-      const r = await authFetch(getApiUrl(endpoint), {
-        method: "DELETE",
-      });
-      if (r.ok) {
+      const { error } = await eden.v1
+        .org({ orgId: parsed.orgId })
+        .streamers({ streamerId: parsed.streamerId })
+        .integration({ provider: parsed.provider })
+        .delete();
+      if (!error) {
         setConnections((prev) => {
           if (!prev) return prev;
           const updatedDisabled = { ...prev.disabled };
@@ -421,17 +432,22 @@ export default function Connection({
               className="h-max w-full p-3 rounded-lg text-xs font-medium border-0"
               onClick={async () => {
                 if (readOnly || isLoading) return;
+                const parsed = parseEndpoint(api_endpoint);
+                if (!parsed) return;
                 setIsLoading(true);
                 try {
-                  const r = await authFetch(getApiUrl(api_endpoint + "/oauth2"), {
-                    method: "GET",
-                  });
-                  if (!r.ok) {
+                  const integrationApi = eden.v1
+                    .org({ orgId: parsed.orgId })
+                    .streamers({ streamerId: parsed.streamerId }).integration;
+                  const { data: oauth2Link, error } =
+                    parsed.provider === "stripe"
+                      ? await integrationApi.stripe.oauth2.get()
+                      : await integrationApi.streamlabs.oauth2.get();
+                  if (error || typeof oauth2Link !== "string") {
                     toast.error(lang.data.app.connections.toasts.oauth_init_failed);
                     setIsLoading(false);
                     return;
                   }
-                  const oauth2Link = await r.text();
                   const safeUrl = validateOAuthRedirectUrl(oauth2Link);
                   if (!safeUrl) {
                     toast.error(lang.data.app.connections.toasts.oauth_untrusted_url);

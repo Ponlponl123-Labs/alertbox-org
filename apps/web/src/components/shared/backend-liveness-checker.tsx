@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { coreStore, SystemStatus } from "@/hooks/store/core";
-import { getApiUrl } from "@/lib/api";
+import { publicEden } from "@/lib/eden";
 import { isSelfHosted } from "@/lib/instance";
 import { isSafeHostname } from "@/lib/security";
 import {
@@ -65,8 +65,8 @@ export default function BackendLivenessChecker() {
 
       let isAlive = false;
       try {
-        const res = await fetch(getApiUrl("/api/health"), { signal });
-        isAlive = res.ok;
+        const { error } = await publicEden.health.get({ fetch: { signal } });
+        isAlive = !error;
       } catch {
         isAlive = false;
       }

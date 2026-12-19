@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { getActiveSocials } from "@/lib/social";
-import type { SocialLinksProps } from "@/types/social.types";
+import type { SocialLinksProps } from "@/types";
 
 export { SOCIAL_PLATFORMS } from "@/consts/social";
 export { getActiveSocials } from "@/lib/social";
@@ -13,7 +13,7 @@ export type {
   SocialItem,
   SocialsInput,
   SocialLinksProps,
-} from "@/types/social.types";
+} from "@/types";
 
 export function SocialLinks({
   socials,
