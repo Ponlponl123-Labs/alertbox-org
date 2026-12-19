@@ -3,7 +3,7 @@ import { Me } from "@/classes/me";
 import type { AuthenticatedMe } from "@/classes/me";
 import type { PureUser, UserSelect } from "@/types/me.types";
 import { extractRequestTokenWithSource } from "@/utils/security/bearer-token";
-import { isAllowedOrigin } from "@/utils/security/security";
+import { isAllowedAuthOrigin } from "@/utils/security/security";
 import { ip } from "elysia-ip";
 import { basicUserSelect } from "@/consts/session";
 import { VIOLATION_BLOCK_LEVEL } from "@/consts/violation";
@@ -47,11 +47,14 @@ export const auth = new Elysia({ name: "auth" })
       if (!token) {
         throw new BadRequestError("Bad Request");
       }
-      if (source === "cookie" && MUTATION_METHODS.has(request.method)) {
-        const sourceOrigin = headers.origin || headers.referer;
+      if (source === "cookie") {
+        const origin = headers.origin;
+        const referer = headers.referer;
         if (
-          headers["sec-fetch-site"] === "cross-site" ||
-          (sourceOrigin && !isAllowedOrigin(sourceOrigin))
+          (origin && !isAllowedAuthOrigin(origin)) ||
+          (MUTATION_METHODS.has(request.method) &&
+            (headers["sec-fetch-site"] === "cross-site" ||
+              (referer && !isAllowedAuthOrigin(referer))))
         ) {
           throw new UnauthorizedError("Invalid origin");
         }

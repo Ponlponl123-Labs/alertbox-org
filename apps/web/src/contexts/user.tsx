@@ -10,7 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { setCookie, getCookie, deleteCookie } from "cookies-next/client";
+import { deleteCookie } from "cookies-next/client";
 import { getDiscordRedirectUri } from "@/lib/api/endpoint";
 import {
   abortInFlightOrgRequests,
@@ -18,12 +18,10 @@ import {
   createApiClient,
   eden,
   edenFetch,
-  publicEden,
   setOnUnauthorizedHandler,
 } from "@/lib/api/eden";
 import { checkIsAlertboxProduction, isSelfHosted } from "@/lib/api/instance";
 import { clearAllClientCaches } from "@/lib/api/lru-cache";
-import { isHttpsRuntime, safeDecodeBase64 } from "@/lib/security/security";
 
 import { useStore } from "zustand";
 import { orgStore, selectActiveOrg, selectActiveStreamer } from "@/stores/org";
@@ -73,16 +71,6 @@ const userContext = createContext<UserContext>({
   authFetch: async () => new Response(),
   isSelfHosted: true,
 });
-
-function getRawTokenFromCookie(rawCookie: unknown): string | null {
-  if (!rawCookie) return null;
-  const decoded = safeDecodeBase64(String(rawCookie));
-  if (!decoded) {
-    deleteCookie("USRSS", { path: "/" });
-    return null;
-  }
-  return decoded;
-}
 
 export const UserContextProvider = ({ children }: { children: ReactNode }) => {
   const [userInfo, setUserInfo] = useState<UserContext["userInfo"]>(null);
@@ -200,24 +188,16 @@ export const UserContextProvider = ({ children }: { children: ReactNode }) => {
   const login = useCallback(
     async (code: string): Promise<boolean> => {
       try {
-        const { data, error } = await publicEden.v1.auth.discord.post({
+        const { error } = await eden.v1.auth.discord.post({
           code,
           redirect_uri: getDiscordRedirectUri(),
         });
 
-        if (!error && typeof data === "string") {
-          const token = data.trim();
-          if (token) {
-            setCookie("USRSS", btoa(token), {
-              maxAge: 2 * 60 * 60 * 24,
-              path: "/",
-              sameSite: "lax",
-              secure: isHttpsRuntime(),
-            });
-            await fetchMe(token);
-            setIsAuthLoading(false);
-            return true;
-          }
+        if (!error) {
+          deleteCookie("USRSS", { path: "/" });
+          const ok = await fetchMe();
+          setIsAuthLoading(false);
+          return ok;
         }
 
         return false;
@@ -231,13 +211,10 @@ export const UserContextProvider = ({ children }: { children: ReactNode }) => {
   const logout = useCallback(async () => {
     let ok = false;
     try {
-      const token = getRawTokenFromCookie(getCookie("USRSS"));
-      if (token) {
-        const { error } = await createApiClient(token).v1.auth.delete(undefined, {
-          fetch: { signal: AbortSignal.timeout(5000) },
-        });
-        ok = !error;
-      }
+      const { error } = await eden.v1.auth.delete(undefined, {
+        fetch: { signal: AbortSignal.timeout(5000) },
+      });
+      ok = !error;
     } catch {
       ok = false;
     } finally {
@@ -263,9 +240,8 @@ export const UserContextProvider = ({ children }: { children: ReactNode }) => {
 
     (async () => {
       try {
-        const token = getRawTokenFromCookie(getCookie("USRSS"));
-        if (!token) return;
-        await fetchMe(token, controller.signal);
+        deleteCookie("USRSS", { path: "/" });
+        await fetchMe(undefined, controller.signal);
       } finally {
         if (!controller.signal.aborted) {
           setIsAuthLoading(false);
@@ -284,9 +260,7 @@ export const UserContextProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const refreshUserInfo = useCallback(async () => {
-    const token = getRawTokenFromCookie(getCookie("USRSS"));
-    if (!token) return;
-    await fetchMe(token);
+    await fetchMe();
   }, [fetchMe]);
 
   const removeStreamer = useCallback((streamerId: string) => {

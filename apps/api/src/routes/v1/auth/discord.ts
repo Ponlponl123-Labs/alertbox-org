@@ -3,7 +3,7 @@ import Elysia, { t } from "elysia";
 import { Me } from "@/classes/me";
 import { ip } from "elysia-ip";
 import { exchange_code, get_me, revoke_access_token } from "@/utils/integrations/discord";
-import { isAllowedOrigin } from "@/utils/security/security";
+import { isAllowedAuthOrigin } from "@/utils/security/security";
 import { buildSessionCookieHeader } from "@/utils/security/bearer-token";
 import { checkRateLimit } from "@/utils/security/rate-limit";
 
@@ -24,7 +24,7 @@ const endpoint = new Elysia().use(ip({ headersFirst: true })).post(
       }
     })();
 
-    if (!redirectUrl || !isAllowedOrigin(redirectUrl.origin)) {
+    if (!redirectUrl || !isAllowedAuthOrigin(redirectUrl.origin)) {
       set.status = "Bad Request";
       return "Invalid or unauthorized redirect_uri";
     }
@@ -75,7 +75,7 @@ const endpoint = new Elysia().use(ip({ headersFirst: true })).post(
     set.headers["Set-Cookie"] = buildSessionCookieHeader(session);
     set.headers["Cache-Control"] = "no-store";
     void revoke_access_token(access_token.token);
-    return session;
+    return "OK";
   },
   {
     detail: {

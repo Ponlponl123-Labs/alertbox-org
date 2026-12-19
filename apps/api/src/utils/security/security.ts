@@ -39,22 +39,25 @@ const getDevAllowedHosts = (): Set<string> => {
 
 let cachedDevHosts: Set<string> | null = null;
 
+const isDevAllowedUrl = (url: URL): boolean => {
+  if (!isDev) return false;
+  const devAllowed = process.env.DEV_ALLOWED_HOST;
+  if (devAllowed === "*") return true;
+  if (devAllowed !== "false" && isPrivateHost(url.hostname)) return true;
+  if (devAllowed !== "false" && url.protocol === "https:" && url.hostname.endsWith(".devtunnels.ms")) return true;
+  if (!cachedDevHosts) cachedDevHosts = getDevAllowedHosts();
+  return cachedDevHosts.has(url.hostname);
+};
+
 /**
- * Validates whether an Origin or redirect_uri origin is authorized.
+ * Validates whether an Origin is allowed for public CORS requests (includes tip-to.me).
  * Uses strict URL parsing to prevent ReDoS and subdomain spoofing.
  */
 export function isAllowedOrigin(originStr: string | null | undefined): boolean {
   if (!originStr || typeof originStr !== "string") return false;
   try {
     const url = new URL(originStr);
-    if (isDev) {
-      const devAllowed = process.env.DEV_ALLOWED_HOST;
-      if (devAllowed === "*") return true;
-      if (devAllowed !== "false" && isPrivateHost(url.hostname)) return true;
-      if (devAllowed !== "false" && url.protocol === "https:" && url.hostname.endsWith(".devtunnels.ms")) return true;
-      if (!cachedDevHosts) cachedDevHosts = getDevAllowedHosts();
-      if (cachedDevHosts.has(url.hostname)) return true;
-    }
+    if (isDevAllowedUrl(url)) return true;
     if (url.protocol !== "https:") return false;
     const host = url.hostname.toLowerCase();
     return (
@@ -63,6 +66,24 @@ export function isAllowedOrigin(originStr: string | null | undefined): boolean {
       host === "tip-to.me" ||
       host.endsWith(".tip-to.me")
     );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Validates whether an Origin or OAuth redirect_uri is authorized for authenticated
+ * session cookies, CSRF checks, and authenticated WebSockets.
+ * Strictly scoped to alertbox.org and api.alertbox.org (excludes tip-to.me).
+ */
+export function isAllowedAuthOrigin(originStr: string | null | undefined): boolean {
+  if (!originStr || typeof originStr !== "string") return false;
+  try {
+    const url = new URL(originStr);
+    if (isDevAllowedUrl(url)) return true;
+    if (url.protocol !== "https:") return false;
+    const host = url.hostname.toLowerCase();
+    return host === "alertbox.org" || host === "api.alertbox.org";
   } catch {
     return false;
   }

@@ -1,12 +1,11 @@
 import { treaty } from "@elysiajs/eden";
 import type { App } from "@alertbox/api/types";
-import { deleteCookie, getCookie } from "cookies-next/client";
 import { orgStore, selectActiveOrg, selectActiveStreamer } from "@/stores/org";
 import { getApiOrigin, resolveApiEndpoint } from "./endpoint";
-import { isTrustedApiUrl, safeDecodeBase64 } from "../security/security";
+import { isTrustedApiUrl } from "../security/security";
 
 const FETCH_CREDENTIALS: RequestCredentials | undefined =
-  process.env.NEXT_PUBLIC_USE_COOKIE_AUTH === "true" ? "include" : undefined;
+  process.env.NEXT_PUBLIC_USE_COOKIE_AUTH === "false" ? undefined : "include";
 
 const DEFAULT_TIMEOUT_MS = 15_000;
 const RETRYABLE_STATUSES = new Set([502, 503, 504]);
@@ -55,18 +54,6 @@ function toResponse(buf: BufferedResponse): Response {
     statusText: buf.statusText,
     headers: buf.headers,
   });
-}
-
-function getAuthHeaderFromCookie(): string | null {
-  if (typeof window === "undefined") return null;
-  const raw = getCookie("USRSS");
-  if (!raw) return null;
-  const decoded = safeDecodeBase64(String(raw));
-  if (!decoded) {
-    deleteCookie("USRSS", { path: "/" });
-    return null;
-  }
-  return `Bearer ${decoded}`;
 }
 
 function resolveRequestUrl(input: RequestInfo | URL): string {
@@ -170,11 +157,8 @@ export function createSecureFetcher(options: SecureFetcherOptions = {}): typeof 
     let streamerId = "";
 
     if (authenticated) {
-      if (!headers.has("authorization")) {
-        const authHeader = token ? `Bearer ${token}` : getAuthHeaderFromCookie();
-        if (authHeader) {
-          headers.set("authorization", authHeader);
-        }
+      if (token && !headers.has("authorization")) {
+        headers.set("authorization", `Bearer ${token}`);
       }
 
       if (typeof window !== "undefined") {
@@ -201,7 +185,7 @@ export function createSecureFetcher(options: SecureFetcherOptions = {}): typeof 
         throw new DOMException("Aborted", "AbortError");
       }
 
-      const authTag = authenticated ? (headers.get("authorization") ? "a" : "n") : "p";
+      const authTag = authenticated ? (headers.get("authorization") ? "b" : "c") : "p";
       const key = `${authTag}::${url}::${orgId}::${streamerId}`;
       let entry = inFlightGetRequests.get(key);
       if (entry?.controller.signal.aborted) {

@@ -372,7 +372,7 @@ export class Me<T extends Pick<FullUserData, "id"> = SelectedUserData<typeof bas
       return this.load(tokenAuth.userId, select);
     }
 
-    const strictIp = process.env.STRICT_SESSION_IP === "true";
+    const strictIp = process.env.STRICT_SESSION_IP !== "false";
     const isLoopback = (addr: string) =>
       addr === "127.0.0.1" ||
       addr === "::1" ||

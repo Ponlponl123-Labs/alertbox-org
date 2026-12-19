@@ -22,10 +22,12 @@ describe("Eden Treaty Secure Transport Layer", () => {
     );
   });
 
-  it("attaches Bearer token on authenticated requests and strips auth on public requests", async () => {
+  it("attaches Bearer token on explicit token override, sends credentials: include on cookie auth, and strips auth on public requests", async () => {
     const seenHeaders: Array<string | null> = [];
+    const seenCredentials: Array<RequestCredentials | undefined> = [];
     const mockFetch = (async (_url: RequestInfo | URL, init?: RequestInit) => {
       seenHeaders.push(new Headers(init?.headers).get("authorization"));
+      seenCredentials.push(init?.credentials);
       return new Response(JSON.stringify({ ok: true }), { status: 200 });
     }) as typeof fetch;
 
@@ -34,15 +36,21 @@ describe("Eden Treaty Secure Transport Layer", () => {
       token: "my-session-token",
       baseFetch: mockFetch,
     });
+    const cookieFetcher = createSecureFetcher({
+      authenticated: true,
+      baseFetch: mockFetch,
+    });
     const pubFetcher = createSecureFetcher({
       authenticated: false,
       baseFetch: mockFetch,
     });
 
     await authFetcher(getApiUrl("/v1/me"));
+    await cookieFetcher(getApiUrl("/v1/me"));
     await pubFetcher(getApiUrl("/v1/instance"));
 
-    expect(seenHeaders).toEqual(["Bearer my-session-token", null]);
+    expect(seenHeaders).toEqual(["Bearer my-session-token", null, null]);
+    expect(seenCredentials).toEqual(["include", "include", undefined]);
   });
 
   it("deduplicates concurrent identical GET requests and clones response bodies", async () => {

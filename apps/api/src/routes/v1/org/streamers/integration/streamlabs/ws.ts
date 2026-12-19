@@ -2,7 +2,7 @@ import Elysia, { t } from "elysia";
 import { extractRequestToken } from "@/utils/security/bearer-token";
 import { Me } from "@/classes/me";
 import { ip } from "elysia-ip";
-import { isAllowedOrigin } from "@/utils/security/security";
+import { isAllowedAuthOrigin } from "@/utils/security/security";
 import { authorizeStreamer } from "@/core/org";
 import { OrgPerm, StreamerPerm } from "@/consts/permission";
 import { integrationParamsSchema } from "../common";
@@ -27,7 +27,7 @@ export const wsEndpoint = new Elysia()
       try {
         const hdrs = ws.data.headers as Record<string, string | undefined>;
         const origin = hdrs["origin"];
-        if (origin && !isAllowedOrigin(origin)) {
+        if (origin && !isAllowedAuthOrigin(origin)) {
           ws.send(JSON.stringify({ type: "error", code: "FORBIDDEN_ORIGIN", message: "Forbidden origin" }));
           ws.close(4003, "Forbidden origin");
           return;

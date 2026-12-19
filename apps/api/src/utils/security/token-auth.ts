@@ -23,7 +23,7 @@ export async function verifyTokenAndRevocation(
     if (!clientIp || !isIpHashMatch(payload.ipHash, clientIp)) {
       return null;
     }
-  } else if (process.env.STRICT_SESSION_IP === "true") {
+  } else if (process.env.STRICT_SESSION_IP !== "false") {
     return null;
   }
 

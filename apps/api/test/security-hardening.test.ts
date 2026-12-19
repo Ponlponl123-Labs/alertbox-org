@@ -14,6 +14,9 @@ import { checkRateLimit } from "../src/utils/security/rate-limit";
 import { endpoint as integrationEndpoint } from "../src/routes/v1/org/streamers/integration";
 import { endpoint as wsTicketEndpoint } from "../src/routes/v1/auth/ws-ticket";
 import { auth, UnauthorizedError, BadRequestError } from "../src/core/auth";
+import { isAllowedAuthOrigin, isAllowedOrigin } from "../src/utils/security/security";
+import { mintToken } from "../src/utils/security/token";
+import { verifyTokenAndRevocation } from "../src/utils/security/token-auth";
 
 describe("Backend Security Hardening & Pagination", () => {
   it("extracts Bearer and USRSS cookie tokens cleanly and builds env-aware Set-Cookie", () => {
@@ -181,5 +184,42 @@ describe("Backend Security Hardening & Pagination", () => {
       }),
     );
     expect(csrfCrossSite.status).toBe(401);
+
+    const csrfTipToMe = await testApp.handle(
+      new Request("http://localhost/ws-ticket", {
+        method: "POST",
+        headers: {
+          cookie: "USRSS=dummy_cookie_token",
+          origin: "https://tip-to.me",
+        },
+      }),
+    );
+    expect(csrfTipToMe.status).toBe(401);
+  });
+
+  it("scopes isAllowedAuthOrigin strictly to alertbox.org and api.alertbox.org (excludes tip-to.me)", () => {
+    expect(isAllowedAuthOrigin("https://alertbox.org")).toBe(true);
+    expect(isAllowedAuthOrigin("https://api.alertbox.org")).toBe(true);
+    expect(isAllowedAuthOrigin("https://tip-to.me")).toBe(false);
+    expect(isAllowedAuthOrigin("https://sub.tip-to.me")).toBe(false);
+    expect(isAllowedAuthOrigin("https://sub.alertbox.org")).toBe(false);
+    expect(isAllowedAuthOrigin("http://alertbox.org")).toBe(false);
+    expect(isAllowedOrigin("https://tip-to.me")).toBe(true);
+  });
+
+  it("defaults STRICT_SESSION_IP to true and rejects non-IP-bound tokens", async () => {
+    const orig = process.env.STRICT_SESSION_IP;
+    try {
+      delete process.env.STRICT_SESSION_IP;
+      const nonIpToken = mintToken({
+        userId: 77n,
+        version: 1,
+        expiresAt: Math.floor(Date.now() / 1000) + 3600,
+      });
+      expect(await verifyTokenAndRevocation(nonIpToken, "203.0.113.10")).toBeNull();
+    } finally {
+      if (orig === undefined) delete process.env.STRICT_SESSION_IP;
+      else process.env.STRICT_SESSION_IP = orig;
+    }
   });
 });
