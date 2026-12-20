@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # Stage 1: Merged workspace install + API types + Next.js build
-FROM oven/bun:1.3.14-slim AS builder
+FROM oven/bun:1.4.5-slim AS builder
 WORKDIR /app
 
 COPY package.json bun.lock ./

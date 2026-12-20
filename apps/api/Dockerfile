@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # Stage 1: Install workspace deps & compile standalone binary
-FROM oven/bun:1.3.14-slim AS build
+FROM oven/bun:1.4.5-slim AS build
 WORKDIR /app
 
 COPY package.json bun.lock ./
@@ -15,7 +15,7 @@ RUN mkdir -p dist && \
     bun build --compile --minify-whitespace --minify-syntax --target bun ./src/index.ts --outfile ./dist/server
 
 # Stage 2: Minimal runtime
-FROM oven/bun:1.3.14-slim AS release
+FROM oven/bun:1.4.5-slim AS release
 
 ENV NODE_ENV=production
 ENV HOME=/home/bun
