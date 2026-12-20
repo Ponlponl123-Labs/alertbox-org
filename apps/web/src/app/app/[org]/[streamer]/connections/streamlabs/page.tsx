@@ -517,7 +517,7 @@ function StreamlabsPageContent() {
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full mx-auto max-w-384 px-12 pt-12 flex flex-col items-center justify-center min-h-[70vh] flex-1 font-sans select-none"
+        className="w-full mx-auto max-w-384 px-4 pt-6 sm:px-8 sm:pt-10 lg:px-12 lg:pt-12 flex flex-col items-center justify-center min-h-[70vh] flex-1 font-sans select-none"
       >
         <div className="w-full max-w-md p-8 flex flex-col items-center text-center gap-5">
           <div className="flex items-center justify-center gap-4">
@@ -615,7 +615,7 @@ function StreamlabsPageContent() {
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="w-full mx-auto max-w-384 px-12 pt-12 pb-12 flex flex-col gap-6 z-10 min-h-0 flex-1 font-sans"
+      className="w-full mx-auto max-w-384 px-4 pt-6 sm:px-8 sm:pt-10 lg:px-12 lg:pt-12 pb-12 flex flex-col gap-6 z-10 min-h-0 flex-1 font-sans"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">

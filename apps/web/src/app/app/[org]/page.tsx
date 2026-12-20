@@ -123,7 +123,7 @@ export default function OrgOverviewPage({ demo, setName }: { demo?: boolean, set
         <motion.div
           initial={skipInitial ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="w-full mx-auto max-w-384 px-12 pt-12 flex flex-col gap-1 z-10"
+          className="w-full mx-auto max-w-384 px-4 pt-6 sm:px-8 sm:pt-10 lg:px-12 lg:pt-12 flex flex-col gap-1 z-10"
         >
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between **:font-heading gap-4">
             <div className="w-full">
@@ -187,7 +187,7 @@ export default function OrgOverviewPage({ demo, setName }: { demo?: boolean, set
           <OrgAnalytics orgId={demo ? "" : activeOrg?.id || activeOrg?.slug} />
         </motion.div>
 
-        <div className="flex flex-col gap-3 w-full mx-auto max-w-384 px-12 pb-12 mt-6">
+        <div className="flex flex-col gap-3 w-full mx-auto max-w-384 px-4 pb-6 sm:px-8 sm:pb-8 lg:px-12 lg:pb-12 mt-6">
           <div className="flex items-center justify-between bg-card rounded-xl p-5">
             <div className="flex flex-col gap-1">
               <h2 className="text-xl font-medium">{lang.data.common.channels}</h2>

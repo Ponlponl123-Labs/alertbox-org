@@ -22,7 +22,7 @@ export default function OrgBillingPage() {
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="w-full mx-auto max-w-384 px-12 pt-12 flex flex-col gap-6 z-10"
+      className="w-full mx-auto max-w-384 px-4 pt-6 sm:px-8 sm:pt-10 lg:px-12 lg:pt-12 flex flex-col gap-6 z-10"
     >
       <div>
         <div className="flex items-center gap-2 text-primary font-semibold text-xs tracking-wider uppercase">

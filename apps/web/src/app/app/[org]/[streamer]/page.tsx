@@ -138,7 +138,7 @@ export default function StreamerDashboardPage() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, pointerEvents: "none" }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full mx-auto max-w-7xl px-12 pt-12 flex flex-col gap-1 z-10"
+          className="w-full mx-auto max-w-7xl px-4 pt-6 sm:px-8 sm:pt-10 lg:px-12 lg:pt-12 flex flex-col gap-1 z-10"
         >
           <div className={cn(
             "flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5"

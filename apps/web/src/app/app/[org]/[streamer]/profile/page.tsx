@@ -309,7 +309,7 @@ function Page() {
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0, marginLeft: isLayoutSidepanelOpen?300:0 }}
-        className="w-full max-xl:ml-0! max-w-384 px-12 pt-12 flex flex-col gap-6 z-10 min-h-0 flex-1"
+        className="w-full max-xl:ml-0! max-w-384 px-4 pt-6 sm:px-8 sm:pt-10 lg:px-12 lg:pt-12 flex flex-col gap-6 z-10 min-h-0 flex-1"
       >
         <header className="flex flex-col gap-4 -mb-3">
           <div className="flex flex-col gap-1 min-w-0">

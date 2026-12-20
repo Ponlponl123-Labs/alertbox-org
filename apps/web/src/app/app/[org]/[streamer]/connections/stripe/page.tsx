@@ -214,7 +214,7 @@ function StripePageContent() {
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="w-full mx-auto max-w-384 px-12 pt-12 flex flex-col gap-6 z-10 min-h-0 flex-1"
+      className="w-full mx-auto max-w-384 px-4 pt-6 sm:px-8 sm:pt-10 lg:px-12 lg:pt-12 flex flex-col gap-6 z-10 min-h-0 flex-1"
     >
       <div className="flex items-center w-full justify-between gap-4 mb-8 font-sans">
         <div>

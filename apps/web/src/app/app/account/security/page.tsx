@@ -112,7 +112,7 @@ function Page() {
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="mx-auto w-full px-12 pt-12 flex flex-1 flex-col items-center text-center gap-6 z-10"
+      className="mx-auto w-full px-4 pt-6 sm:px-8 sm:pt-10 lg:px-12 lg:pt-12 flex flex-1 flex-col items-center text-center gap-6 z-10"
     >
       <div className="flex flex-col items-center mt-auto">
         {hasViolations ? (

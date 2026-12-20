@@ -145,7 +145,7 @@ function RegisURIPage() {
     <motion.div
       initial={{ opacity: 0, y: 6, filter: "blur(3px)" }}
       animate={{ opacity: 1, y: 0, filter: "blur(0)" }}
-      className="w-full mx-auto max-w-384 min-h-0 flex-1 p-12 pb-0 flex flex-col gap-6 z-10"
+      className="w-full mx-auto max-w-384 min-h-0 flex-1 px-4 pt-6 sm:px-8 sm:pt-10 lg:px-12 lg:pt-12 pb-0 flex flex-col gap-6 z-10"
     >
       <div className="w-full text-center flex flex-col items-center justify-center min-h-0 bg-foreground/5 py-12 rounded-4xl flex-1 border-2 border-dashed border-foreground/10">
         <div className="flex items-center justify-center mx-auto mb-6">

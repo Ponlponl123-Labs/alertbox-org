@@ -204,7 +204,7 @@ function Page() {
           </motion.div>
         </AnimatePresence>
       )}
-      <div className="w-full max-w-384 mx-auto px-12 pt-12 flex flex-col gap-6 z-10 max-sm:mt-6">
+      <div className="w-full max-w-384 mx-auto px-4 pt-6 sm:px-8 sm:pt-10 lg:px-12 lg:pt-12 flex flex-col gap-6 z-10 max-sm:mt-6">
         <div>
           <p className="text-sm text-muted-foreground font-sans mt-0.5 max-sm:hidden">
             {lang.data.app.account.subtitle}

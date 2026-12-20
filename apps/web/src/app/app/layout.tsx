@@ -7,7 +7,7 @@ import AppSidebar from "@/components/layout/app-sidebar";
 import { motion, useScroll, useTransform } from "motion/react";
 import { clamp, cn } from "@/lib/utils";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { GithubLogoIcon, HandHeartIcon } from "@phosphor-icons/react/dist/ssr";
+import { GithubLogoIcon, HandHeartIcon, ListIcon } from "@phosphor-icons/react/dist/ssr";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import Link from "next/link";
@@ -37,23 +37,23 @@ import { LanguageSwitcher, ViolationAlertBanner } from "@/components/shared";
 import { eden, getEdenErrorMessage } from "@/lib/api/eden";
 import { toast } from "@/components/custom-ui/toast";
 
-export const AppFooter = React.memo(function AppFooter() {
+const AppFooter = React.memo(function AppFooter() {
   const lang = useStore(coreStore, (state) => state.lang);
 
   return (
-    <footer className="flex flex-col sm:flex-row items-center gap-2 opacity-30 p-4 sm:p-6 lg:p-12 select-none">
-      <div className="flex flex-col justify-start max-sm:items-center gap-1">
+    <footer className="flex flex-col sm:flex-row md:items-center gap-2 opacity-30 p-4 sm:p-6 lg:p-12 select-none w-full min-w-0">
+      <div className="flex flex-col justify-start max-sm:items-center gap-1 min-w-0">
         <div className="inline-flex gap-2">
-          <HandHeartIcon size={22} weight="fill" className="text-foreground" />
+          <HandHeartIcon size={22} weight="fill" className="text-foreground shrink-0" />
           <span className="text-sm font-semibold font-sans">
             AlertBox<span className="text-xs opacity-60 ml-0.5 font-light tracking-wider">.org</span>
           </span>
         </div>
-        <span className="text-xs font-light opacity-50">
+        <span className="text-xs font-light opacity-50 max-sm:text-center">
           {lang.data.footer.author}
         </span>
       </div>
-      <div className="flex flex-1 gap-2 justify-end">
+      <div className="flex flex-wrap flex-1 gap-2 justify-center sm:justify-end w-full sm:w-auto min-w-0">
         <Link href={"https://law.ponlponl123.com/tos"} target="_blank" rel="noopener noreferrer">
           <Button size={"xs"} variant="ghost" className={"rounded-lg h-full"}>
             {lang.data.footer.links.legal.tos}
@@ -87,8 +87,10 @@ function AppLayout({ children }: { children: React.ReactNode }) {
     scrollareaRef.current = node;
     setHasScrollarea(Boolean(node));
   }, []);
-  const { userInfo, isAuthLoading } = useUserContext();
+  const { userInfo, isAuthLoading, activeOrg, activeStreamer, isOrgMode } = useUserContext();
   const lang = useStore(coreStore, (state) => state.lang);
+  const isSidebarHiddenOnMobile = useStore(coreStore, (state) => state.isSidebarHiddenOnMobile);
+  const setSidebarHiddenOnMobile = useStore(coreStore, (state) => state.setSidebarHiddenOnMobile);
   const switchingTo = useStore(orgStore, (state) => state.switchingTo);
   const organizations = useStore(orgStore, (state) => state.organizations);
   const pathname = usePathname();
@@ -197,6 +199,33 @@ function AppLayout({ children }: { children: React.ReactNode }) {
         transition={{ duration: 0.18 }}
       >
         {userInfo && <ViolationAlertBanner />}
+        {userInfo && (
+          <header className="md:hidden shrink-0 flex items-center gap-2 px-3 h-12 bg-sidebar border-b border-border/60 select-none z-20">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="size-8 rounded-lg shrink-0"
+              onClick={() => setSidebarHiddenOnMobile(!isSidebarHiddenOnMobile)}
+              aria-label={lang.data.common.aria.toggle_sidebar}
+            >
+              <ListIcon size={20} weight="bold" />
+            </Button>
+            <Link href="/app" className="flex items-center gap-2 min-w-0 shrink-0">
+              <HandHeartIcon size={20} weight="fill" className="text-foreground shrink-0" />
+              <span className="text-sm font-medium font-sans whitespace-nowrap">
+                AlertBox Creator
+              </span>
+            </Link>
+            {(activeStreamer || activeOrg) && (
+              <span className="ml-auto text-xs text-muted-foreground truncate min-w-0 pl-2">
+                {!isOrgMode && activeStreamer
+                  ? activeStreamer.displayName || activeStreamer.name
+                  : activeOrg?.name}
+              </span>
+            )}
+          </header>
+        )}
         {!userInfo && !pathname.startsWith("/app/login/") ? (
           isAuthLoading ? (
             <div className="flex-1 flex items-center justify-center min-h-[60dvh]">
@@ -208,7 +237,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
         ) : (
           <ScrollArea
             ref={setScrollarea}
-            className={"h-[calc(100dvh-var(--status-banner-height,0px)-var(--violation-banner-height,0px)-8px)] flex-1 flex flex-col relative m-1 ml-0 rounded-sm border border-border bg-background"}
+            className="h-[calc(100dvh-var(--status-banner-height,0px)-var(--violation-banner-height,0px)-8px)] max-md:h-[calc(100dvh-var(--status-banner-height,0px)-var(--violation-banner-height,0px)-3rem)] flex-1 flex flex-col relative m-1 ml-0 max-md:m-0 max-md:rounded-none max-md:border-0 rounded-sm border border-border bg-background"
           >
             <PageTransition
               contained
