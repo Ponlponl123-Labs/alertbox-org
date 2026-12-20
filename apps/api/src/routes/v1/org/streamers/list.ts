@@ -271,6 +271,7 @@ export const endpoint = new Elysia()
         uriCooldownEnd: streamer.uriCooldownEnd,
         publishedAt: streamer.publishedAt,
         accentColor: streamer.accentColor,
+        layoutId: streamer.layoutId,
         ...extractLegacySocialFields(socials),
         socials,
         widgets: widgets.map((w) => {

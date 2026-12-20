@@ -6,6 +6,8 @@ import { safeDecodeURIComponent } from "@/lib/security/security";
 import PublicProfileClient, { PublicProfileData } from "./PublicProfileClient";
 import Footer from "./footer";
 
+export const dynamic = "force-dynamic";
+
 type Props = {
   params: Promise<{ username: string }>;
 };

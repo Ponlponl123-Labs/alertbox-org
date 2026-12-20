@@ -179,6 +179,10 @@ export const endpoint = new Elysia()
         data.accentColor = body.accentColor === null ? null : typeof body.accentColor === "number" ? body.accentColor : hexColorToNumber(body.accentColor);
       }
 
+      if (body.layoutId !== undefined) {
+        data.layoutId = body.layoutId;
+      }
+
       if (body.isPublished !== undefined || body.published !== undefined) {
         const shouldPublish = body.isPublished ?? body.published;
         data.publishedAt = shouldPublish ? new Date() : null;
@@ -214,16 +218,12 @@ export const endpoint = new Elysia()
           avatar: updated.avatar,
           banner: updated.banner,
           accentColor: updated.accentColor,
+          layoutId: updated.layoutId,
           uri: updated.uri,
           publishedAt: updated.publishedAt,
         },
         members.map((m) => BigInt(m.userId)),
       );
-
-      await Promise.all([
-        redis.redis.del(`streamer:${String(streamerId)}:public_details`),
-        redis.redis.del(`streamer:${String(streamerId)}:info`),
-      ]);
 
       await logOrgAudit({
         orgId,
@@ -256,6 +256,7 @@ export const endpoint = new Elysia()
         avatar: updated.avatar,
         banner: updated.banner,
         accentColor: updated.accentColor,
+        layoutId: updated.layoutId,
       };
     },
     {
@@ -270,6 +271,7 @@ export const endpoint = new Elysia()
         displayName: t.Optional(t.String({ minLength: 1, maxLength: 64, description: "Public display name", examples: ["Creator One"] })),
         bio: t.Optional(t.Nullable(t.String({ maxLength: 1000, description: "Creator bio text" }))),
         accentColor: t.Optional(t.Nullable(t.Union([t.String({ description: "Hex color e.g. #7c3aed" }), t.Number({ description: "Color integer value" })]))),
+        layoutId: t.Optional(t.Integer({ minimum: 0, maximum: 2, description: "Public profile layout preset ID (0 = Classic, 1 = Modern, 2 = Spotlight Alt)" })),
         avatar: t.Optional(
           t.Nullable(
             t.File({

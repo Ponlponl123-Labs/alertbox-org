@@ -13,6 +13,7 @@ import {
   replaceSocialLinks,
   updateSocialLink,
 } from "@/classes/social";
+import { extractLegacySocialFields } from "@/utils/data/social";
 import { streamerParamsSchema, standardErrors } from "./schemas";
 
 const socialPlatformInputSchema = t.Union([
@@ -36,16 +37,35 @@ const socialItemParamsSchema = t.Object({
   socialId: t.String({ description: "Social link numeric ID" }),
 });
 
-async function invalidateStreamerSocialCaches(orgId: bigint, streamerId: bigint) {
+async function invalidateStreamerSocialCaches(_orgId: bigint, streamerId: bigint) {
   const sid = String(streamerId);
-  await redis.redis
-    .del(
-      `streamer:${sid}:socials`,
-      `streamer:${sid}:public_details`,
-      `streamer:${sid}:info`,
-      `org:${String(orgId)}:streamers`,
-    )
-    .catch(() => {});
+  const socials = await listSocialLinks(SocialOwnerType.STREAMER, streamerId).catch(() => null);
+  if (!socials) return;
+
+  const patch = { ...extractLegacySocialFields(socials), socials };
+  await Promise.all([
+    redis.redis.setex(`streamer:${sid}:socials`, 3600, JSON.stringify(socials)).catch(() => {}),
+    (async () => {
+      const pubKey = `streamer:${sid}:public_details`;
+      const cached = await redis.redis.get(pubKey).catch(() => null);
+      if (!cached) return;
+      try {
+        await redis.redis.setex(pubKey, 3600, JSON.stringify({ ...JSON.parse(cached), ...patch }));
+      } catch {
+        await redis.redis.del(pubKey).catch(() => {});
+      }
+    })(),
+    (async () => {
+      const infoKey = `streamer:${sid}:info`;
+      const cached = await redis.redis.get(infoKey).catch(() => null);
+      if (!cached) return;
+      try {
+        await redis.redis.setex(infoKey, 3600, JSON.stringify({ ...JSON.parse(cached), ...patch }));
+      } catch {
+        await redis.redis.del(infoKey).catch(() => {});
+      }
+    })(),
+  ]);
 }
 
 async function enforceSocialWriteRateLimit(userId: bigint | string, set: any): Promise<string | null> {

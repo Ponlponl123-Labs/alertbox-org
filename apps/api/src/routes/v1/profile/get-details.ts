@@ -13,7 +13,7 @@ import { isValidUri } from "@/utils/data/regex";
 export const endpoint = new Elysia().get(
   "/:uri/details",
   async ({ params, set }) => {
-    set.headers["cache-control"] = "public, max-age=30, s-maxage=60, stale-while-revalidate=300";
+    set.headers["cache-control"] = "no-cache";
 
     const parsedUri = String(params.uri ?? "")
       .trim()

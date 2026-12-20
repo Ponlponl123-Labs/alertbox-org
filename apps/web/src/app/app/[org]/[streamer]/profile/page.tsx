@@ -46,21 +46,9 @@ import { OrgPerm, StreamerPerm } from "@/consts/domain/permission";
 import { coreStore } from "@/stores/core";
 import { useUriCooldown } from "@/hooks/use-uri-cooldown";
 import { useUserContext } from "@/contexts/user";
-import { AnimatePresence, motion } from "motion/react"
-import {
-  Tabs,
-  TabsContent,
-  TabsContents,
-  TabsHighlight,
-  TabsHighlightItem,
-  TabsList,
-  TabsTrigger,
-} from "@/components/animate-ui/primitives/animate/tabs";
-import { UserRound } from "@/components/animate-ui/icons/hugeicons/user-round";
+import { motion } from "motion/react";
 import { LayoutDashboard } from "@/components/animate-ui/icons/hugeicons/layout-dashboard";
-import { LayoutIcon } from "@phosphor-icons/react/dist/icons/Layout";
-import { CaretLeftIcon } from "@phosphor-icons/react/dist/icons/CaretLeft";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { LayoutSidepanel } from "./layout-sidepanel";
 
 const ACCENT_PRESETS = [
   { value: "#6366f1", label: "Indigo" },
@@ -82,6 +70,7 @@ function Page() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSavingColor, setIsSavingColor] = useState(false);
+  const [isSavingLayout, setIsSavingLayout] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [confirmHandle, setConfirmHandle] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
@@ -94,6 +83,7 @@ function Page() {
     ? numberToHexColor(currentStreamer.accentColor)
     : "#6366f1";
   const [accentColor, setAccentColor] = useState(savedAccentHex);
+  const [layoutId, setLayoutId] = useState<number>(currentStreamer?.layoutId ?? 0);
 
   const prevStreamerIdRef = useRef(currentStreamer?.id);
   useEffect(() => {
@@ -102,6 +92,7 @@ function Page() {
       setAccentColor(
         currentStreamer.accentColor ? numberToHexColor(currentStreamer.accentColor) : "#6366f1",
       );
+      setLayoutId(currentStreamer.layoutId ?? 0);
     }
   }, [currentStreamer]);
 
@@ -142,6 +133,36 @@ function Page() {
       }
     },
     [canEditProfile, currentStreamer, lang.data.app.account, patchStreamer, streamerName, targetOrg],
+  );
+
+  const handleSelectLayout = useCallback(
+    async (nextLayoutId: number) => {
+      if (!canEditProfile || !targetOrg || !streamerName || !currentStreamer) return;
+      if (nextLayoutId === layoutId) return;
+
+      const prevLayoutId = layoutId;
+      setLayoutId(nextLayoutId);
+      setIsSavingLayout(true);
+      try {
+        const { error } = await eden.v1
+          .org({ orgId: targetOrg })
+          .streamers({ streamerId: streamerName })
+          .patch({ layoutId: nextLayoutId });
+
+        if (!error) {
+          patchStreamer(currentStreamer.id, { layoutId: nextLayoutId });
+        } else {
+          setLayoutId(prevLayoutId);
+          toast.error(lang.data.app.account.error);
+        }
+      } catch {
+        setLayoutId(prevLayoutId);
+        toast.error(lang.data.app.account.fatal);
+      } finally {
+        setIsSavingLayout(false);
+      }
+    },
+    [canEditProfile, currentStreamer, lang.data.app.account, layoutId, patchStreamer, streamerName, targetOrg],
   );
 
   const isUriCooldown = useUriCooldown(currentStreamer?.uriCooldownEnd);
@@ -221,33 +242,22 @@ function Page() {
   };
 
   const previewData = currentStreamer
-    ? { ...currentStreamer, accentColor: hexColorToNumber(accentColor) }
+    ? { ...currentStreamer, accentColor: hexColorToNumber(accentColor), layoutId }
     : null;
 
   return (
     <div className="relative w-full h-full flex justify-center gap-3">
-      <AnimatePresence mode="wait">
-        {
-          isLayoutSidepanelOpen &&
-          <motion.div
-            initial={{ opacity: 0, marginLeft: -300 }}
-            animate={{ opacity: 1, marginLeft: 0 }}
-            exit={{ opacity: 0, marginLeft: -300 }}
-            className="flex flex-col w-72 overflow-hidden h-[calc(100dvh-8px-var(--status-banner-height,0))] fixed top-1 left-0 md:left-54 z-20 rounded-sm bg-sidebar border border-border/70"
-          >
-            <div className="flex w-full p-3 bg-card border-b items-center h-max gap-2 font-medium text-base">
-              <LayoutIcon size={24} />
-              <h1>Layout</h1>
-              <Button variant="ghost" size="icon" onClick={()=>setIsLayoutSidepanelOpen(false)} className="ml-auto rounded-lg">
-                <CaretLeftIcon size={32} />
-              </Button>
-            </div>
-            <ScrollArea className="flex p-3 flex-1 min-h-0 min-w-0">
-
-            </ScrollArea>
-          </motion.div>
-        }
-      </AnimatePresence>
+      <LayoutSidepanel
+        open={isLayoutSidepanelOpen}
+        value={layoutId}
+        accentColor={accentColor}
+        isSaving={isSavingLayout}
+        disabled={!canEditProfile}
+        onChange={(id) => {
+          void handleSelectLayout(id);
+        }}
+        onClose={() => setIsLayoutSidepanelOpen(false)}
+      />
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0, marginLeft: isLayoutSidepanelOpen?300:0 }}
@@ -417,6 +427,7 @@ function Page() {
             <PublicProfileClient
               username={currentStreamer?.uri || ""}
               initialData={previewData}
+              layoutId={layoutId}
               isMock={true}
             />
           </div>

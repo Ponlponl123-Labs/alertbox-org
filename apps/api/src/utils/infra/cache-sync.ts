@@ -89,6 +89,7 @@ export async function updateStreamerCache(
     avatar?: string | null;
     banner?: string | null;
     accentColor?: number;
+    layoutId?: number;
     uri?: string | null;
     uriCooldownEnd?: Date | string | null;
     publishedAt?: Date | string | null;
@@ -155,7 +156,11 @@ export async function updateStreamerCache(
           ...current,
           ...(streamer.name !== undefined ? { name: streamer.name } : {}),
           ...(streamer.displayName !== undefined ? { displayName: streamer.displayName } : {}),
+          ...(streamer.bio !== undefined ? { bio: streamer.bio } : {}),
           ...(streamer.avatar !== undefined ? { avatar: streamer.avatar } : {}),
+          ...(streamer.banner !== undefined ? { banner: streamer.banner } : {}),
+          ...(streamer.accentColor !== undefined ? { accentColor: streamer.accentColor } : {}),
+          ...(streamer.layoutId !== undefined ? { layoutId: streamer.layoutId } : {}),
           ...(streamer.uri !== undefined ? { uri: streamer.uri } : {}),
           ...(streamer.uriCooldownEnd !== undefined
             ? {
@@ -201,7 +206,11 @@ export async function updateStreamerCache(
                 if (String(s.id) === streamerIdStr) {
                   if (streamer.name !== undefined) s.name = streamer.name;
                   if (streamer.displayName !== undefined) s.displayName = streamer.displayName;
+                  if (streamer.bio !== undefined) s.bio = streamer.bio;
                   if (streamer.avatar !== undefined) s.avatar = streamer.avatar;
+                  if (streamer.banner !== undefined) s.banner = streamer.banner;
+                  if (streamer.accentColor !== undefined) s.accentColor = streamer.accentColor;
+                  if (streamer.layoutId !== undefined) s.layoutId = streamer.layoutId;
                   if (streamer.uri !== undefined) s.uri = streamer.uri;
                   if (streamer.publishedAt !== undefined) {
                     s.publishedAt = streamer.publishedAt

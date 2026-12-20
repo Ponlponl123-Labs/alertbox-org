@@ -420,7 +420,7 @@ function ContainedPageTransition({
     <div
       ref={ref}
       data-slot="page-transition"
-      className={['overflow-x-clip', className].filter(Boolean).join(' ')}
+      className={['overflow-x-clip flex flex-col', className].filter(Boolean).join(' ')}
       {...props}
     >
       <AnimatePresence mode="wait" initial={false} custom={direction}>
@@ -431,6 +431,7 @@ function ContainedPageTransition({
           initial="enter"
           animate="center"
           exit="exit"
+          className="flex flex-col flex-1 w-full min-w-0"
         >
           {children}
         </motion.div>

@@ -172,7 +172,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div
       id="webapp-wrapper"
-      className={cn("flex min-w-0 h-[calc(100dvh-var(--status-banner-height,0))] -mb-(--status-banner-height,0) w-dvw", userInfo && "bg-sidebar")}
+      className={cn("flex min-w-0 h-[calc(100dvh-var(--status-banner-height,0px))] -mb-(--status-banner-height,0px) w-dvw", userInfo && "bg-sidebar")}
     >
       {userInfo && <AppSidebar />}
       <div className="fixed bottom-2 right-2 z-50">
@@ -211,15 +211,16 @@ function AppLayout({ children }: { children: React.ReactNode }) {
             className={"h-[calc(100dvh-var(--status-banner-height,0px)-var(--violation-banner-height,0px)-8px)] flex-1 flex flex-col relative m-1 ml-0 rounded-sm border border-border bg-background"}
           >
             <PageTransition
+              contained
               effect="fade"
               pageKey={activeHomeView ?? pathname}
-              className="relative min-w-0 h-[calc(100dvh-var(--status-banner-height,0px)-var(--violation-banner-height,0px)-8px)] flex-1"
+              className="relative min-w-0 min-h-[calc(100dvh-var(--status-banner-height,0px)-var(--violation-banner-height,0px)-8px)] flex-1"
             >
               <motion.div
                 style={{ opacity: headerOpacity }}
                 className="w-full h-24 -mb-24 sticky top-0 bg-background mask-b-from-0% z-20 pointer-events-none"
               />
-              <div className="flex-1 w-full min-h-[calc(100%-4rem-var(--status-banner-height,0))] flex flex-col z-10">
+              <div className="flex-1 w-full min-h-[calc(100dvh-var(--status-banner-height,0px)-var(--violation-banner-height,0px)-8px-4rem)] flex flex-col z-10">
                 <div className="min-h-0 flex-1 w-full flex flex-col pb-8">
                   {switchingTo && !switchingTo.hasCache ? (
                     <WorkspaceSwitchSkeleton

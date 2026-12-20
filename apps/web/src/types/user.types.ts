@@ -55,6 +55,7 @@ export interface Profile {
   options: number;
   badges: number;
   accentColor: number;
+  layoutId?: number;
   uri: string | null;
   uriCooldownEnd: string | null;
   publishedAt: string | null;

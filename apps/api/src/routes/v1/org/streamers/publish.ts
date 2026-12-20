@@ -46,14 +46,10 @@ export const endpoint = new Elysia()
         .where("isDeleted", "is", null)
         .execute();
 
-      await Promise.all([
-        updateStreamerCache(
-          { id: streamerId, orgId, publishedAt },
-          members.map((m) => BigInt(m.userId)),
-        ),
-        redis.redis.del(`streamer:${String(streamerId)}:public_details`),
-        redis.redis.del(`streamer:${String(streamerId)}:info`),
-      ]);
+      await updateStreamerCache(
+        { id: streamerId, orgId, publishedAt },
+        members.map((m) => BigInt(m.userId)),
+      );
 
       await logOrgAudit({
         orgId,
@@ -115,14 +111,10 @@ export const endpoint = new Elysia()
         .where("isDeleted", "is", null)
         .execute();
 
-      await Promise.all([
-        updateStreamerCache(
-          { id: streamerId, orgId, publishedAt: null },
-          members.map((m) => BigInt(m.userId)),
-        ),
-        redis.redis.del(`streamer:${String(streamerId)}:public_details`),
-        redis.redis.del(`streamer:${String(streamerId)}:info`),
-      ]);
+      await updateStreamerCache(
+        { id: streamerId, orgId, publishedAt: null },
+        members.map((m) => BigInt(m.userId)),
+      );
 
       await logOrgAudit({
         orgId,

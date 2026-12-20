@@ -268,12 +268,19 @@
   initial-value: 72px;
 }
 
-html[data-theme-vt] :is(button, a, input, select, textarea, [role="button"], .apply-smooth-transition, .transition-interactive) {
+html[data-theme-vt] *,
+html[data-theme-vt] *::before,
+html[data-theme-vt] *::after {
   transition: none !important;
 }
 
 html[data-theme-vt] body * {
   view-transition-name: none !important;
+  view-transition-class: none !important;
+}
+
+html[data-theme-vt^="blinds"]::view-transition-group(root) {
+  animation: none;
 }
 
 html[data-theme-vt^="blinds"]::view-transition-old(root) {
@@ -290,7 +297,7 @@ html[data-theme-vt^="blinds"]::view-transition-new(root) {
   );
   mask-size: 72px 100%;
   mask-repeat: repeat;
-  animation: theme-blinds-reveal 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: theme-blinds-reveal 700ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes theme-blinds-reveal {

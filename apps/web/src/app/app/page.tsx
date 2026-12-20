@@ -67,6 +67,7 @@ function WorkspaceZoneContent() {
       <motion.div
         className="flex-1 flex flex-col items-center justify-center min-h-dvh w-full gap-8 z-10">
         <PageTransition
+          contained
           effect="slide"
           pageKey={step}
           className="flex-1 flex flex-col items-center justify-center w-full"
