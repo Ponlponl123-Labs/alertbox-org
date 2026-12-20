@@ -18,6 +18,6 @@ ALTER TABLE `Organization`
 
 -- +goose Down
 -- SQL in section 'Down' is executed when this migration is rolled back.
-ALTER TABLE `Organization` DROP FOREIGN KEY `Organization_createBy_fkey`;
+ALTER TABLE `Organization` DROP FOREIGN KEY IF EXISTS `Organization_createBy_fkey`;
 DROP INDEX IF EXISTS `Organization_createBy_idx` ON `Organization`;
 ALTER TABLE `Organization` DROP COLUMN IF EXISTS `createBy`, ALGORITHM=INPLACE, LOCK=NONE;

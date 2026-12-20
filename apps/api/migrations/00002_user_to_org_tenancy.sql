@@ -42,16 +42,24 @@ BEGIN
     ALTER TABLE `Streamer` DROP INDEX IF EXISTS `Profile_userId_key`;
     ALTER TABLE `Streamer` DROP INDEX IF EXISTS `Streamer_userId_key`;
     ALTER TABLE `Widget` DROP INDEX IF EXISTS `Widget_userId_idx`;
+    ALTER TABLE `Widget` DROP INDEX IF EXISTS `Widget_userId_type_deletedAt_idx`;
     ALTER TABLE `AlertboxSetting` DROP INDEX IF EXISTS `AlertboxSetting_widgetId_key`;
     ALTER TABLE `AlertboxEvent` DROP INDEX IF EXISTS `AlertboxEvent_alertboxId_eventType_key`;
     ALTER TABLE `Integration` DROP INDEX IF EXISTS `Integration_userId_key`;
     ALTER TABLE `Session` DROP INDEX IF EXISTS `Session_userId_userSecret_idx`;
+    ALTER TABLE `Session` DROP INDEX IF EXISTS `Session_userId_disabledAt_expiresAt_idx`;
     ALTER TABLE `SessionUsage` DROP INDEX IF EXISTS `SessionUsage_userId_idx`;
+    ALTER TABLE `SessionUsage` DROP INDEX IF EXISTS `SessionUsage_userId_createdAt_idx`;
     ALTER TABLE `SessionUsage` DROP INDEX IF EXISTS `SessionUsage_sessionId_idx`;
+    ALTER TABLE `SessionUsage` DROP INDEX IF EXISTS `SessionUsage_sessionId_id_idx`;
     ALTER TABLE `ReservedUri` DROP INDEX IF EXISTS `ReservedUri_userId_idx`;
+    ALTER TABLE `ReservedUri` DROP INDEX IF EXISTS `ReservedUri_userId_deletedAt_createdAt_idx`;
     ALTER TABLE `TransactionLog` DROP INDEX IF EXISTS `TransactionLog_userId_idx`;
+    ALTER TABLE `TransactionLog` DROP INDEX IF EXISTS `TransactionLog_userId_createdAt_idx`;
     ALTER TABLE `WidgetTokenLog` DROP INDEX IF EXISTS `WidgetTokenLog_widgetId_idx`;
+    ALTER TABLE `WidgetTokenLog` DROP INDEX IF EXISTS `WidgetTokenLog_widgetId_createdAt_idx`;
     ALTER TABLE `StreamlabsRelayLog` DROP INDEX IF EXISTS `StreamlabsRelayLog_userId_idx`;
+    ALTER TABLE `StreamlabsRelayLog` DROP INDEX IF EXISTS `StreamlabsRelayLog_userId_createdAt_idx`;
 
     -- Add temporary BigInt columns
     ALTER TABLE `User` ADD COLUMN IF NOT EXISTS `new_id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE;
@@ -224,21 +232,21 @@ BEGIN
       CHANGE COLUMN `new_userId` `userId` BIGINT UNSIGNED NOT NULL;
 
     -- Add Unique Constraints & Indexes
-    CREATE UNIQUE INDEX `User_id_secret_key` ON `User`(`id`, `secret`);
-    CREATE UNIQUE INDEX `Streamer_userId_key` ON `Streamer`(`userId`);
-    CREATE UNIQUE INDEX `AlertboxSetting_widgetId_key` ON `AlertboxSetting`(`widgetId`);
-    CREATE UNIQUE INDEX `AlertboxEvent_alertboxId_eventType_key` ON `AlertboxEvent`(`alertboxId`, `eventType`);
-    CREATE UNIQUE INDEX `Integration_userId_key` ON `Integration`(`userId`);
+    CREATE UNIQUE INDEX IF NOT EXISTS `User_id_secret_key` ON `User`(`id`, `secret`);
+    CREATE UNIQUE INDEX IF NOT EXISTS `Streamer_userId_key` ON `Streamer`(`userId`);
+    CREATE UNIQUE INDEX IF NOT EXISTS `AlertboxSetting_widgetId_key` ON `AlertboxSetting`(`widgetId`);
+    CREATE UNIQUE INDEX IF NOT EXISTS `AlertboxEvent_alertboxId_eventType_key` ON `AlertboxEvent`(`alertboxId`, `eventType`);
+    CREATE UNIQUE INDEX IF NOT EXISTS `Integration_userId_key` ON `Integration`(`userId`);
 
-    CREATE INDEX `Widget_userId_type_deletedAt_idx` ON `Widget`(`userId`, `type`, `deletedAt`);
-    CREATE INDEX `WidgetTokenLog_widgetId_createdAt_idx` ON `WidgetTokenLog`(`widgetId`, `createdAt`);
-    CREATE INDEX `Session_userId_userSecret_idx` ON `Session`(`userId`, `userSecret`);
-    CREATE INDEX `Session_userId_disabledAt_expiresAt_idx` ON `Session`(`userId`, `disabledAt`, `expiresAt`);
-    CREATE INDEX `SessionUsage_userId_createdAt_idx` ON `SessionUsage`(`userId`, `createdAt`);
-    CREATE INDEX `SessionUsage_sessionId_id_idx` ON `SessionUsage`(`sessionId`, `id`);
-    CREATE INDEX `ReservedUri_userId_deletedAt_createdAt_idx` ON `ReservedUri`(`userId`, `deletedAt`, `createdAt`);
-    CREATE INDEX `TransactionLog_userId_createdAt_idx` ON `TransactionLog`(`userId`, `createdAt`);
-    CREATE INDEX `StreamlabsRelayLog_userId_createdAt_idx` ON `StreamlabsRelayLog`(`userId`, `createdAt`);
+    CREATE INDEX IF NOT EXISTS `Widget_userId_type_deletedAt_idx` ON `Widget`(`userId`, `type`, `deletedAt`);
+    CREATE INDEX IF NOT EXISTS `WidgetTokenLog_widgetId_createdAt_idx` ON `WidgetTokenLog`(`widgetId`, `createdAt`);
+    CREATE INDEX IF NOT EXISTS `Session_userId_userSecret_idx` ON `Session`(`userId`, `userSecret`);
+    CREATE INDEX IF NOT EXISTS `Session_userId_disabledAt_expiresAt_idx` ON `Session`(`userId`, `disabledAt`, `expiresAt`);
+    CREATE INDEX IF NOT EXISTS `SessionUsage_userId_createdAt_idx` ON `SessionUsage`(`userId`, `createdAt`);
+    CREATE INDEX IF NOT EXISTS `SessionUsage_sessionId_id_idx` ON `SessionUsage`(`sessionId`, `id`);
+    CREATE INDEX IF NOT EXISTS `ReservedUri_userId_deletedAt_createdAt_idx` ON `ReservedUri`(`userId`, `deletedAt`, `createdAt`);
+    CREATE INDEX IF NOT EXISTS `TransactionLog_userId_createdAt_idx` ON `TransactionLog`(`userId`, `createdAt`);
+    CREATE INDEX IF NOT EXISTS `StreamlabsRelayLog_userId_createdAt_idx` ON `StreamlabsRelayLog`(`userId`, `createdAt`);
 
     -- Bind Foreign Key Constraints
     ALTER TABLE `Streamer` ADD CONSTRAINT `Streamer_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
@@ -372,21 +380,45 @@ CREATE TABLE IF NOT EXISTS `Streamer` (
 ALTER TABLE `Streamer` ADD COLUMN IF NOT EXISTS `orgId` BIGINT UNSIGNED NULL AFTER `id`;
 
 -- STEP 4: BACKFILL ORGANIZATIONS & OWNER MEMBERSHIPS FOR EXISTING USERS
-INSERT INTO `Organization` (`slug`, `name`, `ownerId`, `createdAt`, `updatedAt`)
-SELECT 
-  COALESCE(NULLIF(s.uri, ''), CONCAT('org_', u.id)) AS `slug`,
-  COALESCE(NULLIF(s.displayName, ''), SUBSTRING_INDEX(u.email, '@', 1), CONCAT('Org ', u.id)) AS `name`,
-  u.id AS `ownerId`,
-  u.createdAt AS `createdAt`,
-  u.updatedAt AS `updatedAt`
-FROM `User` u
-LEFT JOIN (SELECT userId, uri, displayName FROM `Streamer` WHERE (SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'Streamer' AND column_name = 'userId') > 0) s ON s.userId = u.id
-WHERE NOT EXISTS (
-  SELECT 1 FROM `Organization` o WHERE o.ownerId = u.id
-);
+SET @streamer_userid_exists = (SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'Streamer' AND column_name = 'userId');
+SET @backfill_org_sql = IF(@streamer_userid_exists > 0,
+  'INSERT INTO `Organization` (`slug`, `name`, `ownerId`, `createdAt`, `updatedAt`)
+   SELECT
+     LEFT(
+       CASE
+         WHEN s.uri IS NULL OR s.uri = '''' THEN CONCAT(''org_'', u.id)
+         WHEN EXISTS (SELECT 1 FROM `Organization` ox WHERE ox.slug = LEFT(s.uri, 50)) THEN CONCAT(''org_'', u.id)
+         WHEN (SELECT COUNT(*) FROM `Streamer` sx WHERE LEFT(sx.uri, 50) = LEFT(s.uri, 50)) > 1 THEN CONCAT(''org_'', u.id)
+         WHEN EXISTS (SELECT 1 FROM `User` ux WHERE CONCAT(''org_'', ux.id) = LEFT(s.uri, 50) AND ux.id != u.id) THEN CONCAT(''org_'', u.id)
+         ELSE LEFT(s.uri, 50)
+       END,
+       50
+     ) AS `slug`,
+     LEFT(COALESCE(NULLIF(s.displayName, ''''), NULLIF(SUBSTRING_INDEX(u.email, ''@'', 1), ''''), CONCAT(''Org '', u.id)), 100) AS `name`,
+     u.id AS `ownerId`,
+     u.createdAt AS `createdAt`,
+     u.updatedAt AS `updatedAt`
+   FROM `User` u
+   LEFT JOIN `Streamer` s ON s.userId = u.id
+   WHERE NOT EXISTS (
+     SELECT 1 FROM `Organization` o WHERE o.ownerId = u.id
+   )',
+  'INSERT INTO `Organization` (`slug`, `name`, `ownerId`, `createdAt`, `updatedAt`)
+   SELECT
+     LEFT(CONCAT(''org_'', u.id), 50) AS `slug`,
+     LEFT(COALESCE(NULLIF(SUBSTRING_INDEX(u.email, ''@'', 1), ''''), CONCAT(''Org '', u.id)), 100) AS `name`,
+     u.id AS `ownerId`,
+     u.createdAt AS `createdAt`,
+     u.updatedAt AS `updatedAt`
+   FROM `User` u
+   WHERE NOT EXISTS (
+     SELECT 1 FROM `Organization` o WHERE o.ownerId = u.id
+   )');
+PREPARE stmt_backfill_org FROM @backfill_org_sql;
+EXECUTE stmt_backfill_org;
+DEALLOCATE PREPARE stmt_backfill_org;
 
 -- Backfill User name & avatar from legacy Streamer data
-SET @streamer_userid_exists = (SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'Streamer' AND column_name = 'userId');
 SET @backfill_user_info_sql = IF(@streamer_userid_exists > 0,
   'UPDATE `User` u JOIN `Streamer` s ON s.userId = u.id SET u.name = COALESCE(u.name, s.displayName, s.name), u.avatar = COALESCE(u.avatar, s.avatar) WHERE u.name IS NULL OR u.avatar IS NULL',
   'SELECT 1');
@@ -409,6 +441,31 @@ SET @map_streamer_org_sql = IF(@streamer_userid_exists > 0,
 PREPARE stmt_map_streamer_org FROM @map_streamer_org_sql;
 EXECUTE stmt_map_streamer_org;
 DEALLOCATE PREPARE stmt_map_streamer_org;
+
+-- Ensure any User with legacy child rows but no Streamer row gets a fallback Streamer (zero orphan/data loss)
+DROP PROCEDURE IF EXISTS `ensure_fallback_streamers`;
+-- +goose StatementBegin
+CREATE PROCEDURE `ensure_fallback_streamers`()
+BEGIN
+  IF (SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'Streamer' AND column_name = 'userId') > 0
+     AND (SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'Widget' AND column_name = 'userId') > 0 THEN
+    INSERT INTO `Streamer` (`orgId`, `userId`, `name`, `displayName`, `createdAt`, `updatedAt`)
+    SELECT o.id, u.id, LEFT(CONCAT('user_', u.id), 64), LEFT(o.name, 64), u.createdAt, u.updatedAt
+    FROM `User` u
+    JOIN `Organization` o ON o.ownerId = u.id
+    WHERE NOT EXISTS (SELECT 1 FROM `Streamer` s WHERE s.orgId = o.id)
+      AND (
+        EXISTS (SELECT 1 FROM `Widget` w WHERE w.userId = u.id)
+        OR EXISTS (SELECT 1 FROM `Integration` i WHERE i.userId = u.id)
+        OR EXISTS (SELECT 1 FROM `ReservedUri` r WHERE r.userId = u.id)
+        OR EXISTS (SELECT 1 FROM `TransactionLog` t WHERE t.userId = u.id)
+        OR EXISTS (SELECT 1 FROM `StreamlabsRelayLog` sl WHERE sl.userId = u.id)
+      );
+  END IF;
+END;
+-- +goose StatementEnd
+CALL `ensure_fallback_streamers`();
+DROP PROCEDURE IF EXISTS `ensure_fallback_streamers`;
 
 ALTER TABLE `Streamer` DROP FOREIGN KEY IF EXISTS `fk_profile_user_id`;
 ALTER TABLE `Streamer` DROP FOREIGN KEY IF EXISTS `Profile_userId_fkey`;
@@ -562,45 +619,78 @@ ALTER TABLE `StreamlabsRelayLog`
   ADD INDEX IF NOT EXISTS `StreamlabsRelayLog_streamerId_createdAt_idx` (`streamerId`, `createdAt`),
   ADD INDEX IF NOT EXISTS `StreamlabsRelayLog_orgId_createdAt_idx` (`orgId`, `createdAt`);
 
--- STEP 9: ADD ALL FOREIGN KEY CONSTRAINTS
-ALTER TABLE `Organization` 
-  ADD CONSTRAINT `Organization_ownerId_fkey` FOREIGN KEY (`ownerId`) REFERENCES `User`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+-- STEP 9: ADD ALL FOREIGN KEY CONSTRAINTS (IDEMPOTENT)
+DROP PROCEDURE IF EXISTS `add_org_tenancy_fks`;
+-- +goose StatementBegin
+CREATE PROCEDURE `add_org_tenancy_fks`()
+BEGIN
+  IF (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND table_name = 'Organization' AND constraint_name = 'Organization_ownerId_fkey') = 0 THEN
+    ALTER TABLE `Organization` ADD CONSTRAINT `Organization_ownerId_fkey` FOREIGN KEY (`ownerId`) REFERENCES `User`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+  END IF;
 
-ALTER TABLE `OrganizationMember` 
-  ADD CONSTRAINT `OrganizationMember_orgId_fkey` FOREIGN KEY (`orgId`) REFERENCES `Organization`(`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `OrganizationMember_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  IF (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND table_name = 'OrganizationMember' AND constraint_name = 'OrganizationMember_orgId_fkey') = 0 THEN
+    ALTER TABLE `OrganizationMember` ADD CONSTRAINT `OrganizationMember_orgId_fkey` FOREIGN KEY (`orgId`) REFERENCES `Organization`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
+  IF (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND table_name = 'OrganizationMember' AND constraint_name = 'OrganizationMember_userId_fkey') = 0 THEN
+    ALTER TABLE `OrganizationMember` ADD CONSTRAINT `OrganizationMember_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
 
-ALTER TABLE `OrganizationInvite` 
-  ADD CONSTRAINT `OrganizationInvite_orgId_fkey` FOREIGN KEY (`orgId`) REFERENCES `Organization`(`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `OrganizationInvite_inviterId_fkey` FOREIGN KEY (`inviterId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  IF (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND table_name = 'OrganizationInvite' AND constraint_name = 'OrganizationInvite_orgId_fkey') = 0 THEN
+    ALTER TABLE `OrganizationInvite` ADD CONSTRAINT `OrganizationInvite_orgId_fkey` FOREIGN KEY (`orgId`) REFERENCES `Organization`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
+  IF (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND table_name = 'OrganizationInvite' AND constraint_name = 'OrganizationInvite_inviterId_fkey') = 0 THEN
+    ALTER TABLE `OrganizationInvite` ADD CONSTRAINT `OrganizationInvite_inviterId_fkey` FOREIGN KEY (`inviterId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
 
-ALTER TABLE `OrganizationAuditLog` 
-  ADD CONSTRAINT `OrganizationAuditLog_orgId_fkey` FOREIGN KEY (`orgId`) REFERENCES `Organization`(`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `OrganizationAuditLog_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  IF (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND table_name = 'OrganizationAuditLog' AND constraint_name = 'OrganizationAuditLog_orgId_fkey') = 0 THEN
+    ALTER TABLE `OrganizationAuditLog` ADD CONSTRAINT `OrganizationAuditLog_orgId_fkey` FOREIGN KEY (`orgId`) REFERENCES `Organization`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
+  IF (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND table_name = 'OrganizationAuditLog' AND constraint_name = 'OrganizationAuditLog_userId_fkey') = 0 THEN
+    ALTER TABLE `OrganizationAuditLog` ADD CONSTRAINT `OrganizationAuditLog_userId_fkey` FOREIGN KEY (`userId`) REFERENCES `User`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
 
-ALTER TABLE `Streamer` 
-  ADD CONSTRAINT `Streamer_orgId_fkey` FOREIGN KEY (`orgId`) REFERENCES `Organization`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  IF (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND table_name = 'Streamer' AND constraint_name = 'Streamer_orgId_fkey') = 0 THEN
+    ALTER TABLE `Streamer` ADD CONSTRAINT `Streamer_orgId_fkey` FOREIGN KEY (`orgId`) REFERENCES `Organization`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
 
-ALTER TABLE `Widget` 
-  ADD CONSTRAINT `Widget_orgId_fkey` FOREIGN KEY (`orgId`) REFERENCES `Organization`(`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `Widget_streamerId_fkey` FOREIGN KEY (`streamerId`) REFERENCES `Streamer`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  IF (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND table_name = 'Widget' AND constraint_name = 'Widget_orgId_fkey') = 0 THEN
+    ALTER TABLE `Widget` ADD CONSTRAINT `Widget_orgId_fkey` FOREIGN KEY (`orgId`) REFERENCES `Organization`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
+  IF (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND table_name = 'Widget' AND constraint_name = 'Widget_streamerId_fkey') = 0 THEN
+    ALTER TABLE `Widget` ADD CONSTRAINT `Widget_streamerId_fkey` FOREIGN KEY (`streamerId`) REFERENCES `Streamer`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
 
-ALTER TABLE `Integration` 
-  ADD CONSTRAINT `Integration_orgId_fkey` FOREIGN KEY (`orgId`) REFERENCES `Organization`(`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `Integration_streamerId_fkey` FOREIGN KEY (`streamerId`) REFERENCES `Streamer`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  IF (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND table_name = 'Integration' AND constraint_name = 'Integration_orgId_fkey') = 0 THEN
+    ALTER TABLE `Integration` ADD CONSTRAINT `Integration_orgId_fkey` FOREIGN KEY (`orgId`) REFERENCES `Organization`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
+  IF (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND table_name = 'Integration' AND constraint_name = 'Integration_streamerId_fkey') = 0 THEN
+    ALTER TABLE `Integration` ADD CONSTRAINT `Integration_streamerId_fkey` FOREIGN KEY (`streamerId`) REFERENCES `Streamer`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
 
-ALTER TABLE `ReservedUri` 
-  ADD CONSTRAINT `ReservedUri_streamerId_fkey` FOREIGN KEY (`streamerId`) REFERENCES `Streamer`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  IF (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND table_name = 'ReservedUri' AND constraint_name = 'ReservedUri_streamerId_fkey') = 0 THEN
+    ALTER TABLE `ReservedUri` ADD CONSTRAINT `ReservedUri_streamerId_fkey` FOREIGN KEY (`streamerId`) REFERENCES `Streamer`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
 
-ALTER TABLE `TransactionLog` 
-  ADD CONSTRAINT `TransactionLog_orgId_fkey` FOREIGN KEY (`orgId`) REFERENCES `Organization`(`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `TransactionLog_streamerId_fkey` FOREIGN KEY (`streamerId`) REFERENCES `Streamer`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  IF (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND table_name = 'TransactionLog' AND constraint_name = 'TransactionLog_orgId_fkey') = 0 THEN
+    ALTER TABLE `TransactionLog` ADD CONSTRAINT `TransactionLog_orgId_fkey` FOREIGN KEY (`orgId`) REFERENCES `Organization`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
+  IF (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND table_name = 'TransactionLog' AND constraint_name = 'TransactionLog_streamerId_fkey') = 0 THEN
+    ALTER TABLE `TransactionLog` ADD CONSTRAINT `TransactionLog_streamerId_fkey` FOREIGN KEY (`streamerId`) REFERENCES `Streamer`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
 
-ALTER TABLE `StreamlabsRelayLog` 
-  ADD CONSTRAINT `StreamlabsRelayLog_orgId_fkey` FOREIGN KEY (`orgId`) REFERENCES `Organization`(`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `StreamlabsRelayLog_streamerId_fkey` FOREIGN KEY (`streamerId`) REFERENCES `Streamer`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  IF (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND table_name = 'StreamlabsRelayLog' AND constraint_name = 'StreamlabsRelayLog_orgId_fkey') = 0 THEN
+    ALTER TABLE `StreamlabsRelayLog` ADD CONSTRAINT `StreamlabsRelayLog_orgId_fkey` FOREIGN KEY (`orgId`) REFERENCES `Organization`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
+  IF (SELECT COUNT(*) FROM information_schema.table_constraints WHERE constraint_schema = DATABASE() AND table_name = 'StreamlabsRelayLog' AND constraint_name = 'StreamlabsRelayLog_streamerId_fkey') = 0 THEN
+    ALTER TABLE `StreamlabsRelayLog` ADD CONSTRAINT `StreamlabsRelayLog_streamerId_fkey` FOREIGN KEY (`streamerId`) REFERENCES `Streamer`(`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  END IF;
+END;
+-- +goose StatementEnd
+CALL `add_org_tenancy_fks`();
+DROP PROCEDURE IF EXISTS `add_org_tenancy_fks`;
 
 -- +goose Down
+-- WARNING: Multi-org tenancy migration is irreversible without restoring a pre-migration backup.
 DROP TABLE IF EXISTS `OrganizationAuditLog`;
 DROP TABLE IF EXISTS `OrganizationInvite`;
 DROP TABLE IF EXISTS `OrganizationMember`;

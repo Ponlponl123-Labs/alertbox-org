@@ -29,6 +29,7 @@ export interface AlertboxEvent {
   id: Generated<number>;
   image: Generated<string | null>;
   isAlwaysShow: Generated<Date | null>;
+  isEnabled: Generated<Date | null>;
   messageLayout: Generated<number | null>;
   minTip: Generated<number>;
   minVisibleDuration: Generated<number | null>;
@@ -50,7 +51,7 @@ export interface AlertboxEvent {
   ttsSpeed: Generated<number | null>;
   ttsVoice: Generated<number | null>;
   ttsVolume: Generated<number | null>;
-  updatedAt: Date;
+  updatedAt: Generated<Date>;
 }
 
 export interface AlertboxSetting {
@@ -263,7 +264,7 @@ export interface Streamer {
   orgId: number;
   publishedAt: Generated<Date | null>;
   transactionCount: Generated<number>;
-  updatedAt: Date;
+  updatedAt: Generated<Date>;
   uri: Generated<string | null>;
   uriCooldownEnd: Generated<Date | null>;
   violationLevel: Generated<number>;
@@ -297,7 +298,7 @@ export interface StreamlabsRelayLog {
   status: Generated<"COMPLETED" | "FAILED" | "PENDING" | "REFUNDED">;
   streamerId: number;
   type: "FOLLOW" | "MEMBERSHIP" | "MERCH" | "TIP";
-  updatedAt: Date;
+  updatedAt: Generated<Date>;
 }
 
 export interface TransactionLog {
@@ -317,7 +318,7 @@ export interface TransactionLog {
   status: Generated<"COMPLETED" | "FAILED" | "PENDING" | "REFUNDED">;
   streamerId: number;
   type: "FOLLOW" | "MEMBERSHIP" | "MERCH" | "TIP";
-  updatedAt: Date;
+  updatedAt: Generated<Date>;
 }
 
 export interface User {
@@ -332,7 +333,7 @@ export interface User {
   name: Generated<string | null>;
   secret: string;
   type: Generated<"OPERATOR" | "REGULAR" | "SUPPORTER">;
-  updatedAt: Date;
+  updatedAt: Generated<Date>;
   violationLevel: Generated<number>;
 }
 
@@ -373,7 +374,7 @@ export interface Widget {
   streamerId: number;
   token: string;
   type: "ALERTBOX" | "GOALBAR" | "TIPJAR";
-  updatedAt: Date;
+  updatedAt: Generated<Date>;
 }
 
 export interface WidgetTokenLog {

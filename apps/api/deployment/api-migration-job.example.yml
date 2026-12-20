@@ -16,13 +16,13 @@ spec:
       restartPolicy: Never
       containers:
         - name: migration-runner
-          image: gomicro/goose:v3.24.1
+          image: kukymbr/goose-docker:3.28.0
           command:
             - /bin/sh
             - -c
             - |
               GOOSE_DBSTRING="${DB_USER}:${DB_PASS}@tcp(${DB_HOST}:${DB_PORT})/${DB_NAME}?parseTime=true"
-              goose -dir /migrations mysql "$GOOSE_DBSTRING" up
+              /bin/goose -dir /migrations mysql "$GOOSE_DBSTRING" up
           resources:
             requests:
               cpu: 50m

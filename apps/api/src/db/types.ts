@@ -152,6 +152,7 @@ export interface AlertboxEvent {
   id: Generated<bigint | number>;
   alertboxId: bigint | number;
   eventType: AlertEventType;
+  isEnabled: Generated<Date | null>;
   disabledAt: Date | null;
   minTip: Generated<number>;
   isAlwaysShow: Date | null;

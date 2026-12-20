@@ -6,7 +6,7 @@
 -- ============================================================================
 
 ALTER TABLE `Organization`
-  ADD COLUMN `auditLogCount` INT UNSIGNED NOT NULL DEFAULT 0 AFTER `violationLevel`,
+  ADD COLUMN IF NOT EXISTS `auditLogCount` INT UNSIGNED NOT NULL DEFAULT 0 AFTER `violationLevel`,
   ALGORITHM=INPLACE, LOCK=NONE;
 
 UPDATE `Organization` o
@@ -19,5 +19,5 @@ SET o.`auditLogCount` = COALESCE(a.cnt, 0);
 
 -- +goose Down
 ALTER TABLE `Organization`
-  DROP COLUMN `auditLogCount`,
+  DROP COLUMN IF EXISTS `auditLogCount`,
   ALGORITHM=INPLACE, LOCK=NONE;

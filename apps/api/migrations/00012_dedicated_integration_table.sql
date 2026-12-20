@@ -44,38 +44,49 @@ BEGIN
     WHERE table_schema = DATABASE() AND table_name = 'Integration' AND column_name = 'type';
 
     IF has_type_col = 0 THEN
-      INSERT IGNORE INTO `IntegrationNew` (`orgId`, `streamerId`, `type`, `secret`, `refreshToken`, `options`, `deletedAt`, `updatedAt`)
-      SELECT `orgId`, `streamerId`, 'STREAMLABS', `streamlabsSecret`, `streamlabsRefreshToken`, `streamlabsOptions`, `deletedAt`, `updatedAt`
-      FROM `Integration` WHERE `streamlabsSecret` IS NOT NULL;
+      ALTER TABLE `Integration`
+        ADD COLUMN IF NOT EXISTS `streamlabsRefreshToken` VARCHAR(2048) NULL,
+        ADD COLUMN IF NOT EXISTS `bmacUsername` VARCHAR(64) NULL,
+        ADD COLUMN IF NOT EXISTS `kofiUsername` VARCHAR(64) NULL;
 
-      INSERT IGNORE INTO `IntegrationNew` (`orgId`, `streamerId`, `type`, `username`, `secret`, `options`, `deletedAt`, `updatedAt`)
-      SELECT `orgId`, `streamerId`, 'KOFI', `kofiUsername`, `kofiSecret`, `kofiOptions`, `deletedAt`, `updatedAt`
-      FROM `Integration` WHERE `kofiSecret` IS NOT NULL;
+      INSERT IGNORE INTO `IntegrationNew` (`orgId`, `streamerId`, `type`, `secret`, `refreshToken`, `options`, `deletedAt`, `createdAt`, `updatedAt`)
+      SELECT `orgId`, `streamerId`, 'STREAMLABS', `streamlabsSecret`, `streamlabsRefreshToken`, `streamlabsOptions`, `deletedAt`, COALESCE(`updatedAt`, CURRENT_TIMESTAMP(0)), `updatedAt`
+      FROM `Integration`
+      WHERE `streamlabsSecret` IS NOT NULL OR `streamlabsRefreshToken` IS NOT NULL OR `streamlabsOptions` != 0;
 
-      INSERT IGNORE INTO `IntegrationNew` (`orgId`, `streamerId`, `type`, `username`, `secret`, `options`, `deletedAt`, `updatedAt`)
-      SELECT `orgId`, `streamerId`, 'BUYMEACOFFEE', `bmacUsername`, `bmacSecret`, `bmacOptions`, `deletedAt`, `updatedAt`
-      FROM `Integration` WHERE `bmacSecret` IS NOT NULL;
+      INSERT IGNORE INTO `IntegrationNew` (`orgId`, `streamerId`, `type`, `username`, `secret`, `options`, `deletedAt`, `createdAt`, `updatedAt`)
+      SELECT `orgId`, `streamerId`, 'KOFI', `kofiUsername`, `kofiSecret`, `kofiOptions`, `deletedAt`, COALESCE(`updatedAt`, CURRENT_TIMESTAMP(0)), `updatedAt`
+      FROM `Integration`
+      WHERE `kofiSecret` IS NOT NULL OR `kofiUsername` IS NOT NULL OR `kofiOptions` != 0;
 
-      INSERT IGNORE INTO `IntegrationNew` (`orgId`, `streamerId`, `type`, `secret`, `options`, `deletedAt`, `updatedAt`)
-      SELECT `orgId`, `streamerId`, 'STRIPE', `stripeSecret`, `stripeOptions`, `deletedAt`, `updatedAt`
-      FROM `Integration` WHERE `stripeSecret` IS NOT NULL;
+      INSERT IGNORE INTO `IntegrationNew` (`orgId`, `streamerId`, `type`, `username`, `secret`, `options`, `deletedAt`, `createdAt`, `updatedAt`)
+      SELECT `orgId`, `streamerId`, 'BUYMEACOFFEE', `bmacUsername`, `bmacSecret`, `bmacOptions`, `deletedAt`, COALESCE(`updatedAt`, CURRENT_TIMESTAMP(0)), `updatedAt`
+      FROM `Integration`
+      WHERE `bmacSecret` IS NOT NULL OR `bmacUsername` IS NOT NULL OR `bmacOptions` != 0;
 
-      INSERT IGNORE INTO `IntegrationNew` (`orgId`, `streamerId`, `type`, `secret`, `options`, `deletedAt`, `updatedAt`)
-      SELECT `orgId`, `streamerId`, 'XENDIT', `xenditSecret`, `xenditOptions`, `deletedAt`, `updatedAt`
-      FROM `Integration` WHERE `xenditSecret` IS NOT NULL;
+      INSERT IGNORE INTO `IntegrationNew` (`orgId`, `streamerId`, `type`, `secret`, `options`, `deletedAt`, `createdAt`, `updatedAt`)
+      SELECT `orgId`, `streamerId`, 'STRIPE', `stripeSecret`, `stripeOptions`, `deletedAt`, COALESCE(`updatedAt`, CURRENT_TIMESTAMP(0)), `updatedAt`
+      FROM `Integration`
+      WHERE `stripeSecret` IS NOT NULL OR `stripeOptions` != 0;
 
-      INSERT IGNORE INTO `IntegrationNew` (`orgId`, `streamerId`, `type`, `secret`, `options`, `deletedAt`, `updatedAt`)
-      SELECT `orgId`, `streamerId`, 'FEELFREEPAY', `ffpSecret`, `ffpOptions`, `deletedAt`, `updatedAt`
-      FROM `Integration` WHERE `ffpSecret` IS NOT NULL;
+      INSERT IGNORE INTO `IntegrationNew` (`orgId`, `streamerId`, `type`, `secret`, `options`, `deletedAt`, `createdAt`, `updatedAt`)
+      SELECT `orgId`, `streamerId`, 'XENDIT', `xenditSecret`, `xenditOptions`, `deletedAt`, COALESCE(`updatedAt`, CURRENT_TIMESTAMP(0)), `updatedAt`
+      FROM `Integration`
+      WHERE `xenditSecret` IS NOT NULL OR `xenditOptions` != 0;
 
-      DROP TABLE IF EXISTS `Integration`;
+      INSERT IGNORE INTO `IntegrationNew` (`orgId`, `streamerId`, `type`, `secret`, `options`, `deletedAt`, `createdAt`, `updatedAt`)
+      SELECT `orgId`, `streamerId`, 'FEELFREEPAY', `ffpSecret`, `ffpOptions`, `deletedAt`, COALESCE(`updatedAt`, CURRENT_TIMESTAMP(0)), `updatedAt`
+      FROM `Integration`
+      WHERE `ffpSecret` IS NOT NULL OR `ffpOptions` != 0;
+
+      DROP TABLE IF EXISTS `IntegrationLegacyBackup`;
+      RENAME TABLE `Integration` TO `IntegrationLegacyBackup`, `IntegrationNew` TO `Integration`;
+      DROP TABLE IF EXISTS `IntegrationLegacyBackup`;
+    ELSE
+      DROP TABLE IF EXISTS `IntegrationNew`;
     END IF;
-  END IF;
-
-  IF (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'Integration') = 0 THEN
-    RENAME TABLE `IntegrationNew` TO `Integration`;
   ELSE
-    DROP TABLE IF EXISTS `IntegrationNew`;
+    RENAME TABLE `IntegrationNew` TO `Integration`;
   END IF;
 END;
 -- +goose StatementEnd
@@ -166,8 +177,9 @@ BEGIN
       JOIN `Integration` i ON l.streamerId = i.streamerId AND i.type = 'FEELFREEPAY'
       SET l.ffpSecret = i.secret, l.ffpOptions = i.options, l.deletedAt = i.deletedAt;
 
-      DROP TABLE IF EXISTS `Integration`;
-      RENAME TABLE `IntegrationLegacy` TO `Integration`;
+      DROP TABLE IF EXISTS `IntegrationDedicatedBackup`;
+      RENAME TABLE `Integration` TO `IntegrationDedicatedBackup`, `IntegrationLegacy` TO `Integration`;
+      DROP TABLE IF EXISTS `IntegrationDedicatedBackup`;
     END IF;
   END IF;
 END;

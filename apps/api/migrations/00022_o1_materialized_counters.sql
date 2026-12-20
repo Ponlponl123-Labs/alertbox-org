@@ -9,13 +9,13 @@
 ALTER TABLE `Session`
   ADD COLUMN IF NOT EXISTS `lastUsedAt` TIMESTAMP(0) NULL DEFAULT NULL;
 
-UPDATE `Session` s
-JOIN (
-  SELECT `sessionId`, MAX(`createdAt`) AS lastUsedAt
-  FROM `SessionUsage`
-  GROUP BY `sessionId`
-) u ON u.`sessionId` = s.`id`
-SET s.`lastUsedAt` = u.`lastUsedAt`;
+SET @has_session_usage = (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'SessionUsage');
+SET @backfill_last_used_sql = IF(@has_session_usage > 0,
+  'UPDATE `Session` s JOIN (SELECT `sessionId`, MAX(`createdAt`) AS lastUsedAt FROM `SessionUsage` GROUP BY `sessionId`) u ON u.`sessionId` = s.`id` SET s.`lastUsedAt` = u.`lastUsedAt`',
+  'SELECT 1');
+PREPARE stmt_backfill_last_used FROM @backfill_last_used_sql;
+EXECUTE stmt_backfill_last_used;
+DEALLOCATE PREPARE stmt_backfill_last_used;
 
 ALTER TABLE `Organization`
   ADD COLUMN IF NOT EXISTS `memberCount` INT UNSIGNED NOT NULL DEFAULT 1;
