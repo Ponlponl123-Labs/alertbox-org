@@ -52,11 +52,19 @@ const stagger: Variants = {
 export default function ProfileLayout4() {
   const { profile } = usePublicProfile();
   const isFullWidth = ((profile.layoutOption ?? 0) & LayoutOptions.FULL_WIDTH) !== 0;
+  const isBackdropRepeat =
+    ((profile.layoutOption ?? 0) & LayoutOptions.BACKDROP_REPEAT) !== 0;
 
   return (
     <div className="p-3 pb-61.5 relative flex-1">
       <ProfileBackdrop className="absolute inset-0 z-0 isolate overflow-hidden bg-linear-0 from-0% to-background">
-        <ProfileBackdropImage className="object-cover size-full mask-b-from-80%" />
+        <ProfileBackdropImage
+          repeat={isBackdropRepeat}
+          className={cn(
+            "size-full mask-b-from-80%",
+            !isBackdropRepeat && "object-cover",
+          )}
+        />
         <div className="backdrop-blur-md mask-t-from-0% inset-0 absolute" />
         <ProfileBackdropFallback />
       </ProfileBackdrop>

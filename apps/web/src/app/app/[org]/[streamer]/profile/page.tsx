@@ -291,6 +291,7 @@ function Page() {
         open={isLayoutSidepanelOpen}
         value={layoutId}
         fullWidth={(layoutOption & LayoutOptions.FULL_WIDTH) !== 0}
+        backdropRepeat={(layoutOption & LayoutOptions.BACKDROP_REPEAT) !== 0}
         accentColor={accentColor}
         isSaving={isSavingLayout}
         disabled={!canEditProfile}
@@ -299,6 +300,9 @@ function Page() {
         }}
         onFullWidthChange={(enabled) => {
           void handleToggleLayoutOption(LayoutOptions.FULL_WIDTH, enabled);
+        }}
+        onBackdropRepeatChange={(enabled) => {
+          void handleToggleLayoutOption(LayoutOptions.BACKDROP_REPEAT, enabled);
         }}
         onClose={() => setIsLayoutSidepanelOpen(false)}
       />
@@ -352,7 +356,7 @@ function Page() {
                 onClick={()=>setIsLayoutSidepanelOpen(prev=>!prev)}
                 className="flex h-9 w-max items-center justify-center gap-2 rounded-2xl px-4 text-sm font-medium">
                 <LayoutDashboard size={16} />
-                Layout
+                {lang.data.app.profile.layout.button}
               </Button>
             </AnimateIcon>
             {canEditProfile && (
@@ -464,7 +468,7 @@ function Page() {
 
         <div
           className={cn(
-            "relative w-full overflow-hidden rounded-3xl border border-border/70 bg-background shadow-xs",
+            "relative w-full h-[calc(100dvh-112px-6rem)] overflow-hidden rounded-3xl border border-border/70 bg-background shadow-xs",
           )}
         >
           <div className="relative overflow-clip rounded-[calc(var(--radius-3xl)-1px)] isolate [clip-path:inset(0_round_calc(var(--radius-3xl)-1px))]">

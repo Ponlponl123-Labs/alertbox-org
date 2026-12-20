@@ -771,6 +771,48 @@
       "no_public_handle": "No public handle",
       "read_only_notice": "You have read-only access to this channel profile. Profile modifications require editor permissions.",
       "color_hex": "Color Hex:",
+      "layout": {
+        "button": "Layout",
+        "title": "Layout",
+        "close_aria": "Close layout panel",
+        "group_aria": "Profile layout",
+        "option_title": "Option",
+        "badge_new": "New",
+        "options": {
+          "full_width": {
+            "name": "Full-Width",
+            "description": "Expand container across viewport",
+            "aria": "Full-width container"
+          },
+          "backdrop_repeat": {
+            "name": "Backdrop Repeating",
+            "description": "Tile backdrop image across background",
+            "aria": "Repeat backdrop image"
+          }
+        },
+        "presets": {
+          "0": {
+            "name": "Classic",
+            "description": "Banner hero with split bio & tip card"
+          },
+          "1": {
+            "name": "Editorial",
+            "description": "Right-aligned masked banner with split bio & tip card"
+          },
+          "2": {
+            "name": "Spotlight",
+            "description": "Full-bleed banner with centered avatar & stack"
+          },
+          "3": {
+            "name": "Showcase",
+            "description": "Rounded banner card with centered avatar & stack"
+          },
+          "4": {
+            "name": "Framed",
+            "description": "Floating card over custom backdrop with overlaid header"
+          }
+        }
+      },
       "danger": {
         "title": "Channel Danger Zone",
         "description": "Permanently delete this channel and disable donation pages.",

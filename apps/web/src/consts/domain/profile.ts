@@ -20,6 +20,7 @@ export const ProfileOptions = {
  */
 export const LayoutOptions = {
   FULL_WIDTH: 1 << 0, // 1
+  BACKDROP_REPEAT: 1 << 1, // 2
 } as const;
 
 export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;

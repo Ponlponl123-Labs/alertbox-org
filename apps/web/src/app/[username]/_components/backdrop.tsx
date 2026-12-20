@@ -174,12 +174,14 @@ export interface ProfileBackdropImageProps
   extends Omit<React.ComponentProps<typeof Image>, "src" | "alt"> {
   src?: string;
   alt?: string;
+  repeat?: boolean;
 }
 
 export function ProfileBackdropImage({
   className,
   src,
   alt = "Backdrop",
+  repeat = false,
   fill,
   width,
   height,
@@ -277,8 +279,14 @@ export function ProfileBackdropImage({
         }}
         className={cn(
           "absolute inset-0 will-change-[transform,opacity,filter]",
+          repeat && "bg-repeat bg-top",
           className,
         )}
+        style={
+          repeat
+            ? { backgroundImage: `url(${JSON.stringify(backdropUrl)})` }
+            : undefined
+        }
       >
         <Image
           ref={imgRef}
@@ -294,7 +302,11 @@ export function ProfileBackdropImage({
             markLoaded(backdropUrl);
             onLoad?.(e);
           }}
-          className={cn("object-cover", isFill ? "size-full" : undefined, className)}
+          className={cn(
+            repeat ? "hidden" : "object-cover",
+            !repeat && isFill ? "size-full" : undefined,
+            className,
+          )}
           {...props}
         />
       </motion.div>

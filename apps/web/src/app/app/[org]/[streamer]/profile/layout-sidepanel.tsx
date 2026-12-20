@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import { useStore } from "zustand";
 import { AnimatePresence, motion } from "motion/react";
 import { LayoutIcon } from "@phosphor-icons/react/dist/icons/Layout";
 import { CaretLeftIcon } from "@phosphor-icons/react/dist/icons/CaretLeft";
 import { CaretUpIcon } from "@phosphor-icons/react/dist/icons/CaretUp";
 import { SlidersHorizontalIcon } from "@phosphor-icons/react/dist/icons/SlidersHorizontal";
+import { coreStore } from "@/stores/core";
 import { Button } from "@/components/ui/button";
 import {
   Collapsible,
@@ -17,53 +19,28 @@ import { Spinner } from "@/components/ui/spinner";
 import { Switch } from "@/components/ui/switch";
 import { LayoutSkeletonPreview } from "@/app/[username]/PublicProfileClient";
 import { cn } from "@/lib/utils";
+import { AutoHeight } from "@/components/animate-ui/primitives/effects/auto-height";
 
 export interface LayoutSidepanelProps {
   open: boolean;
   value: number;
   accentColor?: string;
   fullWidth?: boolean;
+  backdropRepeat?: boolean;
   isSaving?: boolean;
   disabled?: boolean;
   onChange: (layoutId: number) => void;
   onFullWidthChange?: (fullWidth: boolean) => void;
+  onBackdropRepeatChange?: (backdropRepeat: boolean) => void;
   onClose: () => void;
 }
 
-interface LayoutOption {
-  id: number;
-  name: string;
-  description: string;
-  badge?: string;
-}
-
-const LAYOUT_OPTIONS: readonly LayoutOption[] = [
-  {
-    id: 0,
-    name: "Classic",
-    description: "Banner hero with split bio & tip card",
-  },
-  {
-    id: 1,
-    name: "Modern",
-    description: "Centered spotlight card layout",
-    badge: "New",
-  },
-  {
-    id: 2,
-    name: "Spotlight Alt",
-    description: "Centered spotlight layout preset #2",
-  },
-  {
-    id: 3,
-    name: "Spotlight Alt",
-    description: "Centered spotlight layout preset #2",
-  },
-  {
-    id: 4,
-    name: "Spotlight Alt",
-    description: "Centered spotlight layout preset #2",
-  },
+const LAYOUT_PRESETS = [
+  { id: 0 as const },
+  { id: 1 as const, badge: true },
+  { id: 2 as const },
+  { id: 3 as const },
+  { id: 4 as const, badge: true },
 ] as const;
 
 export function LayoutSidepanel({
@@ -71,18 +48,27 @@ export function LayoutSidepanel({
   value,
   accentColor = "#6366f1",
   fullWidth,
+  backdropRepeat,
   isSaving = false,
   disabled = false,
   onChange,
   onFullWidthChange,
+  onBackdropRepeatChange,
   onClose,
 }: LayoutSidepanelProps) {
+  const t = useStore(coreStore, (s) => s.lang.data.app.profile.layout);
   const [internalFullWidth, setInternalFullWidth] = useState(false);
+  const [internalBackdropRepeat, setInternalBackdropRepeat] = useState(false);
   const isFullWidth = fullWidth ?? internalFullWidth;
+  const isBackdropRepeat = backdropRepeat ?? internalBackdropRepeat;
   const isFullWidthDisabled = disabled || value === 2;
   const handleFullWidthChange = (next: boolean) => {
     if (fullWidth === undefined) setInternalFullWidth(next);
     onFullWidthChange?.(next);
+  };
+  const handleBackdropRepeatChange = (next: boolean) => {
+    if (backdropRepeat === undefined) setInternalBackdropRepeat(next);
+    onBackdropRepeatChange?.(next);
   };
 
   return (
@@ -96,14 +82,14 @@ export function LayoutSidepanel({
         >
           <div className="flex w-full p-3 bg-card border-b border-border/70 items-center h-max gap-2 font-medium text-base">
             <LayoutIcon size={20} />
-            <h2 className="text-sm font-semibold">Layout</h2>
+            <h2 className="text-sm font-semibold">{t.title}</h2>
             {isSaving && <Spinner className="size-3.5 text-muted-foreground ml-1" />}
             <Button
               variant="ghost"
               size="icon"
               onClick={onClose}
               className="ml-auto rounded-lg size-8"
-              aria-label="Close layout panel"
+              aria-label={t.close_aria}
             >
               <CaretLeftIcon size={18} />
             </Button>
@@ -112,19 +98,20 @@ export function LayoutSidepanel({
           <ScrollArea className="flex flex-1 min-h-0 min-w-0">
             <div
               role="radiogroup"
-              aria-label="Profile layout"
+              aria-label={t.group_aria}
               className="flex flex-col gap-2.5 p-3"
             >
-              {LAYOUT_OPTIONS.map((option) => {
-                const selected = value === option.id;
+              {LAYOUT_PRESETS.map((preset) => {
+                const option = t.presets[String(preset.id) as "0" | "1" | "2" | "3" | "4"];
+                const selected = value === preset.id;
                 return (
                   <button
-                    key={option.id}
+                    key={preset.id}
                     type="button"
                     role="radio"
                     aria-checked={selected}
                     disabled={disabled}
-                    onClick={() => onChange(option.id)}
+                    onClick={() => onChange(preset.id)}
                     className={cn(
                       "group w-full text-left rounded-xl border p-2.5 flex flex-col gap-2.5 transition-all outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       selected
@@ -134,7 +121,7 @@ export function LayoutSidepanel({
                     )}
                   >
                     <LayoutSkeletonPreview
-                      layoutId={option.id}
+                      layoutId={preset.id}
                       selected={selected}
                       accentColor={accentColor}
                     />
@@ -144,9 +131,9 @@ export function LayoutSidepanel({
                           <span className="text-xs font-semibold text-foreground">
                             {option.name}
                           </span>
-                          {option.badge && (
+                          {"badge" in preset && preset.badge && (
                             <span className="px-1.5 py-px rounded-md bg-primary/10 text-primary text-[10px] font-semibold">
-                              {option.badge}
+                              {t.badge_new}
                             </span>
                           )}
                         </div>
@@ -178,7 +165,7 @@ export function LayoutSidepanel({
             <CollapsibleTrigger className="group flex w-full items-center justify-between px-3 py-2.5 text-xs font-semibold text-foreground hover:bg-muted/50 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset">
               <span className="flex items-center gap-2">
                 <SlidersHorizontalIcon size={15} className="text-muted-foreground" />
-                Option
+                {t.option_title}
               </span>
               <CaretUpIcon
                 size={14}
@@ -186,7 +173,7 @@ export function LayoutSidepanel({
               />
             </CollapsibleTrigger>
             <CollapsibleContent className="overflow-hidden border-t border-border/70">
-              <div className="p-1">
+              <AutoHeight className="p-1">
                 <label
                   className={cn(
                     "flex items-center justify-between gap-3 rounded-md p-2.5 transition-all select-none",
@@ -196,10 +183,10 @@ export function LayoutSidepanel({
                 >
                   <div className="min-w-0">
                     <div className="text-xs font-semibold text-foreground">
-                      Full-Width
+                      {t.options.full_width.name}
                     </div>
                     <p className="text-[11px] text-muted-foreground leading-snug mt-0.5">
-                      Expand container across viewport
+                      {t.options.full_width.description}
                     </p>
                   </div>
                   <Switch
@@ -207,10 +194,35 @@ export function LayoutSidepanel({
                     checked={isFullWidth}
                     disabled={isFullWidthDisabled}
                     onCheckedChange={handleFullWidthChange}
-                    aria-label="Full-width container"
+                    aria-label={t.options.full_width.aria}
                   />
                 </label>
-              </div>
+                {value === 4 && (
+                  <label
+                    className={cn(
+                      "flex items-center justify-between gap-3 rounded-md p-2.5 transition-all select-none",
+                      isBackdropRepeat && !disabled && "bg-secondary/30 hover:bg-secondary/60",
+                      disabled && "opacity-50 cursor-not-allowed",
+                    )}
+                  >
+                    <div className="min-w-0">
+                      <div className="text-xs font-semibold text-foreground">
+                        {t.options.backdrop_repeat.name}
+                      </div>
+                      <p className="text-[11px] text-muted-foreground leading-snug mt-0.5">
+                        {t.options.backdrop_repeat.description}
+                      </p>
+                    </div>
+                    <Switch
+                      size="sm"
+                      checked={isBackdropRepeat}
+                      disabled={disabled}
+                      onCheckedChange={handleBackdropRepeatChange}
+                      aria-label={t.options.backdrop_repeat.aria}
+                    />
+                  </label>
+                )}
+              </AutoHeight>
             </CollapsibleContent>
           </Collapsible>
         </motion.aside>
