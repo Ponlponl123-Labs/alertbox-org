@@ -12,11 +12,12 @@ RUN --mount=type=cache,id=bun-cache,target=/root/.bun/install/cache \
 COPY apps/api/tsconfig.json apps/api/tsconfig.types.json ./apps/api/
 COPY apps/api/src ./apps/api/src
 RUN --mount=type=cache,id=next-cache,target=/app/apps/web/.next/cache \
-    bun run build:types
+    bun run --cwd apps/api build:types
 
 COPY apps/web ./apps/web
 WORKDIR /app/apps/web
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV NODE_OPTIONS="--max-old-space-size=1536"
 RUN --mount=type=cache,id=next-cache,target=/app/apps/web/.next/cache \
     bun run build
 
