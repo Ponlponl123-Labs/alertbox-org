@@ -798,6 +798,7 @@
         "change_avatar": "เปลี่ยนรูปโปรไฟล์",
         "continue_with": "ดำเนินการต่อด้วย",
         "select_other_method": "เลือกช่องทางโดเนทอื่น",
+        "open_external_fallback": "โหลดไม่ขึ้น? เปิด {provider} โดยตรง",
         "terms_prefix": "การดำเนินการโดเนทถือว่าคุณยอมรับ ",
         "terms_link": "ข้อกำหนดการใช้งาน",
         "terms_suffix": " และเงื่อนไขของผู้ให้บริการชำระเงิน",

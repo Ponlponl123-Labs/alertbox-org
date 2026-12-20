@@ -59,7 +59,7 @@ export default function ProfileLayout0() {
   return (
     <>
       <ProfileBanner variant="parallax" className="bg-transparent">
-        <ProfileBannerParallax className="w-2/3 ml-auto">
+        <ProfileBannerParallax className="w-2/3 ml-auto max-h-[82dvh]">
           <ProfileBannerImage width={720} height={288} className="w-full min-h-96 mask-b-from-25% mask-l-from-25%" />
           <div className="backdrop-blur-md mask-t-from-0% inset-0 absolute" />
         </ProfileBannerParallax>

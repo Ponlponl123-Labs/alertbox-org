@@ -798,6 +798,7 @@
         "change_avatar": "Change Avatar",
         "continue_with": "Continue with",
         "select_other_method": "Select other tipping method",
+        "open_external_fallback": "Not loading? Open {provider} directly",
         "terms_prefix": "By processing to donation means you're agreeing to both our ",
         "terms_link": "terms of service",
         "terms_suffix": " and the payment provider's terms",

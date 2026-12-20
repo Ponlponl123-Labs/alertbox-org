@@ -225,7 +225,7 @@ function BmacPage() {
         </div>
       </div>
 
-      <Collapsible.Root defaultOpen>
+      <Collapsible.Root>
         <AnimateIcon animateOnHover="default-loop">
           <Collapsible.Trigger className="w-full p-3 rounded-xl not-data-panel-open:bg-muted/40 data-panel-open:bg-muted font-semibold text-xs flex gap-3 items-center justify-start text-start group/accordion-trigger">
             <ArrowDown01 animateOnHover className="size-4 group-aria-expanded/accordion-trigger:rotate-180 transition-all" />
@@ -525,9 +525,9 @@ function BmacPage() {
                 <iframe
                   className="w-96 h-172 border-0 rounded-sm bg-white scale-75 pointer-events-none"
                   tabIndex={-1}
-                  src={`https://buymeacoffee.com/widget/page/${encodeURIComponent(debouncedUsername)}`}
+                  src={`https://buymeacoffee.com/widget/page/${encodeURIComponent(debouncedUsername)}?description=${encodeURIComponent("Support me on Buy me a coffee!")}&color=%23FFDD00`}
                   title={lang.data.app.connections.providers.bmac.name}
-                  sandbox="allow-scripts allow-forms allow-same-origin"
+                  allow="publickey-credentials-get *; payment *"
                   referrerPolicy="strict-origin-when-cross-origin"
                   style={{ colorScheme: "light", scrollbarWidth: "thin" }}
                   loading="lazy"

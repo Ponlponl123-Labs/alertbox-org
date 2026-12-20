@@ -224,7 +224,7 @@ function KofiPage() {
         </div>
       </div>
 
-      <Collapsible.Root defaultOpen>
+      <Collapsible.Root>
         <AnimateIcon animateOnHover="default-loop">
           <Collapsible.Trigger className="w-full p-3 rounded-xl not-data-panel-open:bg-muted/40 data-panel-open:bg-muted font-semibold text-xs flex gap-3 items-center justify-start text-start group/accordion-trigger">
             <ArrowDown01 animateOnHover className="size-4 group-aria-expanded/accordion-trigger:rotate-180 transition-all" />

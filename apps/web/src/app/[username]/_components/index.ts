@@ -10,6 +10,21 @@ export {
 export { PROFILE_STAGGER, PROFILE_FADE_UP } from "./motion";
 
 export {
+  ProfileBackdrop,
+  ProfileBackdropImage,
+  ProfileBackdropFallback,
+  ProfileBackdropOverlay,
+  ProfileBackdropUploadTrigger,
+  ProfileBackdropRemoveTrigger,
+  type ProfileBackdropProps,
+  type ProfileBackdropImageProps,
+  type ProfileBackdropFallbackProps,
+  type ProfileBackdropOverlayProps,
+  type ProfileBackdropUploadTriggerProps,
+  type ProfileBackdropRemoveTriggerProps,
+} from "./backdrop";
+
+export {
   ProfileBanner,
   ProfileBannerParallax,
   ProfileBannerImage,

@@ -5,11 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useStore } from "zustand";
 import { AnimateIcon } from "@animate-ui/react/icons";
+import { AnimatePresence, motion } from "motion/react";
 
 import { coreStore } from "@/stores/core";
 import { isSafeIframeHandle } from "@/lib/security/security";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Spinner } from "@/components/ui/spinner";
 import { PageTransition } from "@/components/animate-ui/components/page-transition";
 import { AutoHeight } from "@/components/animate-ui/primitives/effects/auto-height";
 import { ArrowRight01 } from "@/components/animate-ui/icons/hugeicons/arrow-right-01";
@@ -76,7 +78,7 @@ export function ProfilePaymentTrigger({
         data-method={method.id}
         data-selected={isSelected || undefined}
         className={cn(
-          "p-3.5 w-full border border-border/80 bg-background/60 hover:bg-primary hover:text-primary-foreground hover:border-primary rounded-2xl font-semibold h-max flex items-center justify-start gap-3 transition-colors",
+          "p-3.5 w-full border border-border/80 bg-background/60 hover:bg-primary hover:text-primary-foreground hover:border-primary rounded-2xl font-semibold h-max flex items-center justify-start gap-3",
           className,
         )}
         onClick={handleClick}
@@ -232,40 +234,84 @@ export function ProfilePaymentEmbed({
   className,
   renderCustom,
 }: ProfilePaymentEmbedProps) {
+  const pp = useStore(coreStore, (s) => s.lang.data.app.profile.public_page);
   const { profile, selectedMethod } = usePublicProfile();
+  const [loadedSrc, setLoadedSrc] = React.useState<string | null>(null);
   if (!selectedMethod) return null;
 
-  if (selectedMethod === "kofi" && isSafeIframeHandle(profile.kofiUsername)) {
-    return (
-      <iframe
-        data-slot="profile-payment-embed"
-        data-method="kofi"
-        className={cn("w-full h-172 border-0 rounded-xl bg-white", className)}
-        src={`https://ko-fi.com/${encodeURIComponent(profile.kofiUsername!)}/?hidefeed=true&widget=true&embed=true&preview=true`}
-        title="Ko-fi"
-        allow="payment"
-        sandbox={IFRAME_SANDBOX}
-        referrerPolicy="strict-origin-when-cross-origin"
-        style={{ colorScheme: "light", scrollbarWidth: "thin" }}
-        loading="lazy"
-      />
-    );
-  }
+  const embedConfig =
+    selectedMethod === "kofi" && isSafeIframeHandle(profile.kofiUsername)
+      ? {
+          src: `https://ko-fi.com/${encodeURIComponent(profile.kofiUsername!)}/?hidefeed=true&widget=true&embed=true&preview=true`,
+          href: `https://ko-fi.com/${encodeURIComponent(profile.kofiUsername!)}`,
+          title: "Ko-fi",
+          sandbox: IFRAME_SANDBOX,
+        }
+      : selectedMethod === "bmac" && isSafeIframeHandle(profile.bmacUsername)
+        ? {
+            src: `https://buymeacoffee.com/widget/page/${encodeURIComponent(profile.bmacUsername!)}?description=${encodeURIComponent("Support me on Buy me a coffee!")}&color=%23FFDD00`,
+            href: `https://buymeacoffee.com/${encodeURIComponent(profile.bmacUsername!)}`,
+            title: "Buy Me a Coffee",
+            sandbox: undefined,
+          }
+        : null;
 
-  if (selectedMethod === "bmac" && isSafeIframeHandle(profile.bmacUsername)) {
+  if (embedConfig) {
+    const isLoaded = loadedSrc === embedConfig.src;
     return (
-      <iframe
-        data-slot="profile-payment-embed"
-        data-method="bmac"
-        className={cn("w-full h-172 border-0 rounded-xl bg-white", className)}
-        src={`https://buymeacoffee.com/widget/page/${encodeURIComponent(profile.bmacUsername!)}`}
-        title="Buy Me a Coffee"
-        allow="payment"
-        sandbox={IFRAME_SANDBOX}
-        referrerPolicy="strict-origin-when-cross-origin"
-        style={{ colorScheme: "light", scrollbarWidth: "thin" }}
-        loading="lazy"
-      />
+      <div className="flex flex-col items-center gap-2 w-full">
+        <div
+          data-slot="profile-payment-embed"
+          data-method={selectedMethod}
+          data-loaded={isLoaded || undefined}
+          className={cn(
+            "relative w-full h-172 overflow-hidden rounded-xl bg-white",
+            className,
+          )}
+        >
+          <AnimatePresence>
+            {!isLoaded && (
+              <motion.div
+                key="embed-loading"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, filter: "blur(6px)" }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute inset-0 flex items-center justify-center bg-muted/60 backdrop-blur-sm pointer-events-none"
+              >
+                <Spinner className="size-6 text-muted-foreground" />
+              </motion.div>
+            )}
+          </AnimatePresence>
+          <motion.iframe
+            key={embedConfig.src}
+            initial={{ opacity: 0, y: -18, filter: "blur(8px)" }}
+            animate={
+              isLoaded
+                ? { opacity: 1, y: 0, filter: "blur(0px)" }
+                : { opacity: 0, y: -18, filter: "blur(8px)" }
+            }
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="size-full border-0 rounded-[inherit] bg-white"
+            src={embedConfig.src}
+            title={embedConfig.title}
+            allow="publickey-credentials-get *; payment *"
+            sandbox={embedConfig.sandbox}
+            referrerPolicy="strict-origin-when-cross-origin"
+            style={{ colorScheme: "light", scrollbarWidth: "thin" }}
+            loading="lazy"
+            onLoad={() => setLoadedSrc(embedConfig.src)}
+          />
+        </div>
+        <Link
+          href={embedConfig.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs text-muted-foreground hover:text-foreground transition-colors text-center underline underline-offset-2"
+        >
+          {pp.open_external_fallback.replace("{provider}", embedConfig.title)}
+        </Link>
+      </div>
     );
   }
 

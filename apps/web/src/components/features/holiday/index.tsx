@@ -4,7 +4,7 @@ import { memo } from "react";
 import { ChristmasOverlay } from "./christmas";
 
 const HOLIDAYS = [
-  { start: 1222, end: 1230, Component: ChristmasOverlay },
+  { start: 1219, end: 1230, Component: ChristmasOverlay },
 ] as const;
 
 const VIEW_TRANSITION_CSS =

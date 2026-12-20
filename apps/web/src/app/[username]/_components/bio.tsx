@@ -139,11 +139,11 @@ export function ProfileBioValue({
       data-slot="profile-bio-value"
       data-editable={canInlineClick || undefined}
       className={cn(
-        "text-sm font-sans text-muted-foreground mt-4 leading-relaxed whitespace-pre-wrap max-w-lg wrap-break-word select-none",
+        "w-full min-w-0 text-sm font-sans text-muted-foreground mt-4 leading-relaxed whitespace-pre-wrap max-w-lg wrap-anywhere select-none",
         align === "center" && "text-center",
         canInlineClick &&
           (align === "center"
-            ? "px-2 py-1 hover:bg-foreground/10 rounded-lg transition-interactive cursor-pointer group inline-flex items-center gap-1.5"
+            ? "px-2 py-1 hover:bg-foreground/10 rounded-lg transition-interactive cursor-pointer group inline-flex items-center justify-center gap-1.5"
             : "p-1 -m-1 hover:bg-foreground/10 rounded-sm transition-interactive cursor-pointer group flex items-start gap-1.5"),
         className,
       )}
@@ -153,7 +153,7 @@ export function ProfileBioValue({
       }}
       {...props}
     >
-      <span>{profile.bio || noBioLabel}</span>
+      <span className="min-w-0">{profile.bio || noBioLabel}</span>
       {canInlineClick && showEditIcon && (
         <PencilEdit02
           size={14}
@@ -193,7 +193,7 @@ export function ProfileBio({
       data-editing={isEditingBio || undefined}
       variants={variants}
       className={cn(
-        "w-full flex flex-col",
+        "w-full min-w-0 flex flex-col",
         align === "center" ? "items-center" : "items-start",
         className,
       )}

@@ -67,7 +67,7 @@ export default function ProfileLayout3() {
           isFullWidth ? "min-h-96" : "min-h-0 h-72"
         )}>
           <div className={cn(
-            isFullWidth ? "min-h-96" : "min-h-0 h-72"
+            isFullWidth ? "min-h-96" : "min-h-0 max-h-[82dvh] h-72"
           )}>
             <ProfileBannerImage width={720} height={288} className={cn(
               isFullWidth ? "min-h-96" : "min-h-0 h-72"
