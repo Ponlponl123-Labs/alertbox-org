@@ -96,7 +96,10 @@ export const streamerUpdateResponseSchema = t.Object({
   bio: t.Nullable(t.String()),
   avatar: t.Nullable(t.String()),
   banner: t.Nullable(t.String()),
+  backdrop: t.Optional(t.Nullable(t.String())),
   accentColor: t.Nullable(t.Any()),
+  layoutId: t.Optional(t.Number()),
+  layoutOption: t.Optional(t.Number()),
 }, { description: "Updated streamer channel profile" });
 
 export const streamerTransactionsResponseSchema = t.Object({

@@ -15,6 +15,13 @@ export const ProfileOptions = {
   // Reserved for future options
 } as const;
 
+/**
+ * Bitmask flags representing public profile layout options.
+ */
+export const LayoutOptions = {
+  FULL_WIDTH: 1 << 0, // 1
+} as const;
+
 export const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
 export const RESERVED_NAMES = new Set([

@@ -248,6 +248,7 @@ export interface Streamer {
   accentColor: Generated<number>;
   auditLogCount: Generated<number>;
   avatar: Generated<string | null>;
+  backdrop: Generated<string | null>;
   badges: Generated<number>;
   banner: Generated<string | null>;
   bio: Generated<string | null>;
@@ -256,6 +257,7 @@ export interface Streamer {
   displayName: string;
   id: Generated<number>;
   layoutId: Generated<number>;
+  layoutOption: Generated<number>;
   name: string;
   options: Generated<number>;
   orgId: number;

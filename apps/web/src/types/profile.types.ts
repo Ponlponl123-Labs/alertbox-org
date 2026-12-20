@@ -15,8 +15,10 @@ export interface PublicProfileData {
   bio: string | null;
   avatar: string | null;
   banner: string | null;
+  backdrop?: string | null;
   accentColor: number;
   layoutId?: number;
+  layoutOption?: number;
   badges: number;
   twitch: string | null;
   youtube: string | null;

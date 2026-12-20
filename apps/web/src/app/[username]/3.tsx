@@ -4,12 +4,18 @@ import { cn } from "@/lib/utils";
 import { useStore } from "zustand";
 import { motion, Variants } from "motion/react";
 import { coreStore } from "@/stores/core";
+import { LayoutOptions } from "@/consts/domain/profile";
 import {
   PROFILE_FADE_UP,
   PROFILE_STAGGER,
   ProfileAvatar,
   ProfileBadges,
   ProfileBanner,
+  ProfileBannerImage,
+  ProfileBannerOverlay,
+  ProfileBannerParallax,
+  ProfileBannerRemoveTrigger,
+  ProfileBannerUploadTrigger,
   ProfileBio,
   ProfileHandle,
   ProfileName,
@@ -35,29 +41,52 @@ const fadeInUp: Variants = {
 };
 
 export default function ProfileLayout3() {
-  const { activeMethods } = usePublicProfile();
+  const { activeMethods, profile } = usePublicProfile();
+  const isFullWidth = ((profile.layoutOption ?? 0) & LayoutOptions.FULL_WIDTH) !== 0;
   const continueWith = useStore(
     coreStore,
     (s) => s.lang.data.app.profile.public_page.continue_with,
   );
 
   return (
-    <div className="flex flex-col items-center w-full px-4 sm:px-6 py-8 md:py-12">
+    <div className={cn(
+      "flex flex-col items-center w-full px-4 sm:px-6 py-8 md:py-12",
+      isFullWidth && "p-1! md:p-2"
+    )}>
       <motion.main
         initial="hidden"
         animate="show"
         variants={PROFILE_STAGGER}
-        className="w-full max-w-2xl flex flex-col items-center pb-20"
+        className={cn(
+          "w-full flex flex-col items-center pb-20",
+          isFullWidth ? "max-w-none" : "max-w-2xl",
+        )}
       >
-        <ProfileBanner variant="card" />
+        <ProfileBanner variant="parallax" className={cn(
+          "bg-transparent -mb-18 rounded-2xl mask-none",
+          isFullWidth ? "min-h-96" : "min-h-0 h-72"
+        )}>
+          <div className={cn(
+            isFullWidth ? "min-h-96" : "min-h-0 h-72"
+          )}>
+            <ProfileBannerImage width={720} height={288} className={cn(
+              isFullWidth ? "min-h-96" : "min-h-0 h-72"
+            )} />
+            <div className="backdrop-blur-md mask-t-from-0% inset-0 absolute" />
+          </div>
+          <ProfileBannerOverlay className="p-1 z-50">
+            <ProfileBannerUploadTrigger className="inset-0 scale-110! opacity-0 hover:opacity-40" />
+            <ProfileBannerRemoveTrigger className="right-2 top-2" />
+          </ProfileBannerOverlay>
+        </ProfileBanner>
 
-        <ProfileAvatar className="-mt-14 sm:-mt-16 z-30 ring-4 ring-background shadow-md" />
+        <ProfileAvatar className="mt-0 z-30 ring-4 ring-background shadow-md" />
 
-        <ProfileName align="center" />
+        <ProfileName align="center" className="z-10" />
 
-        <ProfileHandle />
+        <ProfileHandle className="z-10" />
 
-        <ProfileBadges className="justify-center" />
+        <ProfileBadges className="justify-center z-10" />
 
         <ProfileBio align="center" />
 

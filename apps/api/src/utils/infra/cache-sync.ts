@@ -88,8 +88,10 @@ export async function updateStreamerCache(
     bio?: string | null;
     avatar?: string | null;
     banner?: string | null;
+    backdrop?: string | null;
     accentColor?: number;
     layoutId?: number;
+    layoutOption?: number;
     uri?: string | null;
     uriCooldownEnd?: Date | string | null;
     publishedAt?: Date | string | null;
@@ -159,8 +161,10 @@ export async function updateStreamerCache(
           ...(streamer.bio !== undefined ? { bio: streamer.bio } : {}),
           ...(streamer.avatar !== undefined ? { avatar: streamer.avatar } : {}),
           ...(streamer.banner !== undefined ? { banner: streamer.banner } : {}),
+          ...(streamer.backdrop !== undefined ? { backdrop: streamer.backdrop } : {}),
           ...(streamer.accentColor !== undefined ? { accentColor: streamer.accentColor } : {}),
           ...(streamer.layoutId !== undefined ? { layoutId: streamer.layoutId } : {}),
+          ...(streamer.layoutOption !== undefined ? { layoutOption: streamer.layoutOption } : {}),
           ...(streamer.uri !== undefined ? { uri: streamer.uri } : {}),
           ...(streamer.uriCooldownEnd !== undefined
             ? {
@@ -209,8 +213,10 @@ export async function updateStreamerCache(
                   if (streamer.bio !== undefined) s.bio = streamer.bio;
                   if (streamer.avatar !== undefined) s.avatar = streamer.avatar;
                   if (streamer.banner !== undefined) s.banner = streamer.banner;
+                  if (streamer.backdrop !== undefined) s.backdrop = streamer.backdrop;
                   if (streamer.accentColor !== undefined) s.accentColor = streamer.accentColor;
                   if (streamer.layoutId !== undefined) s.layoutId = streamer.layoutId;
+                  if (streamer.layoutOption !== undefined) s.layoutOption = streamer.layoutOption;
                   if (streamer.uri !== undefined) s.uri = streamer.uri;
                   if (streamer.publishedAt !== undefined) {
                     s.publishedAt = streamer.publishedAt

@@ -98,10 +98,12 @@ export interface Streamer {
   bio: string | null;
   avatar: string | null;
   banner: string | null;
+  backdrop: string | null;
   options: Generated<number>;
   badges: Generated<number>;
   accentColor: Generated<number>;
   layoutId: Generated<number>;
+  layoutOption: Generated<number>;
   uri: string | null;
   uriCooldownEnd: Date | string | null;
   publishedAt: Date | string | null;

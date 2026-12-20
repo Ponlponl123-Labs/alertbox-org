@@ -183,6 +183,14 @@ export const endpoint = new Elysia()
         data.layoutId = body.layoutId;
       }
 
+      if (body.layoutOption !== undefined) {
+        data.layoutOption = body.layoutOption;
+      }
+
+      if (body.backdrop !== undefined) {
+        data.backdrop = body.backdrop ? body.backdrop.trim().slice(0, 512) : null;
+      }
+
       if (body.isPublished !== undefined || body.published !== undefined) {
         const shouldPublish = body.isPublished ?? body.published;
         data.publishedAt = shouldPublish ? new Date() : null;
@@ -217,8 +225,10 @@ export const endpoint = new Elysia()
           bio: updated.bio,
           avatar: updated.avatar,
           banner: updated.banner,
+          backdrop: updated.backdrop,
           accentColor: updated.accentColor,
           layoutId: updated.layoutId,
+          layoutOption: updated.layoutOption,
           uri: updated.uri,
           publishedAt: updated.publishedAt,
         },
@@ -255,8 +265,10 @@ export const endpoint = new Elysia()
         bio: updated.bio,
         avatar: updated.avatar,
         banner: updated.banner,
+        backdrop: updated.backdrop,
         accentColor: updated.accentColor,
         layoutId: updated.layoutId,
+        layoutOption: updated.layoutOption,
       };
     },
     {
@@ -271,7 +283,9 @@ export const endpoint = new Elysia()
         displayName: t.Optional(t.String({ minLength: 1, maxLength: 64, description: "Public display name", examples: ["Creator One"] })),
         bio: t.Optional(t.Nullable(t.String({ maxLength: 1000, description: "Creator bio text" }))),
         accentColor: t.Optional(t.Nullable(t.Union([t.String({ description: "Hex color e.g. #7c3aed" }), t.Number({ description: "Color integer value" })]))),
-        layoutId: t.Optional(t.Integer({ minimum: 0, maximum: 2, description: "Public profile layout preset ID (0 = Classic, 1 = Modern, 2 = Spotlight Alt)" })),
+        layoutId: t.Optional(t.Integer({ minimum: 0, maximum: 4, description: "Public profile layout preset ID (0 = Classic, 1 = Modern, 2 = Spotlight Alt)" })),
+        layoutOption: t.Optional(t.Integer({ minimum: 0, description: "Bitmask flags for public profile layout options" })),
+        backdrop: t.Optional(t.Nullable(t.String({ maxLength: 512, description: "Backdrop image URL or CDN path" }))),
         avatar: t.Optional(
           t.Nullable(
             t.File({

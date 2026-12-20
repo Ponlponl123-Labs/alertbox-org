@@ -10,6 +10,11 @@ import {
   ProfileAvatar,
   ProfileBadges,
   ProfileBanner,
+  ProfileBannerImage,
+  ProfileBannerOverlay,
+  ProfileBannerParallax,
+  ProfileBannerRemoveTrigger,
+  ProfileBannerUploadTrigger,
   ProfileBio,
   ProfileHandle,
   ProfileName,
@@ -42,14 +47,25 @@ export default function ProfileLayout2() {
   );
 
   return (
-    <div className="flex flex-col items-center w-full px-4 sm:px-6 py-8 md:py-12">
+    <div className="flex flex-col items-center w-full">
       <motion.main
         initial="hidden"
         animate="show"
         variants={PROFILE_STAGGER}
-        className="w-full max-w-2xl flex flex-col items-center pb-20"
+        className={cn(
+          "w-full flex flex-col items-center pb-20"
+        )}
       >
-        <ProfileBanner variant="card" />
+        <ProfileBanner variant="parallax" className="bg-transparent">
+          <ProfileBannerParallax>
+            <ProfileBannerImage width={720} height={288} className="w-full min-h-96 mask-b-from-25%" />
+            <div className="backdrop-blur-md mask-t-from-0% inset-0 absolute" />
+          </ProfileBannerParallax>
+          <ProfileBannerOverlay className="p-1 z-50">
+            <ProfileBannerUploadTrigger className="inset-0 scale-110! opacity-0 hover:opacity-40" />
+            <ProfileBannerRemoveTrigger className="right-2 top-2" />
+          </ProfileBannerOverlay>
+        </ProfileBanner>
 
         <ProfileAvatar className="-mt-14 sm:-mt-16 z-30 ring-4 ring-background shadow-md" />
 
@@ -99,15 +115,15 @@ export function SkeletonPreview({
   const accentStyle = selected ? { backgroundColor: accentColor } : undefined;
 
   return (
-    <div className="relative w-full aspect-16/10 rounded-lg border border-border/60 bg-background overflow-hidden flex flex-col items-center p-2 gap-1.5">
+    <div className="relative w-full aspect-16/10 rounded-lg border border-border/60 bg-background overflow-hidden flex flex-col items-center gap-1.5">
       <div
         className={cn(
-          "w-32 h-7 rounded-md shrink-0 transition-colors",
+          "w-full h-16 shrink-0 transition-colors mask-b-from-25%",
           selected ? "opacity-30" : "bg-muted-foreground/15",
         )}
         style={accentStyle}
       />
-      <div className="-mt-4.5 size-6 rounded-full border-2 border-background bg-muted-foreground/25 shrink-0" />
+      <div className="-mt-12 size-6 rounded-full border-2 border-background bg-muted-foreground/25 shrink-0" />
       <div className="w-16 h-1.5 -mt-0.5 rounded-full bg-foreground/25" />
       <div className="w-24 h-1 -mt-0.5 rounded-full bg-muted-foreground/20" />
       <div className="flex gap-1">

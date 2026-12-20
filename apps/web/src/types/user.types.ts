@@ -52,10 +52,12 @@ export interface Profile {
   bio: string | null;
   avatar: string | null;
   banner: string | null;
+  backdrop?: string | null;
   options: number;
   badges: number;
   accentColor: number;
   layoutId?: number;
+  layoutOption?: number;
   uri: string | null;
   uriCooldownEnd: string | null;
   publishedAt: string | null;

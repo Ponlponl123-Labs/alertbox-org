@@ -49,6 +49,7 @@ import { useUserContext } from "@/contexts/user";
 import { motion } from "motion/react";
 import { LayoutDashboard } from "@/components/animate-ui/icons/hugeicons/layout-dashboard";
 import { LayoutSidepanel } from "./layout-sidepanel";
+import { LayoutOptions } from "@/consts/domain/profile";
 
 const ACCENT_PRESETS = [
   { value: "#6366f1", label: "Indigo" },
@@ -76,6 +77,12 @@ function Page() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [isLayoutSidepanelOpen, setIsLayoutSidepanelOpen] = useState(false);
 
+  useEffect(() => {
+    if (window.matchMedia("(min-width: 1280px)").matches) {
+      setIsLayoutSidepanelOpen(true);
+    }
+  }, []);
+
   const targetOrg = activeOrg?.slug || activeOrg?.id || (routeParams?.org as string);
   const currentStreamer = activeStreamer;
 
@@ -84,6 +91,7 @@ function Page() {
     : "#6366f1";
   const [accentColor, setAccentColor] = useState(savedAccentHex);
   const [layoutId, setLayoutId] = useState<number>(currentStreamer?.layoutId ?? 0);
+  const [layoutOption, setLayoutOption] = useState<number>(currentStreamer?.layoutOption ?? 0);
 
   const prevStreamerIdRef = useRef(currentStreamer?.id);
   useEffect(() => {
@@ -93,6 +101,7 @@ function Page() {
         currentStreamer.accentColor ? numberToHexColor(currentStreamer.accentColor) : "#6366f1",
       );
       setLayoutId(currentStreamer.layoutId ?? 0);
+      setLayoutOption(currentStreamer.layoutOption ?? 0);
     }
   }, [currentStreamer]);
 
@@ -163,6 +172,37 @@ function Page() {
       }
     },
     [canEditProfile, currentStreamer, lang.data.app.account, layoutId, patchStreamer, streamerName, targetOrg],
+  );
+
+  const handleToggleLayoutOption = useCallback(
+    async (flag: number, enabled: boolean) => {
+      if (!canEditProfile || !targetOrg || !streamerName || !currentStreamer) return;
+      const prevOption = layoutOption;
+      const nextOption = enabled ? prevOption | flag : prevOption & ~flag;
+      if (nextOption === prevOption) return;
+
+      setLayoutOption(nextOption);
+      setIsSavingLayout(true);
+      try {
+        const { error } = await eden.v1
+          .org({ orgId: targetOrg })
+          .streamers({ streamerId: streamerName })
+          .patch({ layoutOption: nextOption });
+
+        if (!error) {
+          patchStreamer(currentStreamer.id, { layoutOption: nextOption });
+        } else {
+          setLayoutOption(prevOption);
+          toast.error(lang.data.app.account.error);
+        }
+      } catch {
+        setLayoutOption(prevOption);
+        toast.error(lang.data.app.account.fatal);
+      } finally {
+        setIsSavingLayout(false);
+      }
+    },
+    [canEditProfile, currentStreamer, lang.data.app.account, layoutOption, patchStreamer, streamerName, targetOrg],
   );
 
   const isUriCooldown = useUriCooldown(currentStreamer?.uriCooldownEnd);
@@ -242,7 +282,7 @@ function Page() {
   };
 
   const previewData = currentStreamer
-    ? { ...currentStreamer, accentColor: hexColorToNumber(accentColor), layoutId }
+    ? { ...currentStreamer, accentColor: hexColorToNumber(accentColor), layoutId, layoutOption }
     : null;
 
   return (
@@ -250,11 +290,15 @@ function Page() {
       <LayoutSidepanel
         open={isLayoutSidepanelOpen}
         value={layoutId}
+        fullWidth={(layoutOption & LayoutOptions.FULL_WIDTH) !== 0}
         accentColor={accentColor}
         isSaving={isSavingLayout}
         disabled={!canEditProfile}
         onChange={(id) => {
           void handleSelectLayout(id);
+        }}
+        onFullWidthChange={(enabled) => {
+          void handleToggleLayoutOption(LayoutOptions.FULL_WIDTH, enabled);
         }}
         onClose={() => setIsLayoutSidepanelOpen(false)}
       />

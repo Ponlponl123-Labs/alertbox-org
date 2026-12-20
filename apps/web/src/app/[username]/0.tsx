@@ -2,7 +2,9 @@
 
 import { cn } from "@/lib/utils";
 import { motion, type Variants } from "motion/react";
+import { LayoutOptions } from "@/consts/domain/profile";
 import {
+  usePublicProfile,
   ProfileAvatar,
   ProfileAvatarEditTrigger,
   ProfileAvatarFallback,
@@ -29,6 +31,11 @@ import {
   ProfileSocials,
   ProfileSocialsEditTrigger,
   ProfileVerifiedBadge,
+  ProfileBannerParallax,
+  ProfileBannerImage,
+  ProfileBannerOverlay,
+  ProfileBannerUploadTrigger,
+  ProfileBannerRemoveTrigger,
 } from "./_components";
 
 const stagger: Variants = {
@@ -46,15 +53,30 @@ const fadeInUp: Variants = {
 };
 
 export default function ProfileLayout0() {
+  const { profile } = usePublicProfile();
+  const isFullWidth = ((profile.layoutOption ?? 0) & LayoutOptions.FULL_WIDTH) !== 0;
+
   return (
     <>
-      <ProfileBanner variant="parallax" />
+      <ProfileBanner variant="parallax" className="bg-transparent">
+        <ProfileBannerParallax>
+          <ProfileBannerImage width={720} height={288} className="w-full min-h-96 mask-b-from-25%" />
+          <div className="backdrop-blur-md mask-t-from-0% inset-0 absolute" />
+        </ProfileBannerParallax>
+        <ProfileBannerOverlay className="p-1 z-50">
+          <ProfileBannerUploadTrigger className="inset-0 scale-110! opacity-0 hover:opacity-40" />
+          <ProfileBannerRemoveTrigger className="right-2 top-2" />
+        </ProfileBannerOverlay>
+      </ProfileBanner>
 
       <motion.main
         initial="hidden"
         animate="show"
         variants={stagger}
-        className="max-w-6xl mx-auto px-4 md:px-8 pb-24 w-full -mt-16 md:-mt-24 relative flex flex-col md:grid md:grid-cols-12 gap-8 md:gap-12 flex-1"
+        className={cn(
+          "mx-auto px-4 md:px-8 pb-24 w-full -mt-16 md:-mt-24 relative flex flex-col md:grid md:grid-cols-12 gap-8 md:gap-12 flex-1",
+          isFullWidth ? "max-w-none" : "max-w-6xl",
+        )}
       >
         <div className="md:col-span-7 flex flex-col justify-start">
           <div className="flex flex-col items-start">

@@ -186,11 +186,13 @@ export const endpoint = new Elysia()
           "bio",
           "avatar",
           "banner",
+          "backdrop",
           "uri",
           "uriCooldownEnd",
           "publishedAt",
           "accentColor",
           "layoutId",
+          "layoutOption",
         ])
         .where("id", "=", Number(streamerId))
         .where("orgId", "=", Number(orgId))
@@ -267,11 +269,13 @@ export const endpoint = new Elysia()
         bio: streamer.bio,
         avatar: streamer.avatar,
         banner: streamer.banner,
+        backdrop: streamer.backdrop,
         uri: streamer.uri,
         uriCooldownEnd: streamer.uriCooldownEnd,
         publishedAt: streamer.publishedAt,
         accentColor: streamer.accentColor,
         layoutId: streamer.layoutId,
+        layoutOption: streamer.layoutOption,
         ...extractLegacySocialFields(socials),
         socials,
         widgets: widgets.map((w) => {

@@ -15,3 +15,10 @@ export const PROFILE_BADGES = {
 export const PROFILE_OPTIONS = {
   // Reserved for future options
 } as const;
+
+/**
+ * Bitmask flags representing public profile layout options.
+ */
+export const LAYOUT_OPTIONS = {
+  FULL_WIDTH: 1 << 0, // 1
+} as const;
