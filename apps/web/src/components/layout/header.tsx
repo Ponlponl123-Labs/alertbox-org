@@ -192,18 +192,18 @@ function HeaderContent({ pathname }: { pathname: string }) {
     (state) => state.statusBannerHeight,
   );
 
-  const headerTop =
-    !isNavActive && isIndex && isScrolled
-      ? statusBannerHeight + 8
-      : isIndex || isDocs || isNavActive
-        ? statusBannerHeight
-        : 0;
-
   const windowWidth = useSyncExternalStore(
     subscribeWindowResize,
     getWindowWidth,
     getServerWindowWidth,
   );
+
+  const headerTop =
+    !isNavActive && isIndex && isScrolled && windowWidth >= 768
+      ? statusBannerHeight + 8
+      : isIndex || isDocs || isNavActive
+        ? statusBannerHeight
+        : 0;
 
   const rootMaxWidth =
     isIndex && isScrolled && windowWidth >= 768 ? 760 : windowWidth;
@@ -248,12 +248,12 @@ function HeaderContent({ pathname }: { pathname: string }) {
           isDocs
             ? "fixed h-12 bg-background/80 backdrop-blur-md border-b border-border"
             : isIndex
-              ? "md:fixed max-md:sticky max-md:-mb-2 h-16"
+              ? "fixed h-16"
               : "absolute h-16",
           isIndex
             ? "border-transparent"
             : (!isDocs && !isTranslucentHeader) && "supports-backdrop-filter:bg-background/80 supports-backdrop-filter:backdrop-blur-sm border-border border-b border-solid ",
-          isIndex && isScrolled && "md:bg-muted/60 md:backdrop-blur-lg md:rounded-3xl",
+          isIndex && isScrolled && "bg-muted/60 backdrop-blur-lg md:rounded-3xl",
           isNavActive && "fixed",
           isTranslucentHeader && "border-transparent bg-transparent",
           isGridLineHeader && "border-b border-border bg-transparent backdrop-blur-none",

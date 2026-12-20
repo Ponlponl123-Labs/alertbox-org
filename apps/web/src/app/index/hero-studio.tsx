@@ -28,7 +28,7 @@ export default function HeroStudio() {
   const hero = lang.data.pages.index.hero;
 
   return (
-    <section className="relative bg-card m-2 h-[calc(100dvh-4.5rem-var(--status-banner-height,0))] md:h-[calc(100dvh-1rem-var(--status-banner-height,0))] w-[calc(100%-1rem)] rounded-xl pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
+    <section className="relative bg-card m-2 h-[calc(100dvh-1rem-var(--status-banner-height,0))] w-[calc(100%-1rem)] rounded-xl pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
       <div className="w-full flex justify-center items-center select-none pb-20 md:pb-16 lg:pb-42 -z-10 pointer-events-none">
         <h1 className="text-[13dvw] md:text-[12dvw] font-medium tracking-tight leading-none text-foreground text-center uppercase font-sans">
           ALERTBOX<span className="text-[6dvw] font-light text-foreground/60">.org</span>
@@ -74,7 +74,7 @@ export default function HeroStudio() {
           opacity: { duration: 0.25, delay: 2.6 },
           layout: { type: "spring", stiffness: 220, damping: 22 },
         }}
-        className="absolute left-1/2 top-24 inline-flex items-center p-2 text-foreground/80 text-xs font-medium rounded-full backdrop-blur-lg bg-muted/30 shadow-2xl shadow-emerald-400/60 select-none overflow-hidden"
+        className="absolute left-1/2 top-18 md:top-24 inline-flex items-center p-2 text-foreground/80 text-xs font-medium rounded-full backdrop-blur-lg bg-muted/30 shadow-2xl shadow-emerald-400/60 select-none overflow-hidden"
       >
         <div className="shrink-0 flex items-center justify-center size-5">
           <Streamlabs className="size-4 not-dark:fill-black" />
