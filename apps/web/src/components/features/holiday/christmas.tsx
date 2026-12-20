@@ -1,12 +1,16 @@
 "use client";
 
 import { memo } from "react";
+import { useStore } from "zustand";
+import { coreStore } from "@/stores/core";
 import PixelSnow from "@/components/PixelSnow";
 
 export const ChristmasOverlay = memo(function ChristmasOverlay() {
+  const isDark = useStore(coreStore, (s) => s.isDark);
+
   return (
     <PixelSnow
-      color="#ffffff"
+      color={isDark ? "#ffffff" : "#94a3b8"}
       variant="snowflake"
       density={0.15}
       speed={1}
@@ -26,7 +30,7 @@ export const ChristmasOverlay = memo(function ChristmasOverlay() {
       fade={0}
       opacity={1}
       intro
-      lightMode={false}
+      lightMode={!isDark}
     />
   );
 });

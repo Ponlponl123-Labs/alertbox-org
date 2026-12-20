@@ -89,6 +89,7 @@
     "organization": "Organization",
     "workspace": "Workspace",
     "banner": "Banner",
+    "backdrop": "Backdrop",
     "avatar": "Avatar",
     "logo": "Logo",
     "or": "or",
@@ -684,6 +685,7 @@
       "change_avatar": "Change Avatar",
       "crop_avatar": "Crop Avatar",
       "crop_banner": "Crop Banner",
+      "crop_backdrop": "Crop Backdrop",
       "crop_apply": "Apply Crop",
       "crop_cancel": "Cancel",
       "zoom": "Zoom",
@@ -795,6 +797,9 @@
         "change_banner": "Change Banner",
         "upload_banner": "Upload Banner",
         "remove_banner": "Remove banner",
+        "change_backdrop": "Change Backdrop",
+        "upload_backdrop": "Upload Backdrop",
+        "remove_backdrop": "Remove backdrop",
         "change_avatar": "Change Avatar",
         "continue_with": "Continue with",
         "select_other_method": "Select other tipping method",
@@ -2339,7 +2344,8 @@
       "crop_org_logo": "Crop Organization Logo",
       "crop_org_banner": "Crop Organization Banner",
       "crop_avatar": "Crop Avatar",
-      "crop_banner": "Crop Banner"
+      "crop_banner": "Crop Banner",
+      "crop_backdrop": "Crop Backdrop"
     },
     "org_switcher": {
       "organizations": "Organizations",

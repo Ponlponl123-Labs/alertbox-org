@@ -6,6 +6,7 @@ import { coreStore } from "@/stores/core";
 import { PublicProfileData } from "./PublicProfileClient";
 import { LanguageSwitcher } from "@/components/shared";
 import { ReportStreamerDialog } from "@/components/features/modals/report-streamer-dialog";
+import { cn } from "@/lib/utils";
 
 export default function Footer({
   username,
@@ -16,7 +17,10 @@ export default function Footer({
 }) {
   const lang = useStore(coreStore, (state) => state.lang);
   return (
-    <footer className="px-6 pt-24 pb-12 text-foreground/40 text-xs w-full flex flex-col items-center gap-3 mt-auto select-none">
+    <footer className={cn(
+      "px-6 pt-24 pb-12 text-foreground/40 text-xs w-full flex flex-col items-center gap-3 mt-auto select-none z-10 relative",
+      initialData?.layoutId === 4 && "-mt-58.5",
+    )}>
       <div className="flex items-center gap-3">
         <ReportStreamerDialog
           username={username}

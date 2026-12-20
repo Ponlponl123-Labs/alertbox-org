@@ -54,15 +54,16 @@ export default function ProfileLayout4() {
   const isFullWidth = ((profile.layoutOption ?? 0) & LayoutOptions.FULL_WIDTH) !== 0;
 
   return (
-    <div className="p-3">
-      <ProfileBackdrop className="absolute inset-0 z-0">
-        <ProfileBackdropImage />
+    <div className="p-3 pb-61.5 relative flex-1">
+      <ProfileBackdrop className="absolute inset-0 z-0 isolate overflow-hidden bg-linear-0 from-0% to-background">
+        <ProfileBackdropImage className="object-cover size-full mask-b-from-80%" />
+        <div className="backdrop-blur-md mask-t-from-0% inset-0 absolute" />
         <ProfileBackdropFallback />
-        <ProfileBackdropOverlay>
-          <ProfileBackdropUploadTrigger />
-          <ProfileBackdropRemoveTrigger />
-        </ProfileBackdropOverlay>
       </ProfileBackdrop>
+      <ProfileBackdropOverlay>
+        <ProfileBackdropUploadTrigger />
+        <ProfileBackdropRemoveTrigger />
+      </ProfileBackdropOverlay>
 
       <motion.main
         initial="hidden"
@@ -73,13 +74,15 @@ export default function ProfileLayout4() {
           isFullWidth ? "max-w-none" : "max-w-3xl",
         )}
       >
-        <ProfileBanner variant="parallax" className="bg-transparent mask-none rounded-sm mb-0 relative">
-          <ProfileBannerImage width={720} height={288} className="w-full min-h-0 max-h-96 mask-b-from-80%" />
-          <div className="backdrop-blur-md mask-t-from-0% inset-0 absolute" />
-          <ProfileBannerOverlay className="p-1 z-50">
-            <ProfileBannerUploadTrigger className="inset-0 scale-110! opacity-0 hover:opacity-40" />
-            <ProfileBannerRemoveTrigger className="right-2 top-2" />
-          </ProfileBannerOverlay>
+        <div className="relative">
+          <ProfileBanner variant="parallax" className="bg-transparent mask-none rounded-sm mb-0 relative">
+            <ProfileBannerImage width={720} height={288} className="w-full min-h-0 max-h-96 mask-b-from-80%" />
+            <div className="backdrop-blur-md mask-t-from-0% inset-0 absolute" />
+            <ProfileBannerOverlay className="p-1 z-50">
+              <ProfileBannerUploadTrigger className="inset-0 scale-110! opacity-0 hover:opacity-40" />
+              <ProfileBannerRemoveTrigger className="right-2 top-2" />
+            </ProfileBannerOverlay>
+          </ProfileBanner>
 
           <div className="flex flex-col z-100 absolute bottom-3 left-0 px-3 w-full gap-1">
             <div className="flex w-full items-center justify-between">
@@ -115,7 +118,7 @@ export default function ProfileLayout4() {
               <ProfileHandle className="text-sm md:text-base text-foreground"/>
             </div>
           </div>
-        </ProfileBanner>
+        </div>
 
         <div className="p-6 flex flex-col items-start">
           <div className="flex gap-2 w-full">

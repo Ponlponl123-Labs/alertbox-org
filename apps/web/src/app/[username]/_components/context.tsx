@@ -104,6 +104,8 @@ export interface PublicProfileContextValue {
   socialsData: PublicProfileData;
   isBannerLoaded: boolean;
   markBannerLoaded: (url: string) => void;
+  isBackdropLoaded: boolean;
+  markBackdropLoaded: (url: string) => void;
   isEditingName: boolean;
   setIsEditingName: React.Dispatch<React.SetStateAction<boolean>>;
   isEditingBio: boolean;
@@ -118,7 +120,8 @@ export interface PublicProfileContextValue {
   cancelBioEdit: () => void;
   triggerAvatarUpload: () => void;
   triggerBannerUpload: () => void;
-  requestRemoveMedia: (type: "avatar" | "banner") => void;
+  triggerBackdropUpload: () => void;
+  requestRemoveMedia: (type: "avatar" | "banner" | "backdrop") => void;
   openSocialsModal: () => void;
 }
 
@@ -162,12 +165,14 @@ export function PublicProfileShell({
     useState<PublicProfileData | null>(null);
   const profileData = initialData ?? fetchedProfile;
   const bannerUrl = profileData?.banner;
+  const backdropUrl = profileData?.backdrop;
 
   const [loading, setLoading] = useState(!initialData && !isMock);
   const [error, setError] = useState<string | null>(null);
   const [selectedMethod, setSelectedMethod] =
     useState<PaymentMethodType | null>(null);
   const [loadedBannerUrl, setLoadedBannerUrl] = useState<string | null>(null);
+  const [loadedBackdropUrl, setLoadedBackdropUrl] = useState<string | null>(null);
   const [isEditingName, setIsEditingName] = useState(false);
   const [isEditingBio, setIsEditingBio] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -178,9 +183,9 @@ export function PublicProfileShell({
     SocialLinkRecord[] | null
   >(null);
   const [imageToCrop, setImageToCrop] = useState<string | null>(null);
-  const [cropType, setCropType] = useState<"avatar" | "banner">("avatar");
+  const [cropType, setCropType] = useState<"avatar" | "banner" | "backdrop">("avatar");
   const [pendingRemoveMedia, setPendingRemoveMedia] = useState<
-    "avatar" | "banner" | null
+    "avatar" | "banner" | "backdrop" | null
   >(null);
   const [isRemovingMedia, setIsRemovingMedia] = useState(false);
   const [displayName, setDisplayNameState] = useState(
@@ -192,6 +197,7 @@ export function PublicProfileShell({
   const cropObjectUrlRef = useRef<string | null>(null);
   const avatarInputRef = useRef<HTMLInputElement>(null);
   const bannerInputRef = useRef<HTMLInputElement>(null);
+  const backdropInputRef = useRef<HTMLInputElement>(null);
 
   const targetOrg =
     activeOrg?.slug || activeOrg?.id || (routeParams?.org as string);
@@ -299,12 +305,12 @@ export function PublicProfileShell({
 
   const handleFileChange = (
     e: React.ChangeEvent<HTMLInputElement>,
-    type: "avatar" | "banner",
+    type: "avatar" | "banner" | "backdrop",
   ) => {
     const file = e.target.files?.[0];
     e.currentTarget.value = "";
     if (!file) return;
-    const maxBytes = type === "banner" ? 10 * 1024 * 1024 : MAX_UPLOAD_BYTES;
+    const maxBytes = type === "avatar" ? MAX_UPLOAD_BYTES : 10 * 1024 * 1024;
     if (file.size > maxBytes) {
       toast.error(lang.data.common.image_size_error);
       return;
@@ -319,7 +325,7 @@ export function PublicProfileShell({
     setCropperOpen(true);
   };
 
-  const handleRemoveMedia = async (type: "avatar" | "banner") => {
+  const handleRemoveMedia = async (type: "avatar" | "banner" | "backdrop") => {
     if (
       !canEditProfile ||
       !targetOrg ||
@@ -331,12 +337,22 @@ export function PublicProfileShell({
     }
     setIsRemovingMedia(true);
     const mediaLabel =
-      type === "avatar" ? lang.data.common.avatar : lang.data.common.banner;
+      type === "avatar"
+        ? lang.data.common.avatar
+        : type === "backdrop"
+          ? lang.data.common.backdrop
+          : lang.data.common.banner;
     try {
+      const payload =
+        type === "avatar"
+          ? { avatar: null }
+          : type === "backdrop"
+            ? { backdrop: null }
+            : { banner: null };
       const { error: patchErr } = await eden.v1
         .org({ orgId: targetOrg })
         .streamers({ streamerId: targetStreamer })
-        .patch(type === "avatar" ? { avatar: null } : { banner: null });
+        .patch(payload);
 
       if (!patchErr) {
         patchStreamer(activeStreamer.id, { [type]: null });
@@ -359,6 +375,12 @@ export function PublicProfileShell({
         type: croppedImage.type || "image/webp",
       });
 
+      const payload =
+        cropType === "avatar"
+          ? { avatar: file }
+          : cropType === "backdrop"
+            ? { backdrop: file }
+            : { banner: file };
       const {
         data: updated,
         error: patchErr,
@@ -366,7 +388,7 @@ export function PublicProfileShell({
       } = await eden.v1
         .org({ orgId: targetOrg })
         .streamers({ streamerId: targetStreamer })
-        .patch(cropType === "avatar" ? { avatar: file } : { banner: file }, {
+        .patch(payload, {
           fetch: { signal: AbortSignal.timeout(30_000) },
         });
 
@@ -471,6 +493,10 @@ export function PublicProfileShell({
     () => bannerInputRef.current?.click(),
     [],
   );
+  const triggerBackdropUpload = useCallback(
+    () => backdropInputRef.current?.click(),
+    [],
+  );
   const openSocialsModal = useCallback(() => setSocialsModalOpen(true), []);
 
   const allBadges = useMemo(
@@ -502,6 +528,7 @@ export function PublicProfileShell({
   );
 
   const isBannerLoaded = !bannerUrl || loadedBannerUrl === bannerUrl;
+  const isBackdropLoaded = !backdropUrl || loadedBackdropUrl === backdropUrl;
 
   const ctxValue = useMemo<PublicProfileContextValue | null>(() => {
     if (!profileData || !socialsData) return null;
@@ -517,6 +544,8 @@ export function PublicProfileShell({
       socialsData,
       isBannerLoaded,
       markBannerLoaded: setLoadedBannerUrl,
+      isBackdropLoaded,
+      markBackdropLoaded: setLoadedBackdropUrl,
       isEditingName,
       setIsEditingName: (val) => {
         if (val === true) setDisplayNameState(profileData.displayName || "");
@@ -537,6 +566,7 @@ export function PublicProfileShell({
       cancelBioEdit,
       triggerAvatarUpload,
       triggerBannerUpload,
+      triggerBackdropUpload,
       requestRemoveMedia: setPendingRemoveMedia,
       openSocialsModal,
     };
@@ -551,6 +581,7 @@ export function PublicProfileShell({
     selectedMethod,
     selectMethod,
     isBannerLoaded,
+    isBackdropLoaded,
     isEditingName,
     isEditingBio,
     displayName,
@@ -563,6 +594,7 @@ export function PublicProfileShell({
     cancelBioEdit,
     triggerAvatarUpload,
     triggerBannerUpload,
+    triggerBackdropUpload,
     openSocialsModal,
   ]);
 
@@ -638,6 +670,13 @@ export function PublicProfileShell({
           accept="image/png,image/jpeg,image/webp"
           className="hidden"
         />
+        <input
+          type="file"
+          ref={backdropInputRef}
+          onChange={(e) => handleFileChange(e, "backdrop")}
+          accept="image/png,image/jpeg,image/webp"
+          className="hidden"
+        />
 
         {!isMock && (
           <div className="fixed top-0 right-0 z-50 zoom-50">
@@ -691,11 +730,13 @@ export function PublicProfileShell({
             onClose={closeCropper}
             image={imageToCrop}
             cropShape={cropType === "avatar" ? "round" : "rect"}
-            aspect={cropType === "avatar" ? 1 : 3}
+            aspect={cropType === "avatar" ? 1 : cropType === "backdrop" ? 16 / 9 : 3}
             title={
               cropType === "avatar"
                 ? lang.data.components.image_cropper.crop_avatar
-                : lang.data.components.image_cropper.crop_banner
+                : cropType === "backdrop"
+                  ? lang.data.components.image_cropper.crop_backdrop
+                  : lang.data.components.image_cropper.crop_banner
             }
             className={cn(cropType === "avatar" ? "" : "max-w-2xl!")}
             onCropComplete={onCropComplete}
@@ -747,7 +788,9 @@ export function PublicProfileShell({
                   type:
                     pendingRemoveMedia === "avatar"
                       ? lang.data.common.avatar
-                      : lang.data.common.banner,
+                      : pendingRemoveMedia === "backdrop"
+                        ? lang.data.common.backdrop
+                        : lang.data.common.banner,
                 })}
               </AlertDialogTitle>
               <AlertDialogDescription>
@@ -755,7 +798,9 @@ export function PublicProfileShell({
                   type:
                     pendingRemoveMedia === "avatar"
                       ? lang.data.common.avatar
-                      : lang.data.common.banner,
+                      : pendingRemoveMedia === "backdrop"
+                        ? lang.data.common.backdrop
+                        : lang.data.common.banner,
                 })}
               </AlertDialogDescription>
             </AlertDialogHeader>
@@ -772,12 +817,12 @@ export function PublicProfileShell({
                     doneLabel={lang.data.common.deleted}
                     backgroundColor="var(--muted)"
                     fillColor="#f43f5e"
-                    textColor="var(--muted-foreground)"
+                    textColor="var(--destructive)"
                     fillTextColor="#ffffff"
                     size="sm"
                     radius={14}
                     fillDirection="right"
-                    className="h-max p-3.25 text-xs"
+                    className="h-max p-3.25 text-xs text-destructive! transition-all! mt-px"
                     holdTime={1500}
                     releaseTime={200}
                     pressScale={1}

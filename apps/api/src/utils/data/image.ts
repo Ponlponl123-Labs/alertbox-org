@@ -29,3 +29,16 @@ export async function processBanner(buffer: Buffer): Promise<ProcessedImage> {
     extension: "webp",
   };
 }
+
+export async function processBackdrop(buffer: Buffer): Promise<ProcessedImage> {
+  const processed = await new Bun.Image(buffer)
+    .resize(1920, 1080)
+    .webp({ quality: 92 })
+    .bytes();
+
+  return {
+    buffer: Buffer.from(processed),
+    mime: "image/webp",
+    extension: "webp",
+  };
+}

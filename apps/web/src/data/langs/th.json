@@ -89,6 +89,7 @@
     "organization": "องค์กร",
     "workspace": "เวิร์กสเปซ",
     "banner": "แบนเนอร์",
+    "backdrop": "ภาพพื้นหลัง",
     "avatar": "รูปโปรไฟล์",
     "logo": "โลโก้",
     "or": "หรือ",
@@ -684,6 +685,7 @@
       "change_avatar": "เปลี่ยนรูปโปรไฟล์",
       "crop_avatar": "ครอบตัดรูปโปรไฟล์",
       "crop_banner": "ครอบตัดแบนเนอร์",
+      "crop_backdrop": "ครอบตัดภาพพื้นหลัง",
       "crop_apply": "ตกลง",
       "crop_cancel": "ยกเลิก",
       "zoom": "ซูม",
@@ -795,6 +797,9 @@
         "change_banner": "เปลี่ยนแบนเนอร์",
         "upload_banner": "อัปโหลดแบนเนอร์",
         "remove_banner": "ลบแบนเนอร์",
+        "change_backdrop": "เปลี่ยนภาพพื้นหลัง",
+        "upload_backdrop": "อัปโหลดภาพพื้นหลัง",
+        "remove_backdrop": "ลบภาพพื้นหลัง",
         "change_avatar": "เปลี่ยนรูปโปรไฟล์",
         "continue_with": "ดำเนินการต่อด้วย",
         "select_other_method": "เลือกช่องทางโดเนทอื่น",
@@ -2339,7 +2344,8 @@
       "crop_org_logo": "ครอบตัดโลโก้องค์กร",
       "crop_org_banner": "ครอบตัดแบนเนอร์องค์กร",
       "crop_avatar": "ครอบตัดรูปโปรไฟล์",
-      "crop_banner": "ครอบตัดแบนเนอร์"
+      "crop_banner": "ครอบตัดแบนเนอร์",
+      "crop_backdrop": "ครอบตัดภาพพื้นหลัง"
     },
     "org_switcher": {
       "organizations": "องค์กร",

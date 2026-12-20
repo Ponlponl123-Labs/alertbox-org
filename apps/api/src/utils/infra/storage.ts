@@ -7,7 +7,7 @@ const CDN_BASE_URL = process.env.CDN_BASE_URL || "http://127.0.0.1:3001/public/u
 
 export async function saveProfileImage(
   uid: string,
-  type: "avatar" | "banner",
+  type: "avatar" | "banner" | "backdrop",
   filename: string,
   buffer: Buffer,
 ): Promise<{ path: string; url: string }> {

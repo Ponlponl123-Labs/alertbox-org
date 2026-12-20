@@ -8,7 +8,7 @@ import { isValidUri } from "@/utils/data/regex";
 import { registerURI } from "@/classes/streamer";
 import { authorizeStreamer } from "@/core/org";
 import { Moderation } from "@/classes/moderation";
-import { processAvatar, processBanner } from "@/utils/data/image";
+import { processAvatar, processBackdrop, processBanner } from "@/utils/data/image";
 import { saveProfileImage, deleteProfileImage } from "@/utils/infra/storage";
 import { nanoid } from "nanoid";
 import { inflateSync } from "node:zlib";
@@ -188,7 +188,33 @@ export const endpoint = new Elysia()
       }
 
       if (body.backdrop !== undefined) {
-        data.backdrop = body.backdrop ? body.backdrop.trim().slice(0, 512) : null;
+        if (body.backdrop && typeof (body.backdrop as any).arrayBuffer === "function") {
+          const buf = Buffer.from(await (body.backdrop as any).arrayBuffer());
+          const check = await Moderation.moderateImage(buf);
+          if (check.flagged) {
+            set.status = "Unavailable For Legal Reasons";
+            return "Backdrop contains inappropriate or NSFW content";
+          }
+          try {
+            const processed = await processBackdrop(buf);
+            const { url } = await saveProfileImage(String(streamerId), "backdrop", nanoid(), processed.buffer);
+            if (streamer.backdrop) {
+              await deleteProfileImage(streamer.backdrop, String(streamerId)).catch(() => {});
+            }
+            data.backdrop = url;
+          } catch (err) {
+            console.error("[org/streamers/update] backdrop upload failed:", err);
+            set.status = 500;
+            return "Failed to process or store backdrop image";
+          }
+        } else if (body.backdrop === null) {
+          if (streamer.backdrop) {
+            await deleteProfileImage(streamer.backdrop, String(streamerId)).catch(() => {});
+          }
+          data.backdrop = null;
+        } else if (typeof body.backdrop === "string") {
+          data.backdrop = body.backdrop ? body.backdrop.trim().slice(0, 512) : null;
+        }
       }
 
       if (body.isPublished !== undefined || body.published !== undefined) {
@@ -285,7 +311,18 @@ export const endpoint = new Elysia()
         accentColor: t.Optional(t.Nullable(t.Union([t.String({ description: "Hex color e.g. #7c3aed" }), t.Number({ description: "Color integer value" })]))),
         layoutId: t.Optional(t.Integer({ minimum: 0, maximum: 4, description: "Public profile layout preset ID (0 = Classic, 1 = Modern, 2 = Spotlight Alt)" })),
         layoutOption: t.Optional(t.Integer({ minimum: 0, description: "Bitmask flags for public profile layout options" })),
-        backdrop: t.Optional(t.Nullable(t.String({ maxLength: 512, description: "Backdrop image URL or CDN path" }))),
+        backdrop: t.Optional(
+          t.Nullable(
+            t.Union([
+              t.File({
+                maxSize: "10m",
+                type: ["image/png", "image/jpeg", "image/webp"],
+                description: "New backdrop image file (max 10MB) or null to remove",
+              }),
+              t.String({ maxLength: 512, description: "Backdrop image URL or CDN path" }),
+            ]),
+          ),
+        ),
         avatar: t.Optional(
           t.Nullable(
             t.File({

@@ -98,7 +98,7 @@ export function ProfileAvatarEditTrigger({
       data-slot="profile-avatar-edit-trigger"
       onClick={handleClick}
       className={cn(
-        "absolute inset-0 size-full rounded-full bg-black/50 group-hover/avatar:backdrop-blur-[2px] opacity-0 group-hover/avatar:opacity-100 flex flex-col items-center justify-center text-white",
+        "absolute inset-0 z-10 size-full rounded-full bg-black/50 group-hover/avatar:backdrop-blur-[2px] opacity-0 group-hover/avatar:opacity-100 flex flex-col items-center justify-center text-white",
         className,
       )}
       title={lang.data.app.profile.public_page.change_avatar}
