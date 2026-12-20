@@ -37,7 +37,7 @@
   "devDependencies": {
     "@sinclair/typebox": "^0.34.52",
     "@types/bun": "^1.4.5",
-    "bun-types": "latest",
+    "bun-types": "^1.4.5",
     "kysely": "^0.29.9",
     "kysely-codegen": "^0.20.0",
     "mysql2": "^3.27.0"
