@@ -143,7 +143,7 @@ export function ProfileNameInput({
       }}
       maxLength={64}
       className={cn(
-        "text-2xl sm:text-3xl font-extrabold tracking-tight rounded-xl font-heading h-auto! py-1! px-2.5! border-foreground/20 bg-background/60 backdrop-blur-md w-full",
+        "text-2xl sm:text-4xl font-extrabold tracking-tight rounded-lg font-heading h-auto! py-0.5! px-2! border-foreground/20 bg-background/50 backdrop-blur-md w-full",
         align === "center" && "text-center",
         className,
       )}
@@ -258,7 +258,10 @@ export function ProfileName({
           <ProfileNameValue align={align} editable={editable}>
             {showVerified && <ProfileVerifiedBadge />}
           </ProfileNameValue>
-          <ProfileNameEdit align={align} />
+          <ProfileNameEdit align={align}>
+            <ProfileNameInput align={align} />
+            {showVerified && <ProfileVerifiedBadge />}
+          </ProfileNameEdit>
         </>
       )}
     </motion.div>

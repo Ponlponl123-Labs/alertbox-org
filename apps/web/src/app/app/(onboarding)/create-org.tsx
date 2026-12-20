@@ -12,7 +12,7 @@ import { formatI18n } from "@/lib/domain/i18n";
 import SplitText from "@/components/SplitText";
 import { gsap } from "gsap";
 import { Button } from "@/components/ui/button";
-import OrgOverviewPage from "../[org]/page";
+import OrgOverviewPage from "../[org]/overview";
 import { AnimatePresence, motion } from "motion/react";
 import { MorphingText } from "@animate-ui/react/primitives/texts/morphing";
 import { Magnetic } from '@animate-ui/react/primitives/effects/magnetic';

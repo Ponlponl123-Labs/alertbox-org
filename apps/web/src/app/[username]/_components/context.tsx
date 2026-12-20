@@ -690,10 +690,10 @@ export function PublicProfileShell({
           {canEdit && (isEditingName || isEditingBio || isAnythingChanged) && (
             <motion.div
               key="inline-edit-bar"
-              initial={{ opacity: 0, y: "100%", x: "-50%" }}
-              animate={{ opacity: 1, y: 0, x: "-50%" }}
-              exit={{ opacity: 0, y: "100%", x: "-50%" }}
-              className="absolute bottom-16 left-1/2 z-40"
+              initial={{ opacity: 0, y: "100%" }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: "100%" }}
+              className="sticky bottom-6 z-40 mx-auto w-fit flex items-center"
             >
               <Button
                 variant="secondary"

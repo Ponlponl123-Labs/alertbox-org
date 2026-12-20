@@ -69,15 +69,15 @@ export default function ProfileLayout2() {
 
         <ProfileAvatar className="-mt-14 sm:-mt-16 z-30 ring-4 ring-background shadow-md" />
 
-        <ProfileName align="center" />
+        <ProfileName align="center" className="relative z-10" />
 
-        <ProfileHandle />
+        <ProfileHandle className="relative z-10" />
 
-        <ProfileBadges className="justify-center" />
+        <ProfileBadges className="relative z-10 justify-center" />
 
-        <ProfileBio align="center" />
+        <ProfileBio align="center" className="relative z-10" />
 
-        <ProfileSocials className="justify-center" />
+        <ProfileSocials className="relative z-10 justify-center" />
 
         <motion.div
           variants={fadeInUp}

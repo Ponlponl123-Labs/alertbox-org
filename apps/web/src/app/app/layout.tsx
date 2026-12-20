@@ -15,7 +15,7 @@ import { useStore } from "zustand";
 import { coreStore } from "@/stores/core";
 import { orgStore } from "@/stores/org";
 import { WorkspaceSwitchSkeleton } from "@/components/shared/workspace-switch-skeleton";
-import OrgOverviewPage from "@/app/app/[org]/page";
+import OrgOverviewPage from "@/app/app/[org]/overview";
 import StreamerDashboardPage from "@/app/app/[org]/[streamer]/page";
 
 const NON_ORG_SEGMENTS = new Set(["account", "org", "login", "connections"]);

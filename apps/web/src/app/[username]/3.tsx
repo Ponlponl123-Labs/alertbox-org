@@ -63,7 +63,7 @@ export default function ProfileLayout3() {
         )}
       >
         <ProfileBanner variant="parallax" className={cn(
-          "bg-transparent -mb-18 rounded-2xl mask-none",
+          "bg-transparent -mb-18 rounded-2xl mask-none z-0",
           isFullWidth ? "min-h-96" : "min-h-0 h-72"
         )}>
           <div className={cn(
@@ -82,7 +82,7 @@ export default function ProfileLayout3() {
 
         <ProfileAvatar className="mt-0 z-30 ring-4 ring-background shadow-md" />
 
-        <ProfileName align="center" className="z-10" />
+        <ProfileName align="center" className="z-10 relative" />
 
         <ProfileHandle className="z-10" />
 

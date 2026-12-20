@@ -471,7 +471,7 @@ function Page() {
             "relative w-full h-[calc(100dvh-112px-6rem)] overflow-hidden rounded-3xl border border-border/70 bg-background shadow-xs",
           )}
         >
-          <div className="relative overflow-clip rounded-[calc(var(--radius-3xl)-1px)] isolate [clip-path:inset(0_round_calc(var(--radius-3xl)-1px))]">
+          <div className="relative h-full overflow-y-clip overflow-x-clip rounded-[calc(var(--radius-3xl)-1px)] isolate [clip-path:inset(0_round_calc(var(--radius-3xl)-1px))]">
             <PublicProfileClient
               username={currentStreamer?.uri || ""}
               initialData={previewData}
