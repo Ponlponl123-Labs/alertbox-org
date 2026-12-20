@@ -193,7 +193,7 @@ function ConnectionsContent() {
       isConnected: connections?.stripe ? true : false,
       isUseOauth: true,
       key: "stripe",
-      soon: false,
+      soon: true,
     },
     {
       api_endpoint: getProviderEndpoint("stripe-connect"),
