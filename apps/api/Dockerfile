@@ -23,7 +23,10 @@ ENV HF_HOME=/home/bun/.cache
 ENV TRANSFORMERS_CACHE=/home/bun/.cache
 
 WORKDIR /app
-RUN mkdir -p /home/bun/.cache /app/.cache /app/public/uploads && chown -R bun:bun /home/bun /app
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends openssl && \
+    rm -rf /var/lib/apt/lists/* && \
+    mkdir -p /home/bun/.cache /app/.cache /app/public/uploads && chown -R bun:bun /home/bun /app
 
 COPY --from=build --chown=bun:bun /app/apps/api/dist/server ./server
 COPY --from=build --chown=bun:bun /app/apps/api/favicon.ico ./favicon.ico
