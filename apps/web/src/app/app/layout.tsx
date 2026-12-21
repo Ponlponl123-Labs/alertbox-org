@@ -249,7 +249,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
                 style={{ opacity: headerOpacity }}
                 className="w-full h-24 -mb-24 sticky top-0 bg-background mask-b-from-0% z-20 pointer-events-none"
               />
-              <div className="flex-1 w-full min-h-[calc(100dvh-var(--status-banner-height,0px)-var(--violation-banner-height,0px)-8px-4rem)] flex flex-col z-10">
+              <div className="flex-1 w-full min-h-[calc(100dvh-var(--status-banner-height,0px)-var(--violation-banner-height,0px)-146px)] flex flex-col z-10">
                 <div className="min-h-0 flex-1 w-full flex flex-col pb-8">
                   {switchingTo && !switchingTo.hasCache ? (
                     <WorkspaceSwitchSkeleton

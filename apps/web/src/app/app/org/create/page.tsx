@@ -12,7 +12,7 @@ export default function CreateOrgPage() {
         transition={{ duration: 1 }}
         className="bg-background absolute inset-0 pointer-events-none" />
       <motion.div
-        className="flex-1 flex flex-col items-center justify-center min-h-dvh w-full gap-8 z-10">
+        className="flex-1 flex flex-col items-center justify-center h-[calc(100dvh-8px-var(--status-banner-height,0))] w-full gap-8 z-10">
         <AnimatePresence mode="wait">
           <CreateOrgStep />
         </AnimatePresence>

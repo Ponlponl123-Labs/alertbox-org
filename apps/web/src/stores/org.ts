@@ -39,6 +39,14 @@ export type OrgStoreActions = {
 
 export type OrgStore = OrgStoreState & OrgStoreActions;
 
+const getCookieOptions = () => ({
+  path: "/",
+  sameSite: "lax" as const,
+  secure:
+    process.env.NODE_ENV === "production" ||
+    (typeof window !== "undefined" && window.location.protocol === "https:"),
+});
+
 export const isInvalidOrgId = (id?: string | null): boolean =>
   !id || /^\d{4}-\d{2}-\d{2}/.test(id) || id.includes("GMT") || id === "undefined" || id === "null";
 
@@ -119,15 +127,15 @@ export const orgStore = createStore<OrgStore>()((set, get) => ({
     if (typeof window !== "undefined") {
       if (nextOrgId && !isInvalidOrgId(nextOrgId)) {
         localStorage.setItem("ab_active_org_id", nextOrgId);
-        setCookie("ab_org_id", nextOrgId, { path: "/" });
+        setCookie("ab_org_id", nextOrgId, getCookieOptions());
       }
       localStorage.setItem("ab_view_mode", nextIsOrgMode ? "org" : "streamer");
       if (nextStreamerId && !nextIsOrgMode) {
         localStorage.setItem("ab_active_streamer_id", nextStreamerId);
-        setCookie("ab_streamer_id", nextStreamerId, { path: "/" });
+        setCookie("ab_streamer_id", nextStreamerId, getCookieOptions());
       } else {
         localStorage.removeItem("ab_active_streamer_id");
-        deleteCookie("ab_streamer_id");
+        deleteCookie("ab_streamer_id", getCookieOptions());
       }
     }
 
@@ -150,14 +158,14 @@ export const orgStore = createStore<OrgStore>()((set, get) => ({
 
     if (typeof window !== "undefined") {
       localStorage.setItem("ab_active_org_id", cleanId);
-      setCookie("ab_org_id", cleanId, { path: "/" });
+      setCookie("ab_org_id", cleanId, getCookieOptions());
       localStorage.setItem("ab_view_mode", shouldBeOrgMode ? "org" : "streamer");
       if (nextStreamerId && !shouldBeOrgMode) {
         localStorage.setItem("ab_active_streamer_id", nextStreamerId);
-        setCookie("ab_streamer_id", nextStreamerId, { path: "/" });
+        setCookie("ab_streamer_id", nextStreamerId, getCookieOptions());
       } else {
         localStorage.removeItem("ab_active_streamer_id");
-        deleteCookie("ab_streamer_id");
+        deleteCookie("ab_streamer_id", getCookieOptions());
       }
     }
 
@@ -173,7 +181,7 @@ export const orgStore = createStore<OrgStore>()((set, get) => ({
       if (typeof window !== "undefined") {
         localStorage.setItem("ab_view_mode", "org");
         localStorage.removeItem("ab_active_streamer_id");
-        deleteCookie("ab_streamer_id");
+        deleteCookie("ab_streamer_id", getCookieOptions());
       }
       set({ isOrgMode: true, activeStreamerId: null });
     } else {
@@ -181,7 +189,7 @@ export const orgStore = createStore<OrgStore>()((set, get) => ({
       if (typeof window !== "undefined") {
         localStorage.setItem("ab_view_mode", "streamer");
         localStorage.setItem("ab_active_streamer_id", cleanId);
-        setCookie("ab_streamer_id", cleanId, { path: "/" });
+        setCookie("ab_streamer_id", cleanId, getCookieOptions());
       }
       set({ isOrgMode: false, activeStreamerId: cleanId });
     }
@@ -191,7 +199,7 @@ export const orgStore = createStore<OrgStore>()((set, get) => ({
     if (typeof window !== "undefined") {
       localStorage.setItem("ab_view_mode", enabled ? "org" : "streamer");
       if (enabled) {
-        deleteCookie("ab_streamer_id");
+        deleteCookie("ab_streamer_id", getCookieOptions());
       }
     }
     set({ isOrgMode: enabled });
@@ -230,7 +238,7 @@ export const orgStore = createStore<OrgStore>()((set, get) => ({
         if (typeof window !== "undefined") {
           localStorage.setItem("ab_view_mode", "org");
           localStorage.removeItem("ab_active_streamer_id");
-          deleteCookie("ab_streamer_id");
+          deleteCookie("ab_streamer_id", getCookieOptions());
         }
       } else {
         nextStreamerId = currentOrg.streamers[0]?.id || null;
@@ -239,11 +247,11 @@ export const orgStore = createStore<OrgStore>()((set, get) => ({
           if (nextStreamerId) {
             localStorage.setItem("ab_view_mode", "streamer");
             localStorage.setItem("ab_active_streamer_id", nextStreamerId);
-            setCookie("ab_streamer_id", nextStreamerId, { path: "/" });
+            setCookie("ab_streamer_id", nextStreamerId, getCookieOptions());
           } else {
             localStorage.setItem("ab_view_mode", "org");
             localStorage.removeItem("ab_active_streamer_id");
-            deleteCookie("ab_streamer_id");
+            deleteCookie("ab_streamer_id", getCookieOptions());
           }
         }
       }
@@ -281,15 +289,15 @@ export const orgStore = createStore<OrgStore>()((set, get) => ({
 
         if (typeof window !== "undefined") {
           localStorage.setItem("ab_active_org_id", nextOrg.id);
-          setCookie("ab_org_id", nextOrg.id, { path: "/" });
+          setCookie("ab_org_id", nextOrg.id, getCookieOptions());
           if (nextStreamerId) {
             localStorage.setItem("ab_view_mode", "streamer");
             localStorage.setItem("ab_active_streamer_id", nextStreamerId);
-            setCookie("ab_streamer_id", nextStreamerId, { path: "/" });
+            setCookie("ab_streamer_id", nextStreamerId, getCookieOptions());
           } else {
             localStorage.setItem("ab_view_mode", "org");
             localStorage.removeItem("ab_active_streamer_id");
-            deleteCookie("ab_streamer_id");
+            deleteCookie("ab_streamer_id", getCookieOptions());
           }
         }
       } else {
@@ -300,8 +308,8 @@ export const orgStore = createStore<OrgStore>()((set, get) => ({
           localStorage.removeItem("ab_active_org_id");
           localStorage.removeItem("ab_active_streamer_id");
           localStorage.removeItem("ab_view_mode");
-          deleteCookie("ab_org_id");
-          deleteCookie("ab_streamer_id");
+          deleteCookie("ab_org_id", getCookieOptions());
+          deleteCookie("ab_streamer_id", getCookieOptions());
         }
       }
     }

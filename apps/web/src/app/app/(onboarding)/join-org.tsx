@@ -39,7 +39,7 @@ export default function CreateStep({ onComplete }: CreateStepProps) {
   const lang = useStore(coreStore, (s) => s.lang);
   const jo = lang.data.app.onboarding.join_org;
   const isDark = useStore(coreStore, (s) => s.isDark);
-  const [step, setStep] = useState<0 | 1 | 2 | 3>(0);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
   const [isMorphed, setIsMorphed] = useState(false);
   const [isMarkAsUsed, setIsMarkAsUsed] = useState(false);
   const [invitationCode, setInvitationCode] = useState("");
@@ -49,7 +49,6 @@ export default function CreateStep({ onComplete }: CreateStepProps) {
   const [timeLeft, setTimeLeft] = useState<string>("");
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const splitRef = useRef<HTMLDivElement>(null);
   const split2Ref = useRef<HTMLDivElement>(null);
   const content2Ref = useRef<HTMLDivElement>(null);
   const content3Ref = useRef<HTMLDivElement>(null);
@@ -188,29 +187,6 @@ export default function CreateStep({ onComplete }: CreateStepProps) {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
-  const handleFirstComplete = () => {
-    if (completedStepsRef.current.has(0)) return;
-    completedStepsRef.current.add(0);
-    gsapCtxRef.current?.add(() => {
-      gsap.delayedCall(1.2, () => {
-        const chars = splitRef.current?.querySelectorAll(".split-char, .split-word");
-        const targets = chars && chars.length > 0 ? chars : splitRef.current;
-        if (!targets) return;
-        gsap.to(targets, {
-          opacity: 0,
-          y: -24,
-          filter: "blur(8px)",
-          duration: 0.5,
-          stagger: { each: 0.02, from: "start" },
-          ease: "power2.in",
-          onComplete: () => {
-            setStep(1);
-          },
-        });
-      });
-    });
-  };
-
   const handleSecondComplete = () => {
     if (completedStepsRef.current.has(1)) return;
     completedStepsRef.current.add(1);
@@ -275,42 +251,6 @@ export default function CreateStep({ onComplete }: CreateStepProps) {
         ref={contentRef}
         className="absolute inset-0 flex items-center justify-center"
       >
-        {step === 0 && (
-          <div
-            ref={splitRef}
-            className="origin-center will-change-transform z-10 pointer-events-none absolute text-center"
-          >
-            <SplitText
-              text={jo.intro_1}
-              className="text-6xl font-medium text-center overflow-visible whitespace-pre-line"
-              effect="blur"
-              color={isDark ? "#ffffff" : "#000000"}
-              accentColor="#f43f5e"
-              from={{
-                y: 8,
-                opacity: 0,
-                filter: "blur(6px)",
-              }}
-              to={{
-                y: 0,
-                opacity: 1,
-                filter: "blur(0px)",
-              }}
-              splitType={lang.key === "th-TH" ? "words" : "chars"}
-              delay={45}
-              duration={1.1}
-              staggerFrom="start"
-              loop={false}
-              loopDelay={1.5}
-              mask={false}
-              threshold={0.1}
-              rootMargin="-100px"
-              textAlign="center"
-              onLetterAnimationComplete={handleFirstComplete}
-            />
-          </div>
-        )}
-
         {step === 1 && (
           <div
             ref={split2Ref}

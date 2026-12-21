@@ -1292,7 +1292,6 @@
         "toast_network": "Network error while creating organization"
       },
       "join_org": {
-        "intro_1": "We're moved\nto new home",
         "intro_2": "Work together\nAlways better",
         "enter_code": "Enter the invitation code",
         "otp_placeholder": "xxxxxxxx",
