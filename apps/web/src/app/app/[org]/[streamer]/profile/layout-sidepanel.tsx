@@ -78,7 +78,7 @@ export function LayoutSidepanel({
           initial={{ opacity: 0, marginLeft: -300 }}
           animate={{ opacity: 1, marginLeft: 0 }}
           exit={{ opacity: 0, marginLeft: -300 }}
-          className="flex flex-col w-72 overflow-hidden h-[calc(100dvh-8px-var(--status-banner-height,0))] fixed top-(calc(4px+var(--status-banner-height,0))) left-0 md:left-54 z-20 rounded-sm bg-sidebar border border-border/70"
+          className="flex flex-col w-72 overflow-hidden h-[calc(100dvh-48px-var(--status-banner-height,0))] md:h-[calc(100dvh-8px-var(--status-banner-height,0))] fixed top-(calc(4px+var(--status-banner-height,0))) left-0 md:left-54 z-20 rounded-sm bg-sidebar border border-border/70"
         >
           <div className="flex w-full p-3 bg-card border-b border-border/70 items-center h-max gap-2 font-medium text-base">
             <LayoutIcon size={20} />
