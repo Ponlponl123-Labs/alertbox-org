@@ -297,7 +297,9 @@ function Page() {
           </div>
         </div>
         <div className="mt-16 sm:mt-26 p-3 bg-card rounded-2xl max-w-2xl w-full mx-auto flex flex-col gap-1">
-          <h2 className="text-lg font-medium p-2">Connected Account</h2>
+          <h2 className="text-lg font-medium p-2">
+            {lang.data.app.account.connected_accounts.title}
+          </h2>
           <div className="flex flex-col gap-1">
             {
               [
@@ -341,15 +343,27 @@ function Page() {
                     <span className="text-sm font-medium select-none">{provider.name}</span>
                     <div className="flex items-center gap-1">
                       {
-                        provider.isConnected && <Badge className="rounded-md bg-emerald-600 text-white select-none h-max">Connected</Badge>
+                        provider.isConnected && (
+                          <Badge className="rounded-md bg-emerald-600 text-white select-none h-max">
+                            {lang.data.app.account.connected_accounts.connected}
+                          </Badge>
+                        )
                       }
                       {
-                        provider.isOrigin && <Badge className="rounded-md select-none border-2 h-max" variant={"outline"}>Registered with</Badge>
+                        provider.isOrigin && (
+                          <Badge className="rounded-md select-none border-2 h-max" variant={"outline"}>
+                            {lang.data.app.account.connected_accounts.registered_with}
+                          </Badge>
+                        )
                       }
                     </div>
                   </div>
                   {
-                    provider.isSoon ? <Badge className="rounded-md p-4 select-none" variant={"secondary"}>Soon</Badge>
+                    provider.isSoon ? (
+                      <Badge className="rounded-md p-4 select-none" variant={"secondary"}>
+                        {lang.data.app.account.connected_accounts.soon}
+                      </Badge>
+                    )
                       : provider.isConnected ? <></>
                         : <Button
                           size={"sm"}
@@ -358,7 +372,7 @@ function Page() {
                           className="rounded-md h-max p-2 border-2 transition-interactive"
                           disabled={provider.isConnected || provider.isSoon}
                         >
-                          Connect account
+                          {lang.data.app.account.connected_accounts.connect}
                         </Button>
                   }
                 </div>

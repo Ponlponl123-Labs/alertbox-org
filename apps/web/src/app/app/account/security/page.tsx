@@ -17,6 +17,7 @@ import { useUserContext } from "@/contexts/user";
 import { coreStore } from "@/stores/core";
 import { violationStore } from "@/stores/violation";
 import { VIOLATION_BLOCK_LEVEL } from "@/consts/domain/violation";
+import { formatI18n } from "@/lib/domain/i18n";
 import { cn } from "@/lib/utils";
 import { Device } from "@/types/user.types";
 import {
@@ -134,19 +135,26 @@ function Page() {
           />
         )}
         <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-foreground my-3">
-          Security Checkup
+          {lang.data.app.security.checkup.title}
         </h1>
         <p className="text-sm text-muted-foreground max-w-lg font-sans mt-0.5">
           {hasViolations ? (
             <>
-              {isViolationBlocked ? "Actions restricted" : "Policy violation notice"} —{" "}
+              {isViolationBlocked
+                ? lang.data.app.security.checkup.actions_restricted
+                : lang.data.app.security.checkup.violation_notice}{" "}
+              —{" "}
               <span className={isViolationBlocked ? "text-rose-500" : "text-amber-500"}>
-                Level {userViolation?.level ?? 0}
+                {formatI18n(lang.data.app.security.checkup.level, {
+                  level: userViolation?.level ?? 0,
+                })}
               </span>{" "}
-              ({userViolation?.violate.length ?? 0} violation(s) recorded)
+              {formatI18n(lang.data.app.security.checkup.violations_recorded, {
+                count: userViolation?.violate.length ?? 0,
+              })}
             </>
           ) : (
-            "No recommended action found"
+            lang.data.app.security.checkup.no_action
           )}
         </p>
       </div>
@@ -156,8 +164,10 @@ function Page() {
             <AccordionTrigger className="hover:bg-muted/30 rounded-xl p-3 hover:no-underline flex items-center gap-3">
               <CheckCircleIcon weight="fill" className="text-emerald-500 size-6" />
               <div>
-                <h3 className="text-sm">Your devices</h3>
-                <p className="text-muted-foreground font-sans">Where you&apos;re signed in</p>
+                <h3 className="text-sm">{lang.data.app.security.device.section_title}</h3>
+                <p className="text-muted-foreground font-sans">
+                  {lang.data.app.security.device.section_description}
+                </p>
               </div>
             </AccordionTrigger>
             <AccordionContent>
@@ -430,17 +440,25 @@ function Page() {
                 <CheckCircleIcon weight="fill" className="text-emerald-500 size-6" />
               )}
               <div>
-                <h3 className="text-sm">Account Standing</h3>
+                <h3 className="text-sm">{lang.data.app.security.standing.title}</h3>
                 {hasViolations ? (
                   <p className="text-muted-foreground font-sans">
-                    {userViolation?.violate.length ?? 0} violation(s) recorded —{" "}
+                    {formatI18n(lang.data.app.security.standing.violations_summary, {
+                      count: userViolation?.violate.length ?? 0,
+                    })}{" "}
+                    —{" "}
                     <span className={isViolationBlocked ? "text-rose-500" : "text-amber-500"}>
-                      Level {userViolation?.level ?? 0}
+                      {formatI18n(lang.data.app.security.checkup.level, {
+                        level: userViolation?.level ?? 0,
+                      })}
                     </span>
                   </p>
                 ) : (
                   <p className="text-muted-foreground font-sans">
-                    You&apos;re account is <span className="text-emerald-500">all good</span>
+                    {lang.data.app.security.standing.good_prefix}{" "}
+                    <span className="text-emerald-500">
+                      {lang.data.app.security.standing.good_status}
+                    </span>
                   </p>
                 )}
               </div>
@@ -458,10 +476,12 @@ function Page() {
                           variant={v.level >= VIOLATION_BLOCK_LEVEL ? "destructive" : "secondary"}
                           className="text-[10px] px-1.5 py-0 h-4 rounded-sm"
                         >
-                          Level {v.level}
+                          {formatI18n(lang.data.app.security.checkup.level, {
+                            level: v.level,
+                          })}
                         </Badge>
                         <span className="text-[11px] text-muted-foreground">
-                          {new Date(v.timestamp).toLocaleString()}
+                          {new Date(v.timestamp).toLocaleString(lang.key)}
                         </span>
                       </div>
                       <p className="font-sans text-foreground whitespace-pre-wrap wrap-break-word text-start">
@@ -472,7 +492,7 @@ function Page() {
                 </div>
               ) : (
                 <p className="max-w-md font-sans my-6 mx-auto">
-                  Thank you for upholding Alertbox.org Terms of Service and Community Guidelines. If you have a violation, it will appear here.
+                  {lang.data.app.security.standing.good_detail}
                 </p>
               )}
             </AccordionContent>
@@ -481,15 +501,15 @@ function Page() {
             <AccordionTrigger className="hover:bg-muted/30 rounded-xl p-3 hover:no-underline flex items-center gap-3">
               <QuestionIcon weight="fill" className="text-muted-foreground size-6" />
               <div>
-                <h3 className="text-sm">2-Step Verification</h3>
+                <h3 className="text-sm">{lang.data.app.security.two_step.title}</h3>
                 <p className="text-muted-foreground font-sans">
-                  Add an extra layer of security to your account
+                  {lang.data.app.security.two_step.description}
                 </p>
               </div>
             </AccordionTrigger>
             <AccordionContent className="my-6 px-2">
               <p className="max-w-md font-sans mx-auto">
-                Comming soon.
+                {lang.data.app.security.two_step.coming_soon}
               </p>
             </AccordionContent>
           </AccordionItem>
@@ -497,13 +517,15 @@ function Page() {
             <AccordionTrigger className="hover:bg-muted/30 rounded-xl p-3 hover:no-underline flex items-center gap-3">
               <CheckCircleIcon weight="fill" className="text-emerald-500 size-6" />
               <div>
-                <h3 className="text-sm">Third-party access</h3>
-                <p className="text-muted-foreground font-sans">no any apps have access to your data</p>
+                <h3 className="text-sm">{lang.data.app.security.third_party.title}</h3>
+                <p className="text-muted-foreground font-sans">
+                  {lang.data.app.security.third_party.description}
+                </p>
               </div>
             </AccordionTrigger>
             <AccordionContent className="my-6 px-2">
               <p className="max-w-md font-sans mx-auto">
-                You&apos;re account is secure. No third-party apps have access to your data.
+                {lang.data.app.security.third_party.detail}
               </p>
             </AccordionContent>
           </AccordionItem>

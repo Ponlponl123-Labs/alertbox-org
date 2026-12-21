@@ -693,7 +693,14 @@
       "display_name_dialog_title": "Change Display Name",
       "display_name_dialog_description": "This is how your name will appear to others on the platform.",
       "eyebrow": "My Account",
-      "subtitle": "Manage your user account profile and settings"
+      "subtitle": "Manage your user account profile and settings",
+      "connected_accounts": {
+        "title": "Connected Accounts",
+        "connected": "Connected",
+        "registered_with": "Registered with",
+        "soon": "Soon",
+        "connect": "Connect account"
+      }
     },
     "profile": {
       "title": "My Profile",
@@ -914,6 +921,8 @@
       "device": {
         "title": "Active Sessions",
         "description": "A list of devices logged into your account. If you see an unfamiliar device or location, please change your password immediately and review your account activity.",
+        "section_title": "Your devices",
+        "section_description": "Where you're signed in",
         "unknown": "Unknown",
         "this": "This Device",
         "unselected_map": "Please select the device to view map",
@@ -946,6 +955,31 @@
       },
       "eyebrow": "My Account",
       "map_title": "Session Approximate Location Map",
+      "checkup": {
+        "title": "Security Checkup",
+        "actions_restricted": "Actions restricted",
+        "violation_notice": "Policy violation notice",
+        "level": "Level {level}",
+        "violations_recorded": "({count} violation(s) recorded)",
+        "no_action": "No recommended action found"
+      },
+      "standing": {
+        "title": "Account Standing",
+        "violations_summary": "{count} violation(s) recorded",
+        "good_prefix": "Your account is",
+        "good_status": "all good",
+        "good_detail": "Thank you for upholding Alertbox.org Terms of Service and Community Guidelines. If you have a violation, it will appear here."
+      },
+      "two_step": {
+        "title": "2-Step Verification",
+        "description": "Add an extra layer of security to your account",
+        "coming_soon": "Coming soon."
+      },
+      "third_party": {
+        "title": "Third-party access",
+        "description": "No apps have access to your data",
+        "detail": "Your account is secure. No third-party apps have access to your data."
+      },
       "toasts": {
         "revoke_failed": "Failed to revoke device session",
         "revoke_network": "Network error revoking device session",
